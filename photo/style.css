@@ -272,3 +272,4 @@ footer.bot .sisl{margin-bottom:6px}
 .demo button:active{background:var(--hl)}
 .demo button:disabled{opacity:.5}
 .app.has .demo{display:none}
+@media (min-width:760px){.tabs{flex-wrap:wrap;overflow:visible;justify-content:flex-start}}
