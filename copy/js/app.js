@@ -115,6 +115,7 @@
         if (!buf.length) { toast("먼저 기호를 눌러 모아 주세요"); return; }
         var s = buf.join("");
         doCopy(s, null, null, "모은 기호를 복사했어요");
+        if (s.length <= 40) { remember(s); drawRecent(); }
       });
     }
 
@@ -283,7 +284,7 @@
       { n: "겹낫표", f: function (s) { return "『 " + s + " 』"; } },
       { n: "곰돌이", f: function (s) { return "ʕ•ᴥ•ʔ " + s; } },
       { n: "꽃", f: function (s) { return "✿ " + s + " ✿"; } },
-      { n: "하트 사이", f: function (s) { return Array.from(s).join("♥"); } }
+      { n: "하트 사이", f: function (s) { return s.split(/(\s+)/).map(function (w) { return /^\s+$/.test(w) ? w : Array.from(w).join("♥"); }).join(""); } }
     );
     var ft = $("#ft"), fx = $("#ft-x"), fl = $("#fl");
     function drawF() {
