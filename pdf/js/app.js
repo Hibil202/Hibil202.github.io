@@ -968,7 +968,7 @@
             });
           })(i);
           return chain.then(function () {
-            if (jpg) return { outs: outs, grid: true, title: n + "장의 JPG 사진으로 바꿨어요", note: IS_TOUCH ? "공유·저장에서 '이미지 저장'을 고르면 사진 앱에 들어가요" : "하나씩 눌러 받거나 ZIP으로 한 번에 받으세요", zipName: base + "_사진.zip" };
+            if (jpg) return { outs: outs, grid: true, title: n + "장의 JPG 사진으로 바꿨어요", note: IS_TOUCH ? "공유·저장에서 '이미지 저장'을 고르면 사진 앱에 들어가요" : (n > 1 ? "하나씩 눌러 받거나 ZIP으로 한 번에 받으세요" : "받기를 누르면 저장돼요"), zipName: base + "_사진.zip" };
             out.setTitle(base); out.setCreator("PDF공방");
             return out.save({ useObjectStreams: true }).then(function (b) {
               return { outs: [{ blob: new Blob([b], { type: "application/pdf" }), name: base + ".pdf" }], title: "PDF로 바꿨어요", note: n + "쪽 · 한글에서 보이는 모양 그대로예요 (글자 선택은 안 되는 그림 PDF)" };
