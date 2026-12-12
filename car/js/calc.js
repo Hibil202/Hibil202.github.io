@@ -111,8 +111,9 @@
     var fine = T[zone][veh][b];
     var ticket = (veh === "car") ? T[zone].ticket[b] : null;
     var pts = over <= 20 ? 0 : over <= 40 ? 15 : over <= 60 ? 30 : over <= 80 ? 60 : over <= 100 ? 80 : 100;
+    if (zone === "school") pts = [15, 30, 60, 120][b];
     return { over: over, band: b, zone: zone, vehicle: veh, fine: fine, early: Math.round(fine * 0.8), ticket: over > 80 ? null : ticket,
-             points: zone === "school" ? null : pts, criminal: over > 80 };
+             points: pts, criminal: over > 80 };
   }
 
   var api = { carTax: carTax, prepay: prepay, acqTax: acqTax, loan: loan, fuel: fuel, compare: compare, upkeep: upkeep, speeding: speeding, ccRate: ccRate };
