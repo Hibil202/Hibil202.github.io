@@ -32,7 +32,7 @@ window.__GA4_STATIC = true;
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../style.css?v=7e94fca2">
+<link rel="stylesheet" href="../style.css?v=6df50e0f">
 <meta name="google-adsense-account" content="ca-pub-6357760379773666">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6357760379773666" crossorigin="anonymous"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "PDF 용량 줄이기", "url": "https://hibil202.github.io/pdf/compress/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "All", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "PDF 용량을 줄이는 무료 압축 도구. 스캔본·사진이 많은 PDF를 메일 첨부나 제출 용량에 맞게 줄이고, 줄어든 크기를 바로 확인하세요. 파일은 서버로 올라가지 않고 기기 안에서만 처리됩니다."}</script>
@@ -41,9 +41,9 @@ window.__GA4_STATIC = true;
 </head>
 <body>
 <header class="top"><div class="in"><a class="logo" href="../"><svg class="lg" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#f04452"/><path d="M10 7h8.5L23 11.5V25H10z" fill="#fff"/><path d="M18.5 7v4.5H23" fill="#ffd4d8"/><path d="M13 16h7M13 19.5h7M13 12.5h3" stroke="#f04452" stroke-width="1.8" stroke-linecap="round"/></svg><span>PDF공방</span></a>
-<nav class="dnav" aria-label="PDF 도구"><a href="../merge/">합치기</a><a href="../split/">나누기</a><a href="../organize/">페이지 정리</a><a href="../jpg-to-pdf/">사진→PDF</a><a href="../pdf-to-jpg/">PDF→사진</a><a href="../compress/" class="on">용량 줄이기</a><a href="../page-numbers/">쪽 번호</a></nav>
+<nav class="dnav" aria-label="PDF 도구"><a href="../merge/">합치기</a><a href="../split/">나누기</a><a href="../organize/">페이지 정리</a><a href="../jpg-to-pdf/">사진→PDF</a><a href="../pdf-to-jpg/">PDF→사진</a><a href="../pdf-to-text/">PDF→글자</a><a href="../compress/" class="on">용량 줄이기</a><a href="../page-numbers/">쪽 번호</a></nav>
 <a class="all" href="../">모든 도구</a></div></header>
-<nav class="tabs" aria-label="PDF 도구"><a href="../merge/">합치기</a><a href="../split/">나누기</a><a href="../organize/">페이지 정리</a><a href="../jpg-to-pdf/">사진→PDF</a><a href="../pdf-to-jpg/">PDF→사진</a><a href="../compress/" class="on" aria-current="page">용량 줄이기</a><a href="../page-numbers/">쪽 번호</a></nav>
+<nav class="tabs" aria-label="PDF 도구"><a href="../merge/">합치기</a><a href="../split/">나누기</a><a href="../organize/">페이지 정리</a><a href="../jpg-to-pdf/">사진→PDF</a><a href="../pdf-to-jpg/">PDF→사진</a><a href="../pdf-to-text/">PDF→글자</a><a href="../compress/" class="on" aria-current="page">용량 줄이기</a><a href="../page-numbers/">쪽 번호</a></nav>
 <main>
 <div class="ttl"><h1 data-recent="compress">PDF 용량 줄이기</h1>
 <p class="lead">메일에 안 붙거나 제출 용량을 넘는 PDF를 작게 줄여요. 줄어든 크기를 바로 보여 드려요.</p></div>
@@ -59,7 +59,7 @@ window.__GA4_STATIC = true;
 <div class="stage" hidden>
 <div class="sbar"><span class="info" aria-live="polite"></span><span class="sbtn"><button type="button" class="btn-sub add">+ 파일 더 넣기</button><button type="button" class="btn-sub reset">처음으로</button></span></div>
 <div class="wrap2"><div class="items"></div>
-<aside class="side"><form class="opt" novalidate><fieldset class="seg"><legend>얼마나 줄일까요</legend><div class="opts"><label><input type="radio" name="level" value="light"><span>글자 그대로</span></label><label><input type="radio" name="level" value="mid" checked><span>보통</span></label><label><input type="radio" name="level" value="strong"><span>많이</span></label></div></fieldset><p class="note" data-show="level=light">글자 선택·검색은 그대로 두고 파일 구조만 정리해요. 많이 줄지는 않아요.</p><p class="note" data-show="level=mid|strong">쪽을 이미지로 다시 담아서 크게 줄여요. 글자는 읽기 좋게 남지만 글자 선택·검색은 안 돼요.</p></form><div class="gob"><button type="button" class="btn go">용량 줄이기</button><p class="err" role="alert" hidden></p>
+<aside class="side"><form class="opt" novalidate><fieldset class="seg"><legend>얼마나 줄일까요</legend><div class="opts"><label><input type="radio" name="level" value="light"><span>글자 그대로</span></label><label><input type="radio" name="level" value="mid" checked><span>보통</span></label><label><input type="radio" name="level" value="strong"><span>많이</span></label><label><input type="radio" name="level" value="size"><span>용량 맞추기</span></label></div></fieldset><label class="f" data-show="level=size"><span class="t">이 크기 아래로 <small>(MB)</small></span><input type="number" name="target" value="5" min="0.2" step="0.1" inputmode="decimal"></label><p class="note" data-show="level=light">글자 선택·검색은 그대로 두고 파일 구조만 정리해요. 많이 줄지는 않아요.</p><p class="note" data-show="level=size">제출 용량 제한(예: 5MB)을 적으면 그 아래로 들어올 때까지 알아서 단계별로 줄여요. 글자 선택·검색은 안 돼요.</p><p class="note" data-show="level=mid|strong">쪽을 이미지로 다시 담아서 크게 줄여요. 글자는 읽기 좋게 남지만 글자 선택·검색은 안 돼요.</p></form><div class="gob"><button type="button" class="btn go">용량 줄이기</button><p class="err" role="alert" hidden></p>
 <div class="prog" hidden><div class="pbar"><i></i></div><span class="ptxt"></span></div></div></aside></div>
 </div>
 <div class="done" hidden aria-live="polite"></div>
@@ -75,7 +75,8 @@ window.__GA4_STATIC = true;
 <table><thead><tr><th>방법</th><th>줄어드는 정도</th><th>어울리는 파일</th></tr></thead><tbody>
 <tr><td>글자 그대로</td><td>조금 (0~20%)</td><td>글자 위주 문서, 계약서</td></tr>
 <tr><td>보통</td><td>많이 (보통 50~85%)</td><td>스캔본, 사진이 들어간 보고서</td></tr>
-<tr><td>많이</td><td>아주 많이</td><td>용량 제한이 빡빡한 제출, 휴대폰으로 보낼 때</td></tr></tbody></table>
+<tr><td>많이</td><td>아주 많이</td><td>용량 제한이 빡빡한 제출, 휴대폰으로 보낼 때</td></tr>
+<tr><td>용량 맞추기</td><td>정한 크기 아래로</td><td>"5MB 이하" 같은 제출 기준이 있을 때</td></tr></tbody></table>
 <p>이미 작은 PDF는 더 줄지 않을 수 있어요. 그럴 때는 원본이 더 작다고 알려 드리고, 커진 파일은 받지 않도록 막아 둬요.</p>
 <h2>메일·제출 용량 기준</h2>
 <ul><li>지메일·네이버 메일 일반 첨부: 25MB 안팎 (넘으면 대용량 첨부로 바뀌어요)</li>
@@ -86,7 +87,7 @@ window.__GA4_STATIC = true;
 <aside class="more">
 <h2>같이 쓰면 좋은 도구</h2>
 <ul class="tools"><li data-k="PDF 합치기 여러 PDF를 순서대로 한 파일로 pdf 합치기 병합 여러개 하나로 합치기 merge"><a href="../merge/" class="tc"><i class="ic" style="--c:#f04452"><svg class="svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h7l4 4v6"/><path d="M6 3v12"/><path d="M6 21h12"/><path d="M12 13v8"/><path d="M9 18l3 3 3-3"/></svg></i><b>PDF 합치기</b><small>여러 PDF를 순서대로 한 파일로</small></a></li><li data-k="사진을 PDF로 JPG·PNG·아이폰 사진을 한 PDF로 jpg pdf 변환 사진 pdf 만들기 이미지 pdf png pdf 스캔 아이폰 heic"><a href="../jpg-to-pdf/" class="tc"><i class="ic" style="--c:#03b26c"><svg class="svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="13" height="11" rx="2"/><path d="M3 13l4-3.5 4 3.5 2-1.5 3 2.5"/><circle cx="12" cy="8.5" r="1.2"/><path d="M18 9h3v12H9v-3"/></svg></i><b>사진을 PDF로</b><small>JPG·PNG·아이폰 사진을 한 PDF로</small></a></li><li data-k="PDF를 사진으로 각 쪽을 JPG·PNG 이미지로 저장 pdf jpg 변환 pdf 이미지 변환 png pdf 사진 캡처 저장"><a href="../pdf-to-jpg/" class="tc"><i class="ic" style="--c:#00a3d9"><svg class="svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5"/><path d="M8 18l3-3 2 2 1.5-1.5L17 18"/><circle cx="10" cy="12" r="1.1"/></svg></i><b>PDF를 사진으로</b><small>각 쪽을 JPG·PNG 이미지로 저장</small></a></li></ul>
-<p class="moreall"><a href="../">PDF 도구 7가지 전체 보기 →</a></p>
+<p class="moreall"><a href="../">PDF 도구 8가지 전체 보기 →</a></p>
 <section class="cp" aria-label="쿠팡 상품"><p class="cp-t">디지털·사무용 인기 상품</p><div class="cp-b"><script src="https://ads-partners.coupang.com/g.js"></script><script>(function(o){var p=document.currentScript.parentNode;o.width=String(Math.min(680,p.clientWidth||340));new PartnersCoupang.G(o)})({"id": 1065816, "template": "carousel", "trackingCode": "AF5140895", "height": "140", "tsource": ""})</script></div><p class="cp-d">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></section>
 </aside></div>
 <section class="sis"><h2>함께 쓰면 좋은 무료 도구</h2><ul class="slist"><li><a href="https://hibil202.github.io/Semteo/"><i class="ic" aria-hidden="true">🧮</i><b>셈터 생활 계산기</b><small>연말정산·실업급여·퇴직금·대출 이자 계산과 인터넷 속도 측정</small></a></li><li><a href="https://hibil202.github.io/car/"><i class="ic" aria-hidden="true">🚗</i><b>차셈 자동차 계산기</b><small>자동차세·연납 할인·취등록세·할부·유류비 계산</small></a></li><li><a href="https://hibil202.github.io/random-picker/"><i class="ic" aria-hidden="true">🎯</i><b>골라줘</b><small>구슬 레이스·룰렛·사다리타기로 공정하게 뽑기</small></a></li><li><a href="https://hibil202.github.io/welfare-calculator/"><i class="ic" aria-hidden="true">♿</i><b>복지계산기</b><small>장애인 가구 자동차세·전기·가스·통신비 감면 계산</small></a></li></ul></section>
@@ -97,7 +98,7 @@ window.__GA4_STATIC = true;
 <p class="sisl">다른 무료 도구: <a href="https://hibil202.github.io/Semteo/">셈터 생활 계산기</a><a href="https://hibil202.github.io/car/">차셈</a><a href="https://hibil202.github.io/random-picker/">골라줘</a><a href="https://hibil202.github.io/welfare-calculator/">복지계산기</a><a href="https://hibil202.github.io/creator-toolkit/">HookCraft</a></p>
 <p>PDF공방 · PDF 합치기·나누기·용량 줄이기·사진 변환을 내 기기에서 바로. 파일은 서버로 전송되지 않고 이용자의 기기 안에서만 처리됩니다.</p>
 </div></footer>
-<script src="../js/core.js?v=7e94fca2" defer></script><script src="../js/app.js?v=7e94fca2" defer></script>
-<script src="../js/site.js?v=7e94fca2" defer></script>
+<script src="../js/core.js?v=6df50e0f" defer></script><script src="../js/app.js?v=6df50e0f" defer></script>
+<script src="../js/site.js?v=6df50e0f" defer></script>
 </body>
 </html>

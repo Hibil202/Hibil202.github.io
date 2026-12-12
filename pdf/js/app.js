@@ -337,6 +337,7 @@
     html += '<div class="dmore"><button type="button" class="lnk again">다른 파일로 하기</button>' +
       (T.h.keep === false ? "" : '<button type="button" class="lnk back">설정 바꿔서 다시 하기</button>') + '</div>';
     d.innerHTML = html; d.hidden = false;
+    if (res.after) res.after(d);
     var files = outs.map(function (o) { try { return new File([o.blob], o.name, { type: o.blob.type }); } catch (e) { return null; } }).filter(Boolean);
     var dl = $(".dl", d), sh = $(".sh", d);
     if (dl) dl.addEventListener("click", function () {
@@ -690,6 +691,79 @@
     reset: function (T) { T.grid = null; T.pages = null; }
   };
 
+  /* PDF 글자 뽑기 */
+  function pageText(tc) {
+    var out = "", lastY = null, lastH = 0;
+    tc.items.forEach(function (it) {
+      if (typeof it.str !== "string") return;
+      var y = it.transform[5], h = Math.abs(it.transform[3]) || it.height || 10;
+      if (it.str && lastY !== null) {
+        var nl = /\n$/.test(out);
+        if (!nl && out && Math.abs(y - lastY) > h * 0.6) { out += "\n"; nl = true; }
+        if (nl && lastY - y > lastH * 1.9) out += "\n";
+      }
+      out += it.str;
+      if (it.hasEOL) out += "\n";
+      if (it.str) { lastY = y; lastH = h; }
+    });
+    return out.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+  }
+  function copyText(t) {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+    return new Promise(function (ok, no) {
+      var ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy") ? ok() : no(); } catch (e) { no(e); }
+      document.body.removeChild(ta);
+    });
+  }
+  UI.pdf2txt = {
+    keep: true,
+    add: function (T, docs) {
+      var d = docs[0];
+      pageGrid(T, docs, { cls: "plain" }).then(function () { if (d.n) T.info.textContent = d.name + " · " + d.n + "쪽"; UI.pdf2txt.opt(T); });
+    },
+    opt: function (T) { var n = T.pages ? T.pages.length : 0; T.go.textContent = n ? n + "쪽에서 글자 뽑기" : "글자 뽑기"; },
+    check: function () { return null; },
+    run: function (T) {
+      var d = T.docs[0], mark = T.opt("sep") === "mark", base = C.baseName(d.name);
+      return d.pjReady.then(function (pj) {
+        var n = pj.numPages, parts = [], chars = 0, chain = Promise.resolve();
+        for (var i = 1; i <= n; i++) (function (k) {
+          chain = chain.then(function () { return pj.getPage(k); }).then(function (pg) {
+            return pg.getTextContent().then(function (tc) {
+              pg.cleanup();
+              var t = pageText(tc);
+              chars += t.replace(/\s/g, "").length;
+              parts.push(mark ? "──── " + k + "쪽 ────\n" + t : t);
+              T.progress(k / n, k + "/" + n + "쪽 읽는 중…");
+              return tick();
+            });
+          });
+        })(i);
+        return chain.then(function () {
+          if (chars < Math.max(5, n * 3)) return { outs: [], title: "뽑을 글자가 없어요", note: "스캔하거나 사진으로 만든 PDF라서 글자가 그림으로만 들어 있어요. 원본 문서(한글·워드)가 있다면 그 파일을 쓰는 게 가장 정확해요." };
+          var text = parts.filter(function (x) { return x; }).join("\n\n") + "\n";
+          var prev = text.length > 200000 ? text.slice(0, 200000) + "\n…(미리보기는 여기까지예요. 전체는 받기로 저장하세요)" : text;
+          return {
+            outs: [{ blob: new Blob(["\ufeff" + text], { type: "text/plain;charset=utf-8" }), name: base + ".txt" }],
+            title: "글자 " + chars.toLocaleString("ko-KR") + "자를 뽑았어요", note: n + "쪽 · 바로 복사하거나 TXT로 받으세요",
+            extra: '<div class="txw"><textarea class="txo" readonly spellcheck="false" aria-label="뽑은 글자">' + esc(prev) + '</textarea><button type="button" class="btn-sub cpy">모두 복사</button></div>',
+            after: function (dn) {
+              var b = $(".cpy", dn), ta = $(".txo", dn);
+              b.addEventListener("click", function () {
+                copyText(text).then(function () { b.textContent = "복사했어요"; b.classList.add("okd"); setTimeout(function () { b.textContent = "모두 복사"; b.classList.remove("okd"); }, 1800); },
+                  function () { ta.focus(); ta.select(); b.textContent = "선택된 글자를 복사하세요"; });
+                ev("pdf_copy", { tool: T.ui });
+              });
+            }
+          };
+        });
+      });
+    },
+    reset: function (T) { T.grid = null; T.pages = null; }
+  };
+
   UI.compress = {
     add: function (T, docs) {
       var d = docs[0];
@@ -701,15 +775,38 @@
     },
     check: function () { return null; },
     run: function (T) {
-      var d = T.docs[0], lv = T.opt("level"), base = C.baseName(d.name), p;
-      if (lv === "light") {
+      var d = T.docs[0], lv = T.opt("level"), base = C.baseName(d.name), p, tgt = 0;
+      if (lv === "size") {
+        tgt = Math.round(parseFloat(String(T.opt("target") || "").replace(",", ".")) * 1048576);
+        if (!(tgt > 0)) return Promise.reject(new Error("§맞출 용량을 MB로 적어 주세요. 예: 5"));
+        if (d.size <= tgt) return Promise.resolve({ outs: [], title: "이미 " + C.fmtSize(tgt) + "보다 작아요", note: "지금 파일(" + C.fmtSize(d.size) + ")을 그대로 쓰면 돼요." });
+        var steps = [[150, 0.75], [125, 0.68], [105, 0.6], [90, 0.52], [75, 0.45], [62, 0.4], [50, 0.34]], si = 0, best = null, tries = 0;
+        var attempt = function () {
+          var st = steps[si]; tries++;
+          return rasterize(d, st[0], st[1], function (k, n) { T.progress(Math.min(0.97, (si + k / n) / steps.length), tries + "번째 맞춰 보는 중 · " + k + "/" + n + "쪽"); }).then(function (b) {
+            if (!best || b.byteLength < best.byteLength) best = b;
+            if (b.byteLength <= tgt) return b;
+            si += b.byteLength > tgt * 2.2 ? 2 : 1;
+            if (si >= steps.length) { var err = new Error("short"); err.best = best; throw err; }
+            return attempt();
+          });
+        };
+        p = attempt();
+      } else if (lv === "light") {
         p = pdfLib().then(function (L) { return L.PDFDocument.load(d.bytes, { updateMetadata: false }); }).then(function (doc) { T.progress(0.6, "정리하는 중…"); return doc.save({ useObjectStreams: true }); })
           .catch(function (e) { if (/encrypt/i.test(String(e && e.message))) throw new Error("§보호된 PDF라서 '글자 그대로'로는 줄일 수 없어요. '보통'이나 '많이'를 골라 주세요."); throw e; });
       } else {
         var dpi = lv === "strong" ? 85 : 125, q = lv === "strong" ? 0.5 : 0.68;
         p = rasterize(d, dpi, q, function (k, n) { T.progress(k / n, k + "/" + n + "쪽 줄이는 중…"); });
       }
-      return p.then(function (b) {
+      return p.catch(function (e) {
+        if (!(e && e.best)) throw e;
+        var b = e.best;
+        if (b.byteLength >= d.size * 0.97) return { outs: [], title: C.fmtSize(tgt) + " 아래로는 줄이기 어려워요", note: "가장 작게 줄여도 " + C.fmtSize(b.byteLength) + "예요. PDF 나누기로 파일을 둘로 나눠 내는 방법이 있어요." };
+        return { outs: [{ blob: new Blob([b], { type: "application/pdf" }), name: base + "_줄임.pdf" }], title: C.fmtSize(tgt) + "까지는 못 줄였어요",
+          note: "가장 작게 줄인 결과는 " + C.fmtSize(b.byteLength) + "예요. 더 줄이려면 PDF 나누기로 파일을 둘로 나눠 내세요." };
+      }).then(function (b) {
+        if (!(b instanceof Uint8Array) && !(b instanceof ArrayBuffer)) return b;
         var before = d.size, after = b.byteLength, pct = Math.round((1 - after / before) * 100);
         var bars = '<div class="cmp"><div><small>원래</small><b>' + C.fmtSize(before) + '</b><i style="--w:100%"></i></div><div><small>줄인 뒤</small><b>' + C.fmtSize(after) +
           '</b><i class="a" style="--w:' + Math.max(3, Math.min(100, after / before * 100)) + '%"></i></div></div>';
@@ -717,7 +814,7 @@
           return { outs: [], title: "이 파일은 더 줄이기 어려워요", note: "줄인 결과(" + C.fmtSize(after) + ")가 원래 파일과 비슷하거나 더 커요. 원래 파일을 그대로 쓰세요." +
             (lv !== "strong" ? " 더 줄여야 한다면 '많이'로 다시 해 보세요." : ""), extra: bars };
         }
-        return { outs: [{ blob: new Blob([b], { type: "application/pdf" }), name: base + "_줄임.pdf" }], title: pct + "% 줄였어요", note: C.fmtSize(before) + " → " + C.fmtSize(after) + (lv === "light" ? "" : " · 글자 선택은 안 돼요"), extra: bars };
+        return { outs: [{ blob: new Blob([b], { type: "application/pdf" }), name: base + "_줄임.pdf" }], title: pct + "% 줄였어요" + (tgt ? " · " + C.fmtSize(tgt) + " 이하" : ""), note: C.fmtSize(before) + " → " + C.fmtSize(after) + (lv === "light" ? "" : " · 글자 선택은 안 돼요"), extra: bars };
       });
     }
   };
@@ -834,6 +931,7 @@
   function sampleFiles(ui) {
     if (ui === "img2pdf") return Promise.all([samplePhoto("바다.jpg", 1600, 1067, "#3182f6", "#00c4b4", "사진 1"), samplePhoto("노을.jpg", 1067, 1600, "#ff8a00", "#f04452", "사진 2"), samplePhoto("숲.jpg", 1200, 1200, "#03b26c", "#1b64da", "사진 3")]);
     if (ui === "merge") return Promise.all([samplePdf("견적서.pdf", "견적서", 3, TINT[1]), samplePdf("계약서.pdf", "계약서", 2, TINT[2])]);
+    if (ui === "pdf2txt") return fetch(VEND + "sample-meeting.pdf").then(function (r) { if (!r.ok) throw new Error("sample"); return r.blob(); }).then(function (b) { return [new File([b], "회의록_예시.pdf", { type: "application/pdf" })]; });
     if (ui === "compress") return samplePdf("스캔본_예시.pdf", "2027 예시 보고서", 4, TINT[0], false, true).then(function (f) { return [f]; });
     return samplePdf("예시_보고서.pdf", "2027 예시 보고서", 6, TINT[0], ui === "organize" || ui === "pagenum").then(function (f) { return [f]; });
   }
@@ -876,7 +974,7 @@
 
   function quickDrop(qd) {
     var inp = $("#qdin"), box = $(".qdo", qd), files = [];
-    var T = { pdf: [["merge", "PDF 합치기"], ["compress", "용량 줄이기"], ["split", "나누기·쪽 뽑기"], ["organize", "페이지 정리"], ["pdf-to-jpg", "사진으로 바꾸기"], ["page-numbers", "쪽 번호 넣기"]] };
+    var T = { pdf: [["merge", "PDF 합치기"], ["compress", "용량 줄이기"], ["split", "나누기·쪽 뽑기"], ["organize", "페이지 정리"], ["pdf-to-jpg", "사진으로 바꾸기"], ["pdf-to-text", "글자 뽑기"], ["page-numbers", "쪽 번호 넣기"]] };
     function pickBtn(slug, label, main) { return '<a class="' + (main ? "btn" : "btn-sub") + '" href="' + ROOT + slug + '/?from=home" data-slug="' + slug + '">' + label + "</a>"; }
     function show(list) {
       files = list;
