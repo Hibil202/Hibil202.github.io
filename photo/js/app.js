@@ -1,0 +1,746 @@
+/* 줄여줘 — 화면 동작 (사진 고르기, 처리, 결과, 저장) */
+(function () {
+  "use strict";
+  var L = window.JL, $ = function (s, r) { return (r || document).querySelector(s); };
+  var APP = $(".app");
+  if (!APP || !L) return;
+  var TOOL = APP.getAttribute("data-tool"), FORM = $("#opts"), INPUT = $("#file"), DROP = $("#drop");
+  var WORK = $("#work"), OUT = $("#out"), ACT = $("#act"), BAR = $("#bar");
+  var MULTI = TOOL !== "crop" && TOOL !== "idphoto";
+  var IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var COARSE = window.matchMedia && matchMedia("(pointer:coarse)").matches;
+  var MAXPX = IOS ? 16e6 : 50e6;
+  var OKEY = "jy-opts-" + TOOL;
+  var webpOK = null;
+
+  /* ---------- 설정 저장·복원, 보이기/숨기기 ---------- */
+  function opts() {
+    var o = {};
+    new FormData(FORM).forEach(function (v, k) { o[k] = v; });
+    FORM.querySelectorAll("input[type=checkbox]").forEach(function (c) { o[c.name] = c.checked; });
+    return o;
+  }
+  function restore() {
+    try {
+      var o = JSON.parse(localStorage.getItem(OKEY) || "null");
+      if (!o) return;
+      Object.keys(o).forEach(function (k) {
+        FORM.querySelectorAll('[name="' + k + '"]').forEach(function (el) {
+          if (el.type === "radio") el.checked = el.value === String(o[k]);
+          else if (el.type === "checkbox") el.checked = !!o[k];
+          else el.value = o[k];
+        });
+      });
+    } catch (e) {}
+  }
+  function syncUi() {
+    var o = opts();
+    FORM.querySelectorAll("[data-show]").forEach(function (el) {
+      var p = el.getAttribute("data-show").split("="), vals = p[1].split(",");
+      el.hidden = vals.indexOf(String(o[p[0]])) < 0;
+    });
+    FORM.querySelectorAll("[data-out]").forEach(function (el) { el.textContent = o[el.getAttribute("data-out")]; });
+    FORM.querySelectorAll("[data-fill]").forEach(function (box) {
+      var v = String(o[box.getAttribute("data-fill")]);
+      box.querySelectorAll("button").forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-v") === v); });
+    });
+    hint(o);
+  }
+  function hint(o) {
+    var h = FORM.querySelector("[data-hint]");
+    if (!h) return;
+    var t = "";
+    if (TOOL === "compress" && o.fmt === "webp" && webpOK === false) t = "이 브라우저는 WEBP로 저장할 수 없어서 JPG로 저장돼요.";
+    if (TOOL === "convert" && o.fmt === "webp" && webpOK === false) t = "이 브라우저는 WEBP로 저장할 수 없어서 JPG로 저장돼요. 크롬·엣지·삼성 인터넷에서는 WEBP가 됩니다.";
+    if (TOOL === "convert" && o.fmt === "png") t = "PNG는 화질 손실이 없는 대신 사진 용량이 커져요.";
+    h.textContent = t; h.hidden = !t;
+  }
+
+  /* ---------- 이미지 읽기 ---------- */
+  var heicP = null;
+  function loadHeic() {
+    if (window.heic2any) return Promise.resolve(window.heic2any);
+    if (!heicP) heicP = new Promise(function (ok, no) {
+      var s = document.createElement("script");
+      s.src = new URL("js/heic2any.min.js", document.querySelector('script[src*="app.js"]').src).href;
+      s.onload = function () { window.heic2any ? ok(window.heic2any) : no(new Error("heic")); };
+      s.onerror = function () { heicP = null; no(new Error("load")); };
+      document.head.appendChild(s);
+    });
+    return heicP;
+  }
+  function imgDecode(blob) {
+    return new Promise(function (ok, no) {
+      var url = URL.createObjectURL(blob), im = new Image();
+      im.onload = function () {
+        var go = function () { ok({ img: im, w: im.naturalWidth, h: im.naturalHeight, url: url }); };
+        im.decode ? im.decode().then(go, go) : go();
+      };
+      im.onerror = function () { URL.revokeObjectURL(url); no(new Error("decode")); };
+      im.src = url;
+    });
+  }
+  /* item.view: 화면에 보여 줄 수 있는 blob (HEIC는 바꾼 JPG) */
+  function decode(item, onStep) {
+    var blob = item.view || item.file;
+    return imgDecode(blob).then(function (r) {
+      if (!r.w) throw new Error("empty");
+      if (!item.view) item.view = item.file;
+      item.w = r.w; item.h = r.h;
+      return r;
+    }).catch(function (err) {
+      if (item.mime !== "image/heic" || item.view !== undefined && item.view !== item.file) throw err;
+      onStep && onStep("HEIC 읽는 중…");
+      return loadHeic().then(function (h2a) {
+        return h2a({ blob: item.file, toType: "image/jpeg", quality: 0.95 });
+      }).then(function (b) {
+        item.view = Array.isArray(b) ? b[0] : b;
+        return imgDecode(item.view);
+      }).then(function (r) { item.w = r.w; item.h = r.h; return r; });
+    });
+  }
+  function release(r) { if (r && r.url) URL.revokeObjectURL(r.url); }
+
+  /* ---------- 그리기·저장 ---------- */
+  function canvasOf(w, h) { var c = document.createElement("canvas"); c.width = w; c.height = h; return c; }
+  function freeCanvas(c) { if (c) { c.width = 1; c.height = 1; } }
+  /* src 이미지의 (sx,sy,sw,sh) 부분을 w×h로 그리기 — 많이 줄일 땐 반씩 단계적으로 줄여 선명하게 */
+  function draw(src, w, h, fillWhite, crop) {
+    var sx = 0, sy = 0, sw = src.width || src.naturalWidth, sh = src.height || src.naturalHeight;
+    if (crop) { sx = crop.x; sy = crop.y; sw = crop.w; sh = crop.h; }
+    var cur = src, cx = sx, cy = sy, cw = sw, ch = sh, tmp = null;
+    while (cw / 2 >= w * 1.05 && ch / 2 >= h * 1.05) {
+      var nw = Math.round(cw / 2), nh = Math.round(ch / 2), c = canvasOf(nw, nh), g = c.getContext("2d");
+      g.imageSmoothingEnabled = true; g.imageSmoothingQuality = "high";
+      g.drawImage(cur, cx, cy, cw, ch, 0, 0, nw, nh);
+      if (tmp) freeCanvas(tmp);
+      tmp = c; cur = c; cx = 0; cy = 0; cw = nw; ch = nh;
+    }
+    var out = canvasOf(w, h), ctx = out.getContext("2d");
+    if (fillWhite) { ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, w, h); }
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(cur, cx, cy, cw, ch, 0, 0, w, h);
+    if (tmp) freeCanvas(tmp);
+    return out;
+  }
+  function encode(c, mime, q) {
+    return new Promise(function (ok, no) {
+      c.toBlob(function (b) { b ? ok(b) : no(new Error("encode")); }, mime, q);
+    }).then(function (b) {
+      if (mime === "image/webp") webpOK = b.type === "image/webp";
+      if (b.type !== mime && mime !== "image/png") {
+        return new Promise(function (ok) { c.toBlob(ok, "image/jpeg", q); });
+      }
+      return b;
+    });
+  }
+  function checkWebp() {
+    var c = canvasOf(2, 2);
+    return new Promise(function (ok) { c.toBlob(function (b) { webpOK = !!b && b.type === "image/webp"; ok(); }, "image/webp", 0.8); });
+  }
+  /* 목표 용량 안으로: 화질을 먼저 낮추고, 그래도 크면 픽셀을 줄임 */
+  function toTarget(src, w, h, mime, target, crop, live) {
+    var fill = mime === "image/jpeg", round = 0, best = null;
+    function step(cw, ch) {
+      if (!live()) return Promise.reject(new Error("stale"));
+      var c = draw(src, cw, ch, fill, crop);
+      var finish = function (b) { freeCanvas(c); return b; };
+      if (mime === "image/png") {
+        return encode(c, mime).then(finish).then(function (b) {
+          if (!best || b.size < best.blob.size) best = { blob: b, w: cw, h: ch };
+          if (b.size <= target || round++ > 6) return best;
+          var f = Math.max(0.4, Math.min(0.9, Math.sqrt(target / b.size) * 0.95));
+          return step(Math.max(1, Math.round(cw * f)), Math.max(1, Math.round(ch * f)));
+        });
+      }
+      var lo = 0.4, hi = 0.92, fit = null, last = null, i = 0;
+      function probe(q) {
+        return encode(c, mime, q).then(function (b) {
+          last = b;
+          if (b.size <= target) { if (!fit || b.size > fit.size) fit = b; lo = q; } else hi = q;
+        });
+      }
+      return probe(hi).then(function () {
+        if (fit) return;
+        return probe(lo).then(function () {
+          if (!fit) return;
+          function loop() {
+            if (i++ >= 5 || hi - lo < 0.02) return;
+            return probe((lo + hi) / 2).then(loop);
+          }
+          return loop();
+        });
+      }).then(function () {
+        freeCanvas(c);
+        if (fit) return { blob: fit, w: cw, h: ch };
+        if (!best || last.size < best.blob.size) best = { blob: last, w: cw, h: ch };
+        if (round++ > 6) return best;
+        var f = Math.max(0.35, Math.min(0.92, Math.sqrt(target / last.size) * 0.92));
+        return step(Math.max(1, Math.round(cw * f)), Math.max(1, Math.round(ch * f)));
+      });
+    }
+    return step(w, h);
+  }
+
+  /* ---------- 목록 (여러 장 도구) ---------- */
+  var items = [], gen = 0, busy = false, seq = 0;
+  var FMTNAME = { "image/jpeg": "JPG", "image/png": "PNG", "image/webp": "WEBP", "image/heic": "HEIC", "image/gif": "GIF", "image/avif": "AVIF", "image/bmp": "BMP" };
+  var SUFFIX = { compress: "_min", resize: "", convert: "", heic: "", location: "_clean" };
+
+  function addFiles(list) {
+    var files = Array.prototype.filter.call(list || [], function (f) {
+      return /^image\//.test(f.type) || /\.(heic|heif|avif|jpe?g|png|webp|gif|bmp)$/i.test(f.name);
+    });
+    if (!files.length) { toast("사진 파일만 넣을 수 있어요"); return; }
+    if (!MULTI) { single(files[0]); if (files.length > 1) toast("한 번에 한 장씩 할 수 있어요. 첫 장을 열었어요"); return; }
+    files.forEach(function (f) {
+      var it = { id: ++seq, file: f, name: f.name || "사진.jpg", size: f.size, st: "wait" };
+      items.push(it); row(it);
+    });
+    APP.classList.add("has");
+    if (TOOL === "pdf") { ACT.hidden = false; summary(); return; }
+    run();
+  }
+
+  function row(it) {
+    var li = document.createElement("li");
+    li.className = "it wait";
+    li.innerHTML = '<button type="button" class="th" aria-label="원본과 비교"><i class="sp"></i></button>' +
+      '<div class="meta"><b class="nm"></b><span class="sz">기다리는 중…</span><span class="dim"></span><span class="note"></span></div>' +
+      '<div class="act"></div>';
+    $(".nm", li).textContent = it.name;
+    it.el = li;
+    list().appendChild(li);
+    li.querySelector(".th").addEventListener("click", function () { compare(it); });
+    if (TOOL === "pdf") {
+      var a = $(".act", li);
+      a.innerHTML = '<button type="button" class="ib" data-mv="-1" aria-label="위로">↑</button><button type="button" class="ib" data-mv="1" aria-label="아래로">↓</button><button type="button" class="ib x" aria-label="빼기">✕</button>';
+      a.addEventListener("click", function (ev) {
+        var b = ev.target.closest("button"); if (!b) return;
+        if (b.classList.contains("x")) return remove(it);
+        var i = items.indexOf(it), j = i + +b.getAttribute("data-mv");
+        if (j < 0 || j >= items.length) return;
+        items.splice(i, 1); items.splice(j, 0, it);
+        var ul = list(); items.forEach(function (x) { ul.appendChild(x.el); });
+        li.animate && li.animate([{ transform: "scale(.97)" }, { transform: "none" }], { duration: 220, easing: "ease-out" });
+      });
+      thumbQ = thumbQ.then(function () { return items.indexOf(it) >= 0 ? pdfThumb(it) : null; });
+    }
+  }
+  var thumbQ = Promise.resolve();
+  function list() {
+    var ul = $("ul.list", WORK);
+    if (!ul) { ul = document.createElement("ul"); ul.className = "list"; WORK.appendChild(ul); }
+    return ul;
+  }
+  function remove(it) {
+    var i = items.indexOf(it); if (i < 0) return;
+    items.splice(i, 1);
+    if (it.out && it.out.url) URL.revokeObjectURL(it.out.url);
+    if (it.thumb) URL.revokeObjectURL(it.thumb);
+    it.el.remove();
+    if (!items.length) reset(); else summary();
+  }
+  function reset() {
+    items.forEach(function (it) { if (it.out && it.out.url) URL.revokeObjectURL(it.out.url); if (it.thumb) URL.revokeObjectURL(it.thumb); });
+    items = []; gen++; WORK.innerHTML = ""; OUT.innerHTML = ""; BAR.hidden = true; APP.classList.remove("has");
+    if (ACT) ACT.hidden = true;
+    document.body.classList.remove("barred");
+  }
+
+  function run() {
+    gen++;
+    items.forEach(function (it) { if (it.st !== "err") it.st = "wait"; it.el && it.el.classList.add("wait"); });
+    summary();
+    if (!busy) next();
+  }
+  function next() {
+    var it = items.find(function (x) { return x.st === "wait"; });
+    if (!it) { busy = false; summary(); return; }
+    busy = true; it.st = "work";
+    var my = gen, live = function () { return my === gen && items.indexOf(it) >= 0; };
+    $(".sz", it.el).textContent = "처리 중…";
+    process(it, live).then(function (res) {
+      if (!live()) return;
+      show(it, res); it.st = "done";
+    }).catch(function (err) {
+      if (!live() || (err && err.message === "stale")) return;
+      it.st = "err"; it.el.classList.remove("wait"); it.el.classList.add("err");
+      $(".sz", it.el).textContent = err && err.message === "load" ? "HEIC 변환 도구를 못 불러왔어요. 인터넷 연결을 확인해 주세요" : "이 사진은 열 수 없어요";
+    }).then(function () { setTimeout(next, 0); });
+  }
+
+  function readHead(it) {
+    if (it.u8) return Promise.resolve(it.u8);
+    return it.file.arrayBuffer().then(function (b) {
+      it.u8 = new Uint8Array(b);
+      it.mime = L.sniff(it.u8) || it.file.type || "image/jpeg";
+      if (it.mime === "image/heif") it.mime = "image/heic";
+      it.exif = L.parseExif(it.u8);
+      return it.u8;
+    });
+  }
+
+  function outMime(src, want) {
+    var m = want === "same" ? src : want;
+    if (!/^image\/(jpeg|png|webp)$/.test(m)) m = "image/jpeg";
+    if (m === "image/webp" && webpOK === false) m = "image/jpeg";
+    return m;
+  }
+
+  function process(it, live) {
+    var o = opts();
+    return readHead(it).then(function () {
+      if (TOOL === "location") return locationJob(it, live);
+      return decode(it, function (s) { $(".sz", it.el).textContent = s; }).then(function (r) {
+        var src = r.img, W = r.w, H = r.h, mime, q = 0.92, size, target = 0;
+        if (TOOL === "compress") {
+          mime = outMime(it.mime, o.fmt);
+          size = L.fitSize(W, H, { mode: "max", max: +o.max, maxPixels: MAXPX });
+          if (o.target === "custom") target = Math.max(5, +o.tkb || 0) * 1024;
+          else if (o.target !== "auto") target = +o.target * 1024;
+          q = 0.8;
+        } else if (TOOL === "heic") {
+          mime = o.fmt === "png" ? "image/png" : "image/jpeg";
+          size = L.fitSize(W, H, { mode: "max", max: +o.max, maxPixels: MAXPX });
+        } else if (TOOL === "resize") {
+          mime = outMime(it.mime, o.fmt);
+          size = L.fitSize(W, H, { mode: o.rmode, max: +o.max, w: +o.w, h: +o.h, keep: !!o.keep, pct: +o.pct, maxPixels: MAXPX });
+        } else if (TOOL === "convert") {
+          mime = outMime(it.mime, o.fmt);
+          q = (+o.q || 90) / 100;
+          size = L.fitSize(W, H, { maxPixels: MAXPX });
+        }
+        var job;
+        if (target) job = toTarget(src, size.w, size.h, mime, target, null, live);
+        else {
+          var c = draw(src, size.w, size.h, mime === "image/jpeg");
+          job = encode(c, mime, q).then(function (b) { freeCanvas(c); return { blob: b, w: size.w, h: size.h }; });
+        }
+        return job.then(function (res) {
+          release(r);
+          res.capped = size.w * size.h < W * H && (TOOL === "heic" || TOOL === "convert") && !(+o.max);
+          res.srcW = W; res.srcH = H;
+          // 이미 더 작은 원본은 그대로(정보만 지운 원본) 돌려줌
+          if (TOOL === "compress" && res.blob.size >= it.size && (res.blob.type === it.mime) && size.w === W) {
+            var same = it.mime === "image/jpeg" ? L.stripJpeg(it.u8, it.exif && it.exif.orientation) : it.mime === "image/png" ? L.stripPng(it.u8) : null;
+            if (same) { res.blob = new Blob([same], { type: it.mime }); res.kept = true; }
+          }
+          if (TOOL === "compress" && !res.kept && res.blob.size >= it.size) {
+            res.bigger = true;
+          }
+          if (target && res.blob.size > target) res.over = true;
+          return res;
+        }, function (e) { release(r); throw e; });
+      });
+    });
+  }
+
+  function locationJob(it, live) {
+    var ex = it.exif || {}, out = null;
+    if (it.mime === "image/jpeg") out = L.stripJpeg(it.u8, ex.orientation);
+    else if (it.mime === "image/png") out = L.stripPng(it.u8);
+    if (out) {
+      var blob = new Blob([out], { type: it.mime });
+      return imgDecode(blob).then(function (r) { release(r); return { blob: blob, w: r.w, h: r.h, lossless: true, srcW: r.w, srcH: r.h }; });
+    }
+    return decode(it).then(function (r) {
+      var mime = it.mime === "image/webp" && webpOK ? "image/webp" : "image/jpeg";
+      var size = L.fitSize(r.w, r.h, { maxPixels: MAXPX }), c = draw(r.img, size.w, size.h, mime === "image/jpeg");
+      return encode(c, mime, 0.95).then(function (b) { freeCanvas(c); release(r); return { blob: b, w: size.w, h: size.h, srcW: r.w, srcH: r.h }; });
+    });
+  }
+
+  function outName(it, blob) {
+    var base = L.baseName(it.name), suf = SUFFIX[TOOL] || "";
+    if (TOOL === "resize") suf = "_" + blob._w + "x" + blob._h;
+    return base + suf + "." + L.extOf(blob.type);
+  }
+
+  function show(it, res) {
+    if (it.out && it.out.url) URL.revokeObjectURL(it.out.url);
+    res.blob._w = res.w; res.blob._h = res.h;
+    var url = URL.createObjectURL(res.blob), name = outName(it, res.blob);
+    it.out = { blob: res.blob, url: url, name: name, w: res.w, h: res.h };
+    var li = it.el, th = $(".th", li);
+    li.classList.remove("wait", "err");
+    th.innerHTML = '<img alt="" decoding="async">';
+    $("img", th).src = url;
+    var diff = res.blob.size - it.size, pct = Math.round(diff / it.size * 100);
+    var sz = $(".sz", li);
+    sz.innerHTML = "";
+    sz.appendChild(document.createTextNode(L.fmtBytes(it.size) + " → "));
+    var em = document.createElement("em"); em.textContent = L.fmtBytes(res.blob.size); sz.appendChild(em);
+    if (TOOL !== "location") {
+      var bd = document.createElement("i");
+      bd.className = "pct" + (diff > 0 ? " up" : "");
+      bd.textContent = diff > 0 ? "+" + Math.min(999, pct) + "%" : (pct === 0 ? "0%" : "−" + Math.abs(pct) + "%");
+      sz.appendChild(bd);
+    }
+    var dim = (res.srcW && (res.srcW !== res.w || res.srcH !== res.h)) ? res.srcW + "×" + res.srcH + " → " + res.w + "×" + res.h : res.w + "×" + res.h;
+    $(".dim", li).textContent = dim + " · " + (FMTNAME[it.mime] || "") + (it.mime !== res.blob.type ? " → " + FMTNAME[res.blob.type] : "");
+    var note = "";
+    if (res.kept) note = "원본이 이미 작아서 화질 그대로 두고 숨은 정보만 지웠어요";
+    else if (res.over) note = "목표보다 조금 커요. 사진이 아주 복잡해서 더 줄이기 어려워요";
+    else if (res.bigger) note = "원본이 이미 잘 줄여진 사진이라 더 작아지지 않았어요";
+    else if (res.capped) note = "기기 메모리 한계 때문에 크기를 조금 줄였어요";
+    if (TOOL === "location") locInfo(it, li, res);
+    $(".note", li).textContent = note;
+    var act = $(".act", li);
+    act.innerHTML = '<a class="dl" download>저장</a><button type="button" class="ib x" aria-label="빼기">✕</button>';
+    var a = $("a", act); a.href = url; a.download = name;
+    $(".x", act).addEventListener("click", function () { remove(it); });
+    li.animate && li.animate([{ opacity: .4, transform: "scale(.985)" }, { opacity: 1, transform: "none" }], { duration: 260, easing: "cubic-bezier(.2,.8,.2,1)" });
+    summary();
+  }
+
+  function locInfo(it, li, res) {
+    var ex = it.exif || {}, box = $(".loc", li);
+    if (!box) { box = document.createElement("div"); box.className = "loc"; $(".meta", li).appendChild(box); }
+    var rows = [];
+    if (ex.lat !== undefined) rows.push(["📍 촬영 위치", ex.lat.toFixed(5) + ", " + ex.lon.toFixed(5), "https://map.kakao.com/link/map/" + encodeURIComponent("사진 촬영 위치") + "," + ex.lat + "," + ex.lon]);
+    if (ex.make || ex.model) rows.push(["📱 기기", [ex.make, ex.model].filter(Boolean).join(" ").replace(/^(\w+) \1 /, "$1 ")]);
+    if (ex.date) rows.push(["🕒 촬영 시각", L.exifDate(ex.date) || ex.date]);
+    if (ex.software) rows.push(["🛠 편집 프로그램", ex.software]);
+    box.innerHTML = "";
+    var h = document.createElement("p");
+    h.className = "lh " + (ex.lat !== undefined ? "bad" : "ok");
+    h.textContent = ex.lat !== undefined ? "위치정보가 들어 있었어요" : rows.length ? "위치정보는 없고 기기·시간 정보가 있었어요" : (it.mime === "image/heic" ? "읽을 수 있는 정보가 없었어요" : "숨은 정보가 없었어요");
+    box.appendChild(h);
+    rows.forEach(function (r) {
+      var p = document.createElement("p"); p.className = "lr";
+      var s = document.createElement("span"); s.textContent = r[0]; p.appendChild(s);
+      var b = document.createElement("b"); b.textContent = r[1]; p.appendChild(b);
+      if (r[2]) { var a = document.createElement("a"); a.href = r[2]; a.target = "_blank"; a.rel = "noopener nofollow"; a.textContent = "지도에서 보기"; p.appendChild(a); }
+      box.appendChild(p);
+    });
+    var done = document.createElement("p"); done.className = "lh ok";
+    done.textContent = "✓ 저장할 사진에서는 모두 지웠어요" + (res.lossless ? " (화질 그대로)" : "");
+    box.appendChild(done);
+  }
+
+  function summary() {
+    var done = items.filter(function (x) { return x.st === "done" && x.out; });
+    var working = items.some(function (x) { return x.st === "wait" || x.st === "work"; });
+    if (!items.length) { BAR.hidden = true; document.body.classList.remove("barred"); return; }
+    BAR.hidden = false; document.body.classList.add("barred");
+    var a = 0, b = 0;
+    done.forEach(function (x) { a += x.size; b += x.out.blob.size; });
+    var allBtn = $("#all"), zip = $("#zip");
+    if (TOOL === "pdf") {
+      $("#bar-n").textContent = "사진 " + items.length + "장";
+      $("#bar-s").textContent = "순서를 맞추고 PDF 만들기를 누르세요";
+      allBtn.hidden = true; zip.hidden = true;
+      return;
+    }
+    allBtn.hidden = false;
+    $("#bar-n").textContent = working ? "처리 중 " + done.length + "/" + items.length : "사진 " + done.length + "장 완료";
+    $("#bar-s").textContent = done.length ? L.fmtBytes(a) + " → " + L.fmtBytes(b) + (a ? " (" + (b <= a ? "−" + Math.round((1 - b / a) * 100) : "+" + Math.round((b / a - 1) * 100)) + "%)" : "") : "";
+    allBtn.disabled = working || !done.length;
+    var share = canShareFiles(done);
+    allBtn.textContent = done.length > 1 ? (share ? "모두 저장" : "모두 저장 (ZIP)") : "저장";
+    zip.hidden = !(share && done.length > 1);
+  }
+
+  /* ---------- 저장·공유 ---------- */
+  function fileOf(x) {
+    try { return new File([x.blob], x.name, { type: x.blob.type }); } catch (e) { return null; }
+  }
+  function canShareFiles(done) {
+    if (!COARSE || !navigator.canShare || !done.length) return false;
+    var fs = done.slice(0, 2).map(function (x) { return fileOf(x.out); });
+    try { return fs[0] && navigator.canShare({ files: fs }); } catch (e) { return false; }
+  }
+  function download(blob, name) {
+    var a = document.createElement("a"), url = URL.createObjectURL(blob);
+    a.href = url; a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function () { a.remove(); URL.revokeObjectURL(url); }, 4000);
+  }
+  function zipAll(done) {
+    var parts = done.map(function (x) { return x.out.blob.arrayBuffer().then(function (b) { return { name: x.out.name, data: new Uint8Array(b) }; }); });
+    return Promise.all(parts).then(function (fs) {
+      var z = L.makeZip(fs);
+      download(new Blob([z], { type: "application/zip" }), "줄여줘_" + (APP.getAttribute("data-name") || "사진").replace(/\s+/g, "") + "_" + fs.length + "장.zip");
+      toast("ZIP 파일로 저장했어요");
+    });
+  }
+  function saveAll(forceZip) {
+    var done = items.filter(function (x) { return x.st === "done" && x.out; });
+    if (!done.length) return;
+    if (!forceZip && canShareFiles(done)) {
+      var files = done.map(function (x) { return fileOf(x.out); });
+      navigator.share({ files: files }).catch(function (e) { if (e && e.name !== "AbortError") zipAll(done); });
+      return;
+    }
+    if (done.length === 1) { download(done[0].out.blob, done[0].out.name); return; }
+    zipAll(done);
+  }
+  $("#all").addEventListener("click", function () { saveAll(false); });
+  $("#zip").addEventListener("click", function () { saveAll(true); });
+  $("#more").addEventListener("click", function () { INPUT.click(); });
+
+  /* ---------- 비교 보기 ---------- */
+  var CMP = $("#cmp");
+  function compare(it) {
+    if (!it.out || !CMP || !CMP.showModal) return;
+    var b = $("#cmp-b"), a = $("#cmp-a"), r = $("#cmp-r"), bu = URL.createObjectURL(it.view || it.file);
+    b.src = bu; a.src = it.out.url;
+    r.value = 50; CMP.style.setProperty("--p", "50%");
+    $("#cmp-s").textContent = "원본 " + L.fmtBytes(it.size) + " · 결과 " + L.fmtBytes(it.out.blob.size) + " (" + it.out.w + "×" + it.out.h + ")";
+    CMP.showModal();
+    CMP.addEventListener("close", function f() { CMP.removeEventListener("close", f); URL.revokeObjectURL(bu); b.removeAttribute("src"); });
+  }
+  if (CMP) {
+    $("#cmp-r").addEventListener("input", function (e) { CMP.style.setProperty("--p", e.target.value + "%"); });
+    CMP.addEventListener("click", function (e) { if (e.target === CMP || e.target.closest("[data-close]")) CMP.close(); });
+  }
+
+  /* ---------- PDF ---------- */
+  function pdfThumb(it) {
+    return readHead(it).then(function () { return decode(it); }).then(function (r) {
+      var s = L.fitSize(r.w, r.h, { mode: "max", max: 160 }), c = draw(r.img, s.w, s.h, true);
+      return encode(c, "image/jpeg", 0.8).then(function (b) {
+        freeCanvas(c); release(r);
+        it.thumb = URL.createObjectURL(b);
+        var th = $(".th", it.el); th.innerHTML = '<img alt="">'; $("img", th).src = it.thumb;
+        it.el.classList.remove("wait"); it.st = "ready";
+        $(".sz", it.el).textContent = L.fmtBytes(it.size) + " · " + r.w + "×" + r.h;
+      });
+    }).catch(function () {
+      it.st = "err"; it.el.classList.remove("wait"); it.el.classList.add("err");
+      $(".sz", it.el).textContent = "이 사진은 열 수 없어요 (빼고 만들어요)";
+    });
+  }
+  function makePdf() {
+    var o = opts(), use = items.filter(function (x) { return x.st !== "err"; });
+    if (!use.length) return;
+    ACT.disabled = true;
+    var maxSide = o.quality === "high" ? 2480 : 1600, q = o.quality === "high" ? 0.9 : 0.8, pages = [], i = 0;
+    function one() {
+      if (i >= use.length) return Promise.resolve();
+      var it = use[i++];
+      ACT.textContent = "PDF 만드는 중… " + i + "/" + use.length;
+      return readHead(it).then(function () { return decode(it); }).then(function (r) {
+        var s = L.fitSize(r.w, r.h, { mode: "max", max: maxSide, maxPixels: MAXPX }), c = draw(r.img, s.w, s.h, true);
+        return encode(c, "image/jpeg", q).then(function (b) { freeCanvas(c); release(r); return b.arrayBuffer(); }).then(function (buf) {
+          var u8 = new Uint8Array(buf), js = L.jpegSize(u8) || { w: s.w, h: s.h, comps: 3 };
+          var pl = L.pdfPlace(js.w, js.h, o.paper, +o.margin);
+          pages.push(Object.assign({ jpeg: u8, iw: js.w, ih: js.h, comps: js.comps }, pl));
+        });
+      }).then(one);
+    }
+    one().then(function () {
+      var pdf = L.makePdf(pages, "photos"), blob = new Blob([pdf], { type: "application/pdf" });
+      var name = L.baseName(use[0].name) + (use.length > 1 ? "_외" + (use.length - 1) + "장" : "") + ".pdf";
+      pdfResult(blob, name, use.length);
+    }).catch(function () { toast("PDF를 만들지 못했어요. 사진 수를 줄여 다시 해 보세요"); }).then(function () {
+      ACT.disabled = false; ACT.textContent = "PDF 만들기";
+    });
+  }
+  function pdfResult(blob, name, n) {
+    resultCard(blob, name, '<span class="pdfi" aria-hidden="true">PDF</span>', "사진 " + n + "장 · " + L.fmtBytes(blob.size), "PDF가 만들어졌어요");
+  }
+
+  /* 결과 카드 (PDF·자르기 공통) */
+  function resultCard(blob, name, thumbHtml, info, title) {
+    if (OUT._url) URL.revokeObjectURL(OUT._url);
+    var url = URL.createObjectURL(blob); OUT._url = url;
+    var share = COARSE && navigator.canShare && (function () { try { return navigator.canShare({ files: [new File([blob], name, { type: blob.type })] }); } catch (e) { return false; } })();
+    OUT.innerHTML = '<div class="card res"><div class="res-h"><span class="ok">✓</span><b></b></div><div class="res-b"><div class="res-t"></div><div class="res-m"><b class="nm"></b><span></span></div></div>' +
+      '<div class="res-a"><a class="btn" download>저장</a>' + (share ? '<button type="button" class="btn-sub sh">공유·사진 앱에 저장</button>' : "") + "</div></div>";
+    $(".res-h b", OUT).textContent = title;
+    $(".res-t", OUT).innerHTML = thumbHtml;
+    if (!thumbHtml) { var im = document.createElement("img"); im.src = url; im.alt = "결과"; $(".res-t", OUT).appendChild(im); }
+    $(".res-m .nm", OUT).textContent = name;
+    $(".res-m span", OUT).textContent = info;
+    var a = $("a.btn", OUT); a.href = url; a.download = name;
+    var sh = $(".sh", OUT);
+    if (sh) sh.addEventListener("click", function () { navigator.share({ files: [new File([blob], name, { type: blob.type })] }).catch(function () {}); });
+    OUT.firstChild.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  /* ---------- 자르기·증명사진 ---------- */
+  var SPEC = { "35x45": [413, 531, "여권"], "30x40": [354, 472, "반명함"], "50x70": [591, 827, "명함판"], "51x51": [600, 600, "비자"] };
+  var C = null; // 자르기 상태
+  function single(file) {
+    if (C) cropClear();
+    var it = { file: file, name: file.name || "사진.jpg", size: file.size };
+    APP.classList.add("has");
+    WORK.innerHTML = '<div class="crop card"><div class="cw"><div class="cbox"><i class="sp"></i></div></div>' +
+      '<div class="ctl"><button type="button" class="ib" data-z="-1" aria-label="축소">−</button><input type="range" class="zoom" min="1" max="5" step="0.01" value="1" aria-label="확대"><button type="button" class="ib" data-z="1" aria-label="확대">+</button></div>' +
+      '<div class="ctl2"><button type="button" class="btn-sub" data-rot>↻ 회전</button><button type="button" class="btn-sub" data-new>다른 사진</button></div>' +
+      '<p class="small chint">사진을 끌어서 위치를, 두 손가락이나 막대로 크기를 맞추세요</p></div>';
+    OUT.innerHTML = "";
+    ACT.hidden = true;
+    readHead(it).then(function () { return decode(it); }).then(function (r) {
+      C = { it: it, src: r.img, url: r.url, rot: 0, W: r.w, H: r.h, z: 1, tx: 0, ty: 0, r: r };
+      var box = $(".cbox", WORK);
+      box.innerHTML = '<img class="cimg" alt="" draggable="false"><div class="cgrid"></div>' + (TOOL === "idphoto" ? '<div class="face"><i class="o"></i><i class="l1"></i><i class="l2"></i><span>정수리</span><span class="b">턱</span></div>' : "");
+      $(".cimg", box).src = r.url;
+      ACT.hidden = false;
+      cropBind(box);
+      cropLayout(true);
+    }).catch(function (err) {
+      WORK.innerHTML = '<div class="card"><p class="err-t">' + (err && err.message === "load" ? "HEIC 변환 도구를 못 불러왔어요. 인터넷 연결을 확인해 주세요." : "이 사진은 열 수 없어요. 다른 사진을 골라 주세요.") + "</p></div>";
+      APP.classList.remove("has");
+    });
+  }
+  function cropClear() {
+    if (C) { release(C.r); if (C.rotUrl) URL.revokeObjectURL(C.rotUrl); }
+    C = null;
+  }
+  function ratio() {
+    var o = opts();
+    if (TOOL === "idphoto") { var s = SPEC[o.spec] || SPEC["35x45"]; return s[0] / s[1]; }
+    if (o.ratio === "orig" || !o.ratio) return C.W / C.H;
+    var p = o.ratio.split(":"); return +p[0] / +p[1];
+  }
+  function cropLayout(reset) {
+    if (!C) return;
+    var cw = $(".cw", WORK), box = $(".cbox", WORK), img = $(".cimg", WORK);
+    var r = ratio(), maxW = cw.clientWidth, maxH = Math.min(window.innerHeight * 0.58, 560);
+    var bw = maxW, bh = bw / r;
+    if (bh > maxH) { bh = maxH; bw = bh * r; }
+    box.style.width = Math.round(bw) + "px"; box.style.height = Math.round(bh) + "px";
+    var oldS = C.bw ? C.s0 * C.z : 0, cx = 0.5, cy = 0.5;
+    if (!reset && oldS) { cx = (C.bw / 2 - C.tx) / (C.W * oldS); cy = (C.bh / 2 - C.ty) / (C.H * oldS); }
+    C.bw = bw; C.bh = bh; C.s0 = Math.max(bw / C.W, bh / C.H);
+    if (reset) C.z = 1;
+    var s = C.s0 * C.z;
+    C.tx = bw / 2 - cx * C.W * s; C.ty = bh / 2 - cy * C.H * s;
+    img.style.width = C.W + "px"; img.style.height = C.H + "px";
+    $(".zoom", WORK).value = C.z;
+    cropApply();
+  }
+  function cropApply() {
+    var s = C.s0 * C.z, dw = C.W * s, dh = C.H * s;
+    C.tx = Math.min(0, Math.max(C.bw - dw, C.tx)); C.ty = Math.min(0, Math.max(C.bh - dh, C.ty));
+    $(".cimg", WORK).style.transform = "translate3d(" + C.tx + "px," + C.ty + "px,0) scale(" + s + ")";
+  }
+  function zoomAt(z, px, py) {
+    z = Math.max(1, Math.min(5, z));
+    var s0 = C.s0 * C.z, s1 = C.s0 * z;
+    if (px === undefined) { px = C.bw / 2; py = C.bh / 2; }
+    C.tx = px - (px - C.tx) * s1 / s0; C.ty = py - (py - C.ty) * s1 / s0; C.z = z;
+    $(".zoom", WORK).value = z;
+    cropApply();
+  }
+  function cropBind(box) {
+    var pts = {}, last = null;
+    box.addEventListener("pointerdown", function (e) {
+      box.setPointerCapture(e.pointerId); pts[e.pointerId] = { x: e.clientX, y: e.clientY }; last = null; box.classList.add("drag");
+    });
+    box.addEventListener("pointermove", function (e) {
+      if (!pts[e.pointerId] || !C) return;
+      var p = pts[e.pointerId], ids = Object.keys(pts);
+      if (ids.length === 1) { C.tx += e.clientX - p.x; C.ty += e.clientY - p.y; p.x = e.clientX; p.y = e.clientY; cropApply(); return; }
+      p.x = e.clientX; p.y = e.clientY;
+      var a = pts[ids[0]], b = pts[ids[1]], d = Math.hypot(a.x - b.x, a.y - b.y), rc = box.getBoundingClientRect();
+      var mx = (a.x + b.x) / 2 - rc.left, my = (a.y + b.y) / 2 - rc.top;
+      if (last) { C.tx += mx - last.mx; C.ty += my - last.my; zoomAt(C.z * d / last.d, mx, my); }
+      last = { d: d, mx: mx, my: my };
+    });
+    function up(e) { delete pts[e.pointerId]; last = null; if (!Object.keys(pts).length) box.classList.remove("drag"); }
+    box.addEventListener("pointerup", up); box.addEventListener("pointercancel", up);
+    box.addEventListener("wheel", function (e) {
+      e.preventDefault(); var rc = box.getBoundingClientRect();
+      zoomAt(C.z * Math.exp(-e.deltaY * 0.0015), e.clientX - rc.left, e.clientY - rc.top);
+    }, { passive: false });
+    var zr = $(".zoom", WORK);
+    zr.addEventListener("input", function () { zoomAt(+zr.value); });
+    WORK.querySelectorAll("[data-z]").forEach(function (b) { b.addEventListener("click", function () { zoomAt(C.z * (b.getAttribute("data-z") > 0 ? 1.2 : 1 / 1.2)); }); });
+    $("[data-rot]", WORK).addEventListener("click", rotate);
+    $("[data-new]", WORK).addEventListener("click", function () { INPUT.click(); });
+  }
+  function rotate() {
+    if (!C) return;
+    var c = canvasOf(C.H, C.W), g = c.getContext("2d");
+    g.translate(C.H, 0); g.rotate(Math.PI / 2); g.drawImage(C.src, 0, 0);
+    if (C.src.tagName === "CANVAS") freeCanvas(C.src);
+    C.src = c; var t = C.W; C.W = C.H; C.H = t;
+    c.toBlob(function (b) {
+      if (C.rotUrl) URL.revokeObjectURL(C.rotUrl);
+      C.rotUrl = URL.createObjectURL(b);
+      var img = $(".cimg", WORK); img.src = C.rotUrl;
+      cropLayout(true);
+    }, "image/jpeg", 0.9);
+  }
+  function doCrop() {
+    if (!C) return;
+    var o = opts(), s = C.s0 * C.z;
+    var rect = { x: -C.tx / s, y: -C.ty / s, w: C.bw / s, h: C.bh / s };
+    rect.x = Math.max(0, rect.x); rect.y = Math.max(0, rect.y);
+    rect.w = Math.min(C.W - rect.x, rect.w); rect.h = Math.min(C.H - rect.y, rect.h);
+    var it = C.it, mime, w, h, target = 0, label = "";
+    if (TOOL === "idphoto") {
+      var sp = SPEC[o.spec] || SPEC["35x45"]; w = sp[0]; h = sp[1]; mime = "image/jpeg"; target = +o.target * 1024; label = sp[2];
+    } else {
+      mime = outMime(it.mime, o.fmt);
+      var sz = L.fitSize(Math.round(rect.w), Math.round(rect.h), { maxPixels: MAXPX }); w = sz.w; h = sz.h;
+    }
+    ACT.disabled = true; ACT.textContent = "만드는 중…";
+    var job = target ? toTarget(C.src, w, h, mime, target, rect, function () { return true; }).then(function (r) { return r.blob; })
+      : (function () { var c = draw(C.src, w, h, mime === "image/jpeg", rect); return encode(c, mime, 0.95).then(function (b) { freeCanvas(c); return b; }); })();
+    job.then(function (b) {
+      var name = L.baseName(it.name) + (TOOL === "idphoto" ? "_" + label + "_" + w + "x" + h : "_crop") + "." + L.extOf(b.type);
+      var info = w + "×" + h + "px · " + L.fmtBytes(b.size) + (target && b.size > target ? " (목표보다 조금 큼)" : "");
+      resultCard(b, name, "", info, TOOL === "idphoto" ? label + " 규격으로 맞췄어요" : "잘라 냈어요");
+    }).catch(function () { toast("만들지 못했어요. 다시 해 보세요"); }).then(function () {
+      ACT.disabled = false; ACT.textContent = "자르기";
+    });
+  }
+
+  /* ---------- 입력 연결 ---------- */
+  INPUT.addEventListener("change", function () { addFiles(INPUT.files); INPUT.value = ""; });
+  DROP.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); INPUT.click(); } });
+  var dragN = 0;
+  document.addEventListener("dragenter", function (e) { if (e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types || [], "Files") >= 0) { dragN++; document.body.classList.add("dragging"); } });
+  document.addEventListener("dragleave", function () { if (--dragN <= 0) { dragN = 0; document.body.classList.remove("dragging"); } });
+  document.addEventListener("dragover", function (e) { if (e.dataTransfer) { e.preventDefault(); e.dataTransfer.dropEffect = "copy"; } });
+  document.addEventListener("drop", function (e) {
+    dragN = 0; document.body.classList.remove("dragging");
+    if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) { e.preventDefault(); addFiles(e.dataTransfer.files); }
+  });
+  document.addEventListener("paste", function (e) {
+    var fs = [];
+    Array.prototype.forEach.call((e.clipboardData && e.clipboardData.items) || [], function (x) {
+      if (x.kind === "file") { var f = x.getAsFile(); if (f) fs.push(f.name && f.name !== "image.png" ? f : new File([f], "붙여넣은_이미지_" + (seq + 1) + "." + (L.extOf(f.type)), { type: f.type })); }
+    });
+    if (fs.length) { e.preventDefault(); addFiles(fs); }
+  });
+
+  var tmr = null;
+  function onOpt(e) {
+    syncUi();
+    try { localStorage.setItem(OKEY, JSON.stringify(opts())); } catch (x) {}
+    if (TOOL === "crop" || TOOL === "idphoto") { if (e && /ratio|spec/.test(e.target.name)) cropLayout(true); if (OUT.firstChild) OUT.innerHTML = ""; return; }
+    if (TOOL === "pdf") return;
+    clearTimeout(tmr);
+    var typing = e && e.target && e.target.type === "number";
+    tmr = setTimeout(function () { if (items.length) run(); }, typing ? 600 : 120);
+  }
+  FORM.addEventListener("change", onOpt);
+  FORM.addEventListener("input", function (e) { if (e.target.type === "range" || e.target.type === "number") { syncUi(); if (e.target.type === "number") onOpt(e); } });
+  FORM.querySelectorAll("[data-fill]").forEach(function (box) {
+    box.addEventListener("click", function (e) {
+      var b = e.target.closest("button"); if (!b) return;
+      var inp = FORM.querySelector('[name="' + box.getAttribute("data-fill") + '"]'); inp.value = b.getAttribute("data-v");
+      onOpt({ target: inp });
+    });
+  });
+  if (ACT) ACT.addEventListener("click", function () { TOOL === "pdf" ? makePdf() : doCrop(); });
+  window.addEventListener("resize", function () { if (C) cropLayout(false); });
+
+  /* ---------- 알림 ---------- */
+  var toastEl = null, toastT = null;
+  function toast(msg) {
+    if (!toastEl) { toastEl = document.createElement("div"); toastEl.className = "toast"; toastEl.setAttribute("role", "status"); document.body.appendChild(toastEl); }
+    toastEl.textContent = msg; toastEl.classList.add("on");
+    clearTimeout(toastT); toastT = setTimeout(function () { toastEl.classList.remove("on"); }, 2600);
+  }
+
+  restore();
+  checkWebp().then(syncUi);
+  syncUi();
+  if (!COARSE) document.body.classList.add("fine");
+})();

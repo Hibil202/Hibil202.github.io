@@ -1,0 +1,1 @@
+{"name": "줄여줘 사진 도구", "short_name": "줄여줘", "start_url": "./", "scope": "./", "display": "standalone", "background_color": "#f2f4f6", "theme_color": "#3182f6", "icons": [{"src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png"}, {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}]}

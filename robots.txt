@@ -7,3 +7,4 @@ Sitemap: https://hibil202.github.io/car/sitemap.xml
 Sitemap: https://hibil202.github.io/random-picker/sitemap.xml
 Sitemap: https://hibil202.github.io/welfare-calculator/sitemap.xml
 Sitemap: https://hibil202.github.io/creator-toolkit/sitemap.xml
+Sitemap: https://hibil202.github.io/photo/sitemap.xml
