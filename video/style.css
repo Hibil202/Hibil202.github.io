@@ -326,3 +326,4 @@ footer.bot p{margin:0 0 6px}
 .okt{color:var(--ok);font-weight:700}
 .done .note{margin:14px 0 0}
 @media (max-width:899px){.side .est{margin:0}}
+a.btn{text-decoration:none}
