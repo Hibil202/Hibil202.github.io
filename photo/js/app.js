@@ -809,7 +809,7 @@
     var names = DEMO[TOOL] || ["sample-1.jpg"], base = document.querySelector('script[src*="app.js"]').src;
     if (demoBtn) demoBtn.disabled = true;
     Promise.all(names.map(function (n, i) {
-      return fetch(new URL("../samples/" + n, base).href).then(function (r) { if (!r.ok) throw new Error("demo"); return r.blob(); }).then(function (b) {
+      return fetch(new URL("../samples/" + n + (new URL(base).search || ""), base).href).then(function (r) { if (!r.ok) throw new Error("demo"); return r.blob(); }).then(function (b) {
         var ext = n.split(".").pop(), type = ext === "heic" ? "image/heic" : "image/jpeg";
         return new File([b], "예시사진_" + (i + 1) + "." + ext, { type: type });
       });
