@@ -3,7 +3,7 @@
  * - 들어오자마자 띄우지 않고, 몇 번 써 본 뒤(또는 앱이 PwaHint.used() 를 부른 뒤) 위쪽에 작은 띠로 한 번 보여 줍니다.
  * - 닫으면 hibil202.github.io 의 모든 앱에서 60일 동안 다시 뜨지 않습니다.
  * - 홈 화면 앱으로 열었거나 카카오톡 등 앱 안 브라우저면 띄우지 않습니다.
- * - 확인용: 주소 끝에 ?pwahint=ios | android | install | desktop
+ * - 확인용: 주소 끝에 ?pwahint=ios | android | install | desktop (바로 보기), ?pwahint=reset (기록 지우고 실제처럼)
  */
 (function () {
   "use strict";
@@ -12,6 +12,7 @@
   var me = d.currentScript;
   var ua = navigator.userAgent || "";
   var force = (/[?&]pwahint=(\w+)/.exec(location.search) || [])[1] || "";
+  if (force === "reset") { try { localStorage.removeItem(KEY); } catch (e) {} force = ""; }
 
   function load() { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }
   function save(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} }
