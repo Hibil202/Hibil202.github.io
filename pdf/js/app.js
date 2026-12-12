@@ -190,7 +190,7 @@
     T.fin = $(".fin", ws); T.form = $(".opt", ws); T.docs = []; T.busy = false;
     T.h = UI[T.ui];
     T.drop.addEventListener("click", function () { T.fin.click(); });
-    T.drop.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); T.fin.click(); } });
+    T.drop.addEventListener("keydown", function (e) { if (e.target !== T.drop) return; if (e.key === "Enter" || e.key === " ") { e.preventDefault(); T.fin.click(); } });
     T.fin.addEventListener("change", function () { var f = Array.prototype.slice.call(T.fin.files); T.fin.value = ""; if (f.length) T.add(f); });
     $(".add", ws).addEventListener("click", function () { T.fin.click(); });
     $(".reset", ws).addEventListener("click", function () { T.reset(); });
@@ -202,6 +202,15 @@
       T.showOpts();
     }
     if (!T.multi) $(".add", ws).hidden = true;
+    var demo = $(".demo", ws);
+    if (demo) demo.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (demo.disabled) return;
+      demo.disabled = true; demo.textContent = "예시 파일 만드는 중…";
+      sampleFiles(T.ui).then(function (f) { T.add(f); ev("pdf_demo", { tool: T.ui }); })
+        .catch(function (er) { T.flashDrop(friendly(er)); })
+        .then(function () { demo.disabled = false; demo.textContent = "예시 파일로 먼저 해 보기"; });
+    });
     /* 창 어디든 끌어다 놓기 */
     var depth = 0;
     document.addEventListener("dragenter", function (e) { if (hasFiles(e)) { depth++; document.body.classList.add("dragging"); } });
@@ -762,6 +771,52 @@
       });
     }
   };
+
+  /* ====================================================================
+     예시 파일 (써 보기용, 기기 안에서 바로 만듦)
+     ==================================================================== */
+  var TINT = ["#f04452", "#3182f6", "#03b26c", "#7c5cff", "#ff8a00", "#00a3d9"];
+  function samplePage(title, n, total, tint, w, h) {
+    var k = 1.4, c = document.createElement("canvas"); c.width = Math.round(w * k); c.height = Math.round(h * k);
+    var x = c.getContext("2d"); x.scale(k, k);
+    x.fillStyle = "#fff"; x.fillRect(0, 0, w, h);
+    x.fillStyle = tint; x.fillRect(0, 0, w, 8);
+    var F = '"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif';
+    x.fillStyle = "#191f28"; x.font = "700 26px " + F; x.fillText(title, 48, 78);
+    x.fillStyle = "#8b95a1"; x.font = "500 13px " + F; x.fillText("PDF공방 예시 파일 · " + n + " / " + total + "쪽", 48, 102);
+    x.fillStyle = tint; x.globalAlpha = 0.12; x.fillRect(48, 130, w - 96, 150); x.globalAlpha = 1;
+    x.fillStyle = tint; x.font = "800 96px " + F; x.textAlign = "center"; x.fillText(String(n), w / 2, 240); x.textAlign = "left";
+    x.fillStyle = "#e5e8eb";
+    for (var i = 0, y = 316; y < h - 90; i++, y += 22) { var lw = (w - 96) * (i % 5 === 4 ? 0.55 : 0.85 + 0.15 * Math.sin(i * 1.7 + n)); x.fillRect(48, y, lw, 9); if (i % 6 === 5) y += 18; }
+    return toBlob(c, "image/jpeg", 0.9);
+  }
+  function samplePdf(name, title, pages, tint, land) {
+    return pdfLib().then(function (L) {
+      return L.PDFDocument.create().then(function (doc) {
+        var chain = Promise.resolve();
+        for (var i = 1; i <= pages; i++) (function (n) {
+          var ls = land && n === 2, w = ls ? 842 : 595, h = ls ? 595 : 842;
+          chain = chain.then(function () { return samplePage(title, n, pages, tint, w, h); }).then(function (b) { return b.arrayBuffer(); })
+            .then(function (ab) { return doc.embedJpg(ab); }).then(function (img) { doc.addPage([w, h]).drawImage(img, { x: 0, y: 0, width: w, height: h }); });
+        })(i);
+        return chain.then(function () { doc.setTitle(title); return doc.save(); }).then(function (b) { return new File([b], name, { type: "application/pdf" }); });
+      });
+    });
+  }
+  function samplePhoto(name, w, h, a, b, label) {
+    var c = document.createElement("canvas"); c.width = w; c.height = h;
+    var x = c.getContext("2d"), g = x.createLinearGradient(0, 0, w, h);
+    g.addColorStop(0, a); g.addColorStop(1, b); x.fillStyle = g; x.fillRect(0, 0, w, h);
+    x.fillStyle = "rgba(255,255,255,.9)"; x.beginPath(); x.arc(w * 0.72, h * 0.3, Math.min(w, h) * 0.09, 0, 7); x.fill();
+    x.fillStyle = "rgba(0,0,0,.18)"; x.beginPath(); x.moveTo(0, h); x.lineTo(w * 0.35, h * 0.55); x.lineTo(w * 0.6, h * 0.8); x.lineTo(w * 0.8, h * 0.6); x.lineTo(w, h * 0.85); x.lineTo(w, h); x.fill();
+    x.fillStyle = "#fff"; x.font = "800 " + Math.round(Math.min(w, h) * 0.08) + 'px "Pretendard Variable",Pretendard,sans-serif'; x.fillText(label, w * 0.07, h * 0.16);
+    return toBlob(c, "image/jpeg", 0.9).then(function (bl) { return new File([bl], name, { type: "image/jpeg" }); });
+  }
+  function sampleFiles(ui) {
+    if (ui === "img2pdf") return Promise.all([samplePhoto("바다.jpg", 1600, 1067, "#3182f6", "#00c4b4", "사진 1"), samplePhoto("노을.jpg", 1067, 1600, "#ff8a00", "#f04452", "사진 2"), samplePhoto("숲.jpg", 1200, 1200, "#03b26c", "#1b64da", "사진 3")]);
+    if (ui === "merge") return Promise.all([samplePdf("견적서.pdf", "견적서", 3, TINT[1]), samplePdf("계약서.pdf", "계약서", 2, TINT[2])]);
+    return samplePdf("예시_보고서.pdf", "2027 예시 보고서", 6, TINT[0], ui === "organize" || ui === "pagenum").then(function (f) { return [f]; });
+  }
 
   /* ====================================================================
      첫 화면에서 넘겨받은 파일 (IndexedDB에 잠깐 보관했다가 바로 지움)

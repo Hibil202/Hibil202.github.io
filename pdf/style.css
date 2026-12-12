@@ -267,3 +267,4 @@ footer.bot p{margin:0 0 6px}
 @keyframes grow{from{transform:scaleX(0)}to{transform:none}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
+.drop .demo{margin-top:10px;font-size:13.5px;color:var(--mute)}
