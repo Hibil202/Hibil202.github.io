@@ -196,7 +196,7 @@
     $(".reset", ws).addEventListener("click", function () { T.reset(); });
     T.go.addEventListener("click", function () { T.run(); });
     if (T.form) {
-      T.form.addEventListener("change", function () { T.showOpts(); if (T.h.opt) T.h.opt(T); });
+      T.form.addEventListener("change", function () { if (!T.busy) T.clearDone(); T.showOpts(); if (T.h.opt) T.h.opt(T); });
       T.form.addEventListener("input", function (e) { if (T.h.input) T.h.input(T, e); });
       T.form.addEventListener("submit", function (e) { e.preventDefault(); });
       T.showOpts();
@@ -478,7 +478,9 @@
       }
     },
     input: function (T, e) {
+      if (e.target.name === "every") { if (!T.busy) T.clearDone(); UI.split.label(T); return; }
       if (e.target.name !== "range" || !T.pages) return;
+      if (!T.busy) T.clearDone();
       var r = C.parseRange(T.rangeInput.value, T.pages.length), set = {};
       (r.pages || []).forEach(function (i) { set[i] = 1; });
       T.pages.forEach(function (p) { p.sel = !!set[p.idx]; p.card.classList.toggle("on", p.sel); });
@@ -540,6 +542,7 @@
           var p = T.pages.find(function (x) { return x.key === +c.getAttribute("data-k"); });
           if (b.classList.contains("rot")) { p.rot = (p.rot + 90) % 360; $(".pvi", c).style.transform = "rotate(" + p.rot + "deg)" + (p.rot % 180 ? " scale(.72)" : ""); }
           if (b.classList.contains("del")) { p.del = !p.del; c.classList.toggle("off", p.del); b.setAttribute("aria-label", p.del ? "이 쪽 되살리기" : "이 쪽 빼기"); }
+          if (!T.busy) T.clearDone();
           UI.organize.count(T);
         });
       }
@@ -549,10 +552,12 @@
         T.items.insertBefore(tb, T.grid);
         $(".rall", tb).addEventListener("click", function () {
           T.pages.forEach(function (p) { p.rot = (p.rot + 90) % 360; $(".pvi", p.card).style.transform = "rotate(" + p.rot + "deg)" + (p.rot % 180 ? " scale(.72)" : ""); });
+          if (!T.busy) T.clearDone();
         });
         $(".undo", tb).addEventListener("click", function () {
           T.pages.sort(function (a, b) { return a.key - b.key; });
           T.pages.forEach(function (p) { p.rot = 0; p.del = false; p.card.classList.remove("off"); $(".pvi", p.card).style.transform = ""; T.grid.appendChild(p.card); });
+          if (!T.busy) T.clearDone();
           UI.organize.count(T);
         });
         sortLib().then(function (S) {
@@ -560,6 +565,7 @@
             onEnd: function () {
               var keys = $$(".pg", T.grid).map(function (c) { return +c.getAttribute("data-k"); });
               T.pages.sort(function (a, b) { return keys.indexOf(a.key) - keys.indexOf(b.key); });
+              if (!T.busy) T.clearDone();
             } });
         }).catch(function () {});
       }
@@ -624,7 +630,7 @@
       });
       T.go.textContent = (n - (skip ? 1 : 0)) + "쪽에 번호 넣기";
     },
-    input: function (T, e) { if (e.target.name === "start") UI.pagenum.opt(T); },
+    input: function (T, e) { if (e.target.name === "start") { if (!T.busy) T.clearDone(); UI.pagenum.opt(T); } },
     check: function (T) { return T.pages && T.pages.length ? null : "PDF를 여는 중이에요. 잠시만요."; },
     run: function (T) {
       var d = T.docs[0];
@@ -776,8 +782,8 @@
      예시 파일 (써 보기용, 기기 안에서 바로 만듦)
      ==================================================================== */
   var TINT = ["#f04452", "#3182f6", "#03b26c", "#7c5cff", "#ff8a00", "#00a3d9"];
-  function samplePage(title, n, total, tint, w, h) {
-    var k = 1.4, c = document.createElement("canvas"); c.width = Math.round(w * k); c.height = Math.round(h * k);
+  function samplePage(title, n, total, tint, w, h, heavy) {
+    var k = heavy ? 2.6 : 1.4, c = document.createElement("canvas"); c.width = Math.round(w * k); c.height = Math.round(h * k);
     var x = c.getContext("2d"); x.scale(k, k);
     x.fillStyle = "#fff"; x.fillRect(0, 0, w, h);
     x.fillStyle = tint; x.fillRect(0, 0, w, 8);
@@ -787,16 +793,29 @@
     x.fillStyle = tint; x.globalAlpha = 0.12; x.fillRect(48, 130, w - 96, 150); x.globalAlpha = 1;
     x.fillStyle = tint; x.font = "800 96px " + F; x.textAlign = "center"; x.fillText(String(n), w / 2, 240); x.textAlign = "left";
     x.fillStyle = "#e5e8eb";
-    for (var i = 0, y = 316; y < h - 90; i++, y += 22) { var lw = (w - 96) * (i % 5 === 4 ? 0.55 : 0.85 + 0.15 * Math.sin(i * 1.7 + n)); x.fillRect(48, y, lw, 9); if (i % 6 === 5) y += 18; }
-    return toBlob(c, "image/jpeg", 0.9);
+    var y0 = 316;
+    if (heavy) {
+      /* 스캔본처럼 사진과 종이 질감이 들어간 쪽: 용량 줄이기 체험용 */
+      var pw = w - 96, ph = 250, g = x.createLinearGradient(48, y0, 48 + pw, y0 + ph);
+      g.addColorStop(0, TINT[(n + 1) % TINT.length]); g.addColorStop(1, TINT[(n + 3) % TINT.length]);
+      x.fillStyle = g; x.fillRect(48, y0, pw, ph);
+      x.setTransform(1, 0, 0, 1, 0, 0);
+      var id = x.getImageData(0, 0, c.width, c.height), d = id.data, s = n * 9301 + 49297;
+      for (var q = 0; q < d.length; q += 4) { s = (s * 9301 + 49297) % 233280; var r = (s / 233280 - 0.5) * 34; d[q] += r; d[q + 1] += r; d[q + 2] += r; }
+      x.putImageData(id, 0, 0); x.scale(k, k);
+      y0 += ph + 26;
+    }
+    x.fillStyle = "#e5e8eb";
+    for (var i = 0, y = y0; y < h - 90; i++, y += 22) { var lw = (w - 96) * (i % 5 === 4 ? 0.55 : 0.85 + 0.15 * Math.sin(i * 1.7 + n)); x.fillRect(48, y, lw, 9); if (i % 6 === 5) y += 18; }
+    return toBlob(c, "image/jpeg", heavy ? 0.95 : 0.9);
   }
-  function samplePdf(name, title, pages, tint, land) {
+  function samplePdf(name, title, pages, tint, land, heavy) {
     return pdfLib().then(function (L) {
       return L.PDFDocument.create().then(function (doc) {
         var chain = Promise.resolve();
         for (var i = 1; i <= pages; i++) (function (n) {
           var ls = land && n === 2, w = ls ? 842 : 595, h = ls ? 595 : 842;
-          chain = chain.then(function () { return samplePage(title, n, pages, tint, w, h); }).then(function (b) { return b.arrayBuffer(); })
+          chain = chain.then(function () { return samplePage(title, n, pages, tint, w, h, heavy); }).then(function (b) { return b.arrayBuffer(); })
             .then(function (ab) { return doc.embedJpg(ab); }).then(function (img) { doc.addPage([w, h]).drawImage(img, { x: 0, y: 0, width: w, height: h }); });
         })(i);
         return chain.then(function () { doc.setTitle(title); return doc.save(); }).then(function (b) { return new File([b], name, { type: "application/pdf" }); });
@@ -815,6 +834,7 @@
   function sampleFiles(ui) {
     if (ui === "img2pdf") return Promise.all([samplePhoto("바다.jpg", 1600, 1067, "#3182f6", "#00c4b4", "사진 1"), samplePhoto("노을.jpg", 1067, 1600, "#ff8a00", "#f04452", "사진 2"), samplePhoto("숲.jpg", 1200, 1200, "#03b26c", "#1b64da", "사진 3")]);
     if (ui === "merge") return Promise.all([samplePdf("견적서.pdf", "견적서", 3, TINT[1]), samplePdf("계약서.pdf", "계약서", 2, TINT[2])]);
+    if (ui === "compress") return samplePdf("스캔본_예시.pdf", "2027 예시 보고서", 4, TINT[0], false, true).then(function (f) { return [f]; });
     return samplePdf("예시_보고서.pdf", "2027 예시 보고서", 6, TINT[0], ui === "organize" || ui === "pagenum").then(function (f) { return [f]; });
   }
 

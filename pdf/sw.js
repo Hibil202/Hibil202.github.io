@@ -1,5 +1,5 @@
 /* PDF공방 서비스 워커: 한 번 열어 본 화면과 도구는 인터넷이 끊겨도 열리게 (파일은 저장하지 않음) */
-var CACHE = "pdfgb-b65c13b9";
+var CACHE = "pdfgb-a28158b1";
 self.addEventListener("install", function (e) { self.skipWaiting(); });
 self.addEventListener("activate", function (e) {
   e.waitUntil(caches.keys().then(function (ks) {
