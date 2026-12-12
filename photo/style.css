@@ -272,6 +272,6 @@ footer.bot .sisl{margin-bottom:6px}
 .demo button:active{background:var(--hl)}
 .demo button:disabled{opacity:.5}
 .app.has .demo{display:none}
-@media (max-width:759px){.tabs{position:static;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;overflow:visible;margin:0 0 6px;padding:4px 0 14px;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}.tabs a{text-align:center;padding:10px 4px;font-size:13.5px;letter-spacing:-.2px;background:var(--fill);border-radius:12px}.tabs a.on{background:var(--text)}}
+@media (max-width:759px){.tabs{position:static;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;overflow:visible;margin:0 0 6px;padding:4px 0 14px;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}.tabs a{text-align:center;padding:10px 4px;font-size:13.5px;letter-spacing:-.2px;background:var(--card);border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.05)}.tabs a.on{background:var(--text)}}
 @media (max-width:360px){.tabs a{font-size:12.5px;padding:9px 2px}}
 @media (min-width:760px){.tabs{flex-wrap:wrap;overflow:visible;justify-content:flex-start}}
