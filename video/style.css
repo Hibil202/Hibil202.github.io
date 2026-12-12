@@ -99,7 +99,7 @@ body.dragging .drop::before{border-color:var(--brand);background:var(--hl)}
 @media (pointer:coarse){.dhint{display:none}}
 @media (min-width:900px){.drop{padding:64px 22px 40px}.drop b{font-size:22px}}
 
-.stage{animation:rise .35s var(--ease) both}
+.stage{scroll-margin-top:120px;animation:rise .35s var(--ease) both}
 .sbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 12px}
 .info{font-size:14px;font-weight:600;color:var(--sub)}
 .sbtn{display:flex;gap:6px}
@@ -204,7 +204,7 @@ p.note{margin:0 0 14px;padding:12px 14px;border-radius:14px;background:var(--fil
 .nl.tr{top:4.5%;right:5%}
 
 /* 끝난 화면 */
-.done{margin:16px 0 0;padding:22px 20px;border-radius:var(--r);background:var(--card);box-shadow:var(--shadow2);animation:pop .4s var(--ease) both}
+.done{scroll-margin-top:120px;margin:16px 0 0;padding:22px 20px;border-radius:var(--r);background:var(--card);box-shadow:var(--shadow2);animation:pop .4s var(--ease) both}
 .dhead{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px}
 .okc{flex:none;display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:50%;background:color-mix(in srgb,var(--ok) 14%,transparent);color:var(--ok);font-style:normal;animation:pop .45s var(--spring) .1s both}
 .dhead b{display:block;font-size:20px;letter-spacing:-.03em;line-height:1.35;margin-top:2px}
