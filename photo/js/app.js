@@ -455,6 +455,7 @@
     $("#bar-s").textContent = done.length ? L.fmtBytes(a) + " → " + L.fmtBytes(b) + (a ? " (" + (b <= a ? "−" + Math.round((1 - b / a) * 100) : "+" + Math.round((b / a - 1) * 100)) + "%)" : "") : "";
     allBtn.disabled = working || !done.length;
     var share = canShareFiles(done);
+    if (done.length && !working && !summary.hinted) { summary.hinted = true; try { window.PwaHint && PwaHint.used(); } catch (e) {} }
     allBtn.textContent = done.length > 1 ? (share ? "모두 저장" : "모두 저장 (ZIP)") : "저장";
     zip.hidden = !(share && done.length > 1);
   }
@@ -604,6 +605,7 @@
   function resultCard(blob, name, thumbHtml, info, title) {
     if (OUT._url) URL.revokeObjectURL(OUT._url);
     var url = URL.createObjectURL(blob); OUT._url = url;
+    try { window.PwaHint && PwaHint.used(); } catch (e) {}
     var share = COARSE && navigator.canShare && (function () { try { return navigator.canShare({ files: [new File([blob], name, { type: blob.type })] }); } catch (e) { return false; } })();
     OUT.innerHTML = '<div class="card res"><div class="res-h"><span class="ok">✓</span><b></b></div><div class="res-b"><div class="res-t"></div><div class="res-m"><b class="nm"></b><span></span></div></div>' +
       '<div class="res-a"><a class="btn" download>저장</a>' + (share ? '<button type="button" class="btn-sub sh">공유·사진 앱에 저장</button>' : "") + "</div></div>";
