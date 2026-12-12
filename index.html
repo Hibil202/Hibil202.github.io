@@ -101,6 +101,7 @@ a.card:hover,a.card:focus-visible{transform:translateY(-3px);box-shadow:var(--sh
 .card p{margin:0 0 16px;color:var(--ink-3);font-size:.94rem;line-height:1.65;flex:1}
 .card .go{color:var(--brand-ink);font-weight:700;font-size:.92rem}
 .card .go::after{content:"";display:inline-block;transition:transform .18s}
+@media(max-width:639px){a.card{padding:18px 18px 16px}.card .ic{width:40px;height:40px;font-size:22px;border-radius:12px;margin-bottom:10px}.card p{margin-bottom:12px}}
 .empty{display:none;text-align:center;color:var(--ink-3);padding:26px 10px;background:var(--card);border:1px dashed var(--line);border-radius:var(--r)}
 /* bookmark tip */
 .tip{display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,color-mix(in srgb,var(--brand) 10%,var(--card)),color-mix(in srgb,var(--brand-2) 10%,var(--card)));border:1px solid var(--line);border-radius:var(--r-lg);padding:20px 22px}
@@ -110,7 +111,7 @@ a.card:hover,a.card:focus-visible{transform:translateY(-3px);box-shadow:var(--sh
 kbd{font:inherit;font-weight:700;font-size:.88em;background:var(--card);border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;padding:1px 6px}
 /* about */
 .about{display:grid;gap:14px}
-@media(min-width:800px){.about{grid-template-columns:1.3fr 1fr}}
+@media(min-width:800px){.about{grid-template-columns:1.3fr 1fr;align-items:start}}
 .panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);padding:22px}
 .panel h3{margin:0 0 8px;font-size:1.05rem;letter-spacing:-.01em}
 .panel p{margin:0 0 10px;color:var(--ink-2);font-size:.95rem}
