@@ -302,6 +302,114 @@
     return "";
   };
 
+
+  /* ---------- GIF 만들기 (색 줄이기 + LZW) ---------- */
+  /* rgba: Uint8ClampedArray(w*h*4) → { idx: Uint8Array, pal: Uint8Array(3*n), trans: -1|index } */
+  L.quantize = function (rgba, w, h, opt) {
+    opt = opt || {};
+    var n = w * h, hasT = false, i;
+    for (i = 3; i < rgba.length; i += 4) if (rgba[i] < 128) { hasT = true; break; }
+    var maxC = hasT ? 255 : 256;
+    // 표본 모으기
+    var step = Math.max(1, Math.floor(n / 60000)), samp = [];
+    for (i = 0; i < n; i += step) { var o = i * 4; if (rgba[o + 3] >= 128) samp.push((rgba[o] << 16) | (rgba[o + 1] << 8) | rgba[o + 2]); }
+    if (!samp.length) samp.push(0);
+    var boxes = [samp];
+    function range(b) {
+      var mn = [255, 255, 255], mx = [0, 0, 0];
+      for (var j = 0; j < b.length; j++) { var c = b[j], r = c >> 16, g = (c >> 8) & 255, bl = c & 255;
+        if (r < mn[0]) mn[0] = r; if (r > mx[0]) mx[0] = r; if (g < mn[1]) mn[1] = g; if (g > mx[1]) mx[1] = g; if (bl < mn[2]) mn[2] = bl; if (bl > mx[2]) mx[2] = bl; }
+      var d = [mx[0] - mn[0], mx[1] - mn[1], mx[2] - mn[2]], ch = d[0] >= d[1] && d[0] >= d[2] ? 0 : d[1] >= d[2] ? 1 : 2;
+      return { ch: ch, d: d[ch] };
+    }
+    while (boxes.length < maxC) {
+      var bi = -1, bd = 0, bc = 0;
+      for (var k = 0; k < boxes.length; k++) { if (boxes[k].length < 2) continue; var rr = range(boxes[k]), sc = rr.d * Math.sqrt(boxes[k].length); if (rr.d > 0 && sc > bd) { bd = sc; bi = k; bc = rr.ch; } }
+      if (bi < 0) break;
+      var sh = bc === 0 ? 16 : bc === 1 ? 8 : 0, box = boxes[bi];
+      box.sort(function (a, b) { return ((a >> sh) & 255) - ((b >> sh) & 255); });
+      var mid = box.length >> 1;
+      boxes.splice(bi, 1, box.slice(0, mid), box.slice(mid));
+    }
+    var nc = boxes.length, pal = new Uint8Array(3 * nc);
+    boxes.forEach(function (b, j) {
+      var r = 0, g = 0, bl = 0;
+      for (var q = 0; q < b.length; q++) { r += b[q] >> 16; g += (b[q] >> 8) & 255; bl += b[q] & 255; }
+      pal[j * 3] = Math.round(r / b.length); pal[j * 3 + 1] = Math.round(g / b.length); pal[j * 3 + 2] = Math.round(bl / b.length);
+    });
+    var cache = new Int16Array(32768).fill(-1);
+    function near(r, g, b) {
+      var key = ((r >> 3) << 10) | ((g >> 3) << 5) | (b >> 3), v = cache[key];
+      if (v >= 0) return v;
+      var best = 0, bdist = 1e9, rr = (r & 0xf8) | 4, gg = (g & 0xf8) | 4, bb = (b & 0xf8) | 4;
+      for (var j = 0; j < nc; j++) { var dr = pal[j * 3] - rr, dg = pal[j * 3 + 1] - gg, db = pal[j * 3 + 2] - bb, dd = dr * dr * 2 + dg * dg * 4 + db * db * 3; if (dd < bdist) { bdist = dd; best = j; } }
+      cache[key] = best; return best;
+    }
+    var idx = new Uint8Array(n), trans = hasT ? nc : -1, dither = opt.dither !== false;
+    var er = dither ? new Float32Array((w + 2) * 2 * 3) : null;
+    for (var y = 0; y < h; y++) {
+      if (dither) { var cur = (y & 1) * (w + 2) * 3, nxt = ((y + 1) & 1) * (w + 2) * 3; for (var z = 0; z < (w + 2) * 3; z++) er[nxt + z] = 0; }
+      for (var x = 0; x < w; x++) {
+        var p = y * w + x, o4 = p * 4;
+        if (hasT && rgba[o4 + 3] < 128) { idx[p] = trans; continue; }
+        var R = rgba[o4], G = rgba[o4 + 1], B = rgba[o4 + 2];
+        if (dither) { var e = cur + (x + 1) * 3; R = Math.max(0, Math.min(255, R + er[e])); G = Math.max(0, Math.min(255, G + er[e + 1])); B = Math.max(0, Math.min(255, B + er[e + 2])); }
+        var ci = near(R | 0, G | 0, B | 0); idx[p] = ci;
+        if (dither) {
+          var qr = R - pal[ci * 3], qg = G - pal[ci * 3 + 1], qb = B - pal[ci * 3 + 2], a = cur + (x + 2) * 3, b1 = nxt + x * 3, b2 = nxt + (x + 1) * 3, b3 = nxt + (x + 2) * 3;
+          er[a] += qr * 7 / 16; er[a + 1] += qg * 7 / 16; er[a + 2] += qb * 7 / 16;
+          er[b1] += qr * 3 / 16; er[b1 + 1] += qg * 3 / 16; er[b1 + 2] += qb * 3 / 16;
+          er[b2] += qr * 5 / 16; er[b2 + 1] += qg * 5 / 16; er[b2 + 2] += qb * 5 / 16;
+          er[b3] += qr / 16; er[b3 + 1] += qg / 16; er[b3 + 2] += qb / 16;
+        }
+      }
+    }
+    var total = nc + (hasT ? 1 : 0), full = new Uint8Array(3 * total); full.set(pal);
+    return { idx: idx, pal: full, trans: trans };
+  };
+  function lzw(idx, mcs, out) {
+    var clear = 1 << mcs, eoi = clear + 1, size = mcs + 1, next = eoi + 1;
+    var code = new Int32Array(4096 * 256), stamp = new Int32Array(4096 * 256), gen = 1;
+    var buf = 0, cnt = 0, blk = new Uint8Array(255), bl = 0;
+    function byte(b) { blk[bl++] = b; if (bl === 255) { out.push(255); for (var q = 0; q < 255; q++) out.push(blk[q]); bl = 0; } }
+    function emit(c) { buf |= c << cnt; cnt += size; while (cnt >= 8) { byte(buf & 255); buf >>>= 8; cnt -= 8; } }
+    emit(clear);
+    var pre = idx[0];
+    for (var i = 1; i < idx.length; i++) {
+      var k = idx[i], key = (pre << 8) | k;
+      if (stamp[key] === gen) { pre = code[key]; continue; }
+      emit(pre);
+      if (next === 4096) { emit(clear); gen++; size = mcs + 1; next = eoi + 1; }
+      else { if (next >= (1 << size)) size++; code[key] = next++; stamp[key] = gen; }
+      pre = k;
+    }
+    emit(pre); emit(eoi);
+    if (cnt > 0) byte(buf & 255);
+    if (bl) { out.push(bl); for (var q = 0; q < bl; q++) out.push(blk[q]); }
+    out.push(0);
+  }
+  /* frames: [{rgba,w,h,delay(ms)}], 모두 같은 크기. loop: 0=무한, n=횟수, false=반복 정보 없음 */
+  L.makeGif = function (frames, opt) {
+    opt = opt || {};
+    var W = frames[0].w, H = frames[0].h, out = [];
+    function s(t) { for (var i = 0; i < t.length; i++) out.push(t.charCodeAt(i)); }
+    function u16(v) { out.push(v & 255, (v >> 8) & 255); }
+    s("GIF89a"); u16(W); u16(H); out.push(0, 0, 0);
+    if (frames.length > 1 && opt.loop !== false) { out.push(0x21, 0xff, 11); s("NETSCAPE2.0"); out.push(3, 1); u16(opt.loop || 0); out.push(0); }
+    frames.forEach(function (f, n) {
+      var q = f.q || L.quantize(f.rgba, f.w, f.h, opt);
+      var ncol = q.pal.length / 3, bits = 1; while ((1 << bits) < ncol) bits++;
+      out.push(0x21, 0xf9, 4, (2 << 2) | (q.trans >= 0 ? 1 : 0)); u16(Math.round((f.delay || 0) / 10)); out.push(q.trans >= 0 ? q.trans : 0, 0);
+      out.push(0x2c); u16(0); u16(0); u16(f.w); u16(f.h); out.push(0x80 | (bits - 1));
+      for (var i = 0; i < (1 << bits) * 3; i++) out.push(i < q.pal.length ? q.pal[i] : 0);
+      var mcs = Math.max(2, bits); out.push(mcs);
+      lzw(q.idx, mcs, out);
+      if (opt.onFrame) opt.onFrame(n);
+    });
+    out.push(0x3b);
+    return new Uint8Array(out);
+  };
+
   if (typeof module !== "undefined" && module.exports) module.exports = L;
   else root.JL = L;
 })(this);

@@ -7,6 +7,7 @@
   var TOOL = APP.getAttribute("data-tool"), FORM = $("#opts"), INPUT = $("#file"), DROP = $("#drop");
   var WORK = $("#work"), OUT = $("#out"), ACT = $("#act"), BAR = $("#bar");
   var MULTI = TOOL !== "crop" && TOOL !== "idphoto";
+  var LISTMODE = TOOL === "pdf" || TOOL === "gif";
   var IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
   var COARSE = window.matchMedia && matchMedia("(pointer:coarse)").matches;
   var MAXPX = IOS ? 16e6 : 50e6;
@@ -53,6 +54,7 @@
     if (TOOL === "compress" && o.fmt === "webp" && webpOK === false) t = "이 브라우저는 WEBP로 저장할 수 없어서 JPG로 저장돼요.";
     if (TOOL === "convert" && o.fmt === "webp" && webpOK === false) t = "이 브라우저는 WEBP로 저장할 수 없어서 JPG로 저장돼요. 크롬·엣지·삼성 인터넷에서는 WEBP가 됩니다.";
     if (TOOL === "convert" && o.fmt === "png") t = "PNG는 화질 손실이 없는 대신 사진 용량이 커져요.";
+    if (TOOL === "convert" && o.fmt === "gif") t = "GIF는 256가지 색만 담아서 사진은 색이 조금 거칠어질 수 있어요. 긴 쪽은 2000px까지 맞춰요.";
     h.textContent = t; h.hidden = !t;
   }
 
@@ -62,7 +64,7 @@
     if (window.heic2any) return Promise.resolve(window.heic2any);
     if (!heicP) heicP = new Promise(function (ok, no) {
       var s = document.createElement("script");
-      s.src = new URL("js/heic2any.min.js", document.querySelector('script[src*="app.js"]').src).href;
+      s.src = new URL("heic2any.min.js", document.querySelector('script[src*="app.js"]').src).href;
       s.onload = function () { window.heic2any ? ok(window.heic2any) : no(new Error("heic")); };
       s.onerror = function () { heicP = null; no(new Error("load")); };
       document.head.appendChild(s);
@@ -198,7 +200,10 @@
       items.push(it); row(it);
     });
     APP.classList.add("has");
-    if (TOOL === "pdf") { ACT.hidden = false; summary(); return; }
+    if (LISTMODE) {
+      if (TOOL === "gif" && items.length > 60) { items.splice(60).forEach(function (x) { x.el.remove(); }); toast("움짤은 60장까지 넣을 수 있어요"); }
+      ACT.hidden = false; summary(); return;
+    }
     run();
   }
 
@@ -212,7 +217,7 @@
     it.el = li;
     list().appendChild(li);
     li.querySelector(".th").addEventListener("click", function () { compare(it); });
-    if (TOOL === "pdf") {
+    if (LISTMODE) {
       var a = $(".act", li);
       a.innerHTML = '<button type="button" class="ib" data-mv="-1" aria-label="위로">↑</button><button type="button" class="ib" data-mv="1" aria-label="아래로">↓</button><button type="button" class="ib x" aria-label="빼기">✕</button>';
       a.addEventListener("click", function (ev) {
@@ -307,12 +312,13 @@
           mime = outMime(it.mime, o.fmt);
           size = L.fitSize(W, H, { mode: o.rmode, max: +o.max, w: +o.w, h: +o.h, keep: !!o.keep, pct: +o.pct, maxPixels: MAXPX });
         } else if (TOOL === "convert") {
-          mime = outMime(it.mime, o.fmt);
+          mime = o.fmt === "gif" ? "image/gif" : outMime(it.mime, o.fmt);
           q = (+o.q || 90) / 100;
-          size = L.fitSize(W, H, { maxPixels: MAXPX });
+          size = L.fitSize(W, H, mime === "image/gif" ? { mode: "max", max: 2000, maxPixels: MAXPX } : { maxPixels: MAXPX });
         }
         var job;
-        if (target) job = toTarget(src, size.w, size.h, mime, target, null, live);
+        if (mime === "image/gif") job = toGif(src, size.w, size.h);
+        else if (target) job = toTarget(src, size.w, size.h, mime, target, null, live);
         else {
           var c = draw(src, size.w, size.h, mime === "image/jpeg");
           job = encode(c, mime, q).then(function (b) { freeCanvas(c); return { blob: b, w: size.w, h: size.h }; });
@@ -320,6 +326,7 @@
         return job.then(function (res) {
           release(r);
           res.capped = size.w * size.h < W * H && (TOOL === "heic" || TOOL === "convert") && !(+o.max);
+          if (res.blob.type === "image/gif" && size.w < W) { res.capped = false; res.gifcap = true; }
           res.srcW = W; res.srcH = H;
           // 이미 더 작은 원본은 그대로(정보만 지운 원본) 돌려줌
           if (TOOL === "compress" && res.blob.size >= it.size && (res.blob.type === it.mime) && size.w === W) {
@@ -333,6 +340,15 @@
           return res;
         }, function (e) { release(r); throw e; });
       });
+    });
+  }
+
+  function toGif(src, w, h) {
+    var c = draw(src, w, h, false), d = c.getContext("2d").getImageData(0, 0, w, h);
+    freeCanvas(c);
+    return new Promise(function (ok) { setTimeout(ok, 0); }).then(function () {
+      var g = L.makeGif([{ rgba: d.data, w: w, h: h }], { loop: false });
+      return { blob: new Blob([g], { type: "image/gif" }), w: w, h: h };
     });
   }
 
@@ -384,6 +400,7 @@
     else if (res.over) note = "목표보다 조금 커요. 사진이 아주 복잡해서 더 줄이기 어려워요";
     else if (res.bigger) note = "원본이 이미 잘 줄여진 사진이라 더 작아지지 않았어요";
     else if (res.capped) note = "기기 메모리 한계 때문에 크기를 조금 줄였어요";
+    else if (res.gifcap) note = "GIF는 긴 쪽 2000px로 맞춰 저장했어요";
     if (TOOL === "location") locInfo(it, li, res);
     $(".note", li).textContent = note;
     var act = $(".act", li);
@@ -427,9 +444,9 @@
     var a = 0, b = 0;
     done.forEach(function (x) { a += x.size; b += x.out.blob.size; });
     var allBtn = $("#all"), zip = $("#zip");
-    if (TOOL === "pdf") {
+    if (LISTMODE) {
       $("#bar-n").textContent = "사진 " + items.length + "장";
-      $("#bar-s").textContent = "순서를 맞추고 PDF 만들기를 누르세요";
+      $("#bar-s").textContent = TOOL === "gif" ? (items.length < 2 ? "사진을 2장 이상 넣어 주세요" : "순서를 맞추고 움짤 만들기를 누르세요") : "순서를 맞추고 PDF 만들기를 누르세요";
       allBtn.hidden = true; zip.hidden = true;
       return;
     }
@@ -541,7 +558,49 @@
     resultCard(blob, name, '<span class="pdfi" aria-hidden="true">PDF</span>', "사진 " + n + "장 · " + L.fmtBytes(blob.size), "PDF가 만들어졌어요");
   }
 
-  /* 결과 카드 (PDF·자르기 공통) */
+  /* ---------- 움짤(GIF) ---------- */
+  function makeAnim() {
+    var o = opts(), use = items.filter(function (x) { return x.st !== "err"; });
+    if (use.length < 2) { toast("사진을 2장 이상 넣어 주세요"); return; }
+    ACT.disabled = true; OUT.innerHTML = "";
+    var long = +o.gsize || 480, delay = +o.delay || 600, cover = o.gfit === "cover", frames = [], i = 0, W, H;
+    function one() {
+      if (i >= use.length) return Promise.resolve();
+      var it = use[i++];
+      ACT.textContent = "사진 맞추는 중… " + i + "/" + use.length;
+      return readHead(it).then(function () { return decode(it); }).then(function (r) {
+        if (!W) { var s = L.fitSize(r.w, r.h, { mode: "max", max: long }); W = s.w; H = s.h; if (r.w <= long && r.h <= long) { W = r.w; H = r.h; } }
+        var sc = cover ? Math.max(W / r.w, H / r.h) : Math.min(W / r.w, H / r.h);
+        var dw = Math.max(1, Math.round(r.w * sc)), dh = Math.max(1, Math.round(r.h * sc));
+        var pic = draw(r.img, dw, dh, false), c = canvasOf(W, H), g = c.getContext("2d");
+        g.fillStyle = "#fff"; g.fillRect(0, 0, W, H);
+        g.drawImage(pic, Math.round((W - dw) / 2), Math.round((H - dh) / 2));
+        freeCanvas(pic); release(r);
+        frames.push({ rgba: g.getImageData(0, 0, W, H).data, w: W, h: H, delay: delay });
+        freeCanvas(c);
+        return new Promise(function (ok) { setTimeout(ok, 0); });
+      }).then(one);
+    }
+    var k = 0;
+    function quant() {
+      if (k >= frames.length) return Promise.resolve();
+      ACT.textContent = "움짤 만드는 중… " + Math.round(k / frames.length * 100) + "%";
+      var f = frames[k++];
+      f.q = L.quantize(f.rgba, f.w, f.h, { dither: true });
+      f.rgba = null;
+      return new Promise(function (ok) { setTimeout(ok, 0); }).then(quant);
+    }
+    one().then(quant).then(function () {
+      var g = L.makeGif(frames, { loop: o.loop === "1" ? false : 0 });
+      var blob = new Blob([g], { type: "image/gif" });
+      var name = L.baseName(use[0].name) + "_움짤.gif";
+      resultCard(blob, name, "", "사진 " + use.length + "장 · " + W + "×" + H + " · " + L.fmtBytes(blob.size), "움짤이 만들어졌어요");
+    }).catch(function () { toast("움짤을 만들지 못했어요. 사진 수나 크기를 줄여 다시 해 보세요"); }).then(function () {
+      frames = []; ACT.disabled = false; ACT.textContent = "움짤 만들기";
+    });
+  }
+
+  /* 결과 카드 (PDF·자르기·움짤 공통) */
   function resultCard(blob, name, thumbHtml, info, title) {
     if (OUT._url) URL.revokeObjectURL(OUT._url);
     var url = URL.createObjectURL(blob); OUT._url = url;
@@ -714,7 +773,7 @@
     syncUi();
     try { localStorage.setItem(OKEY, JSON.stringify(opts())); } catch (x) {}
     if (TOOL === "crop" || TOOL === "idphoto") { if (e && /ratio|spec/.test(e.target.name)) cropLayout(true); if (OUT.firstChild) OUT.innerHTML = ""; return; }
-    if (TOOL === "pdf") return;
+    if (LISTMODE) { if (TOOL === "gif" && OUT.firstChild) OUT.innerHTML = ""; return; }
     clearTimeout(tmr);
     var typing = e && e.target && e.target.type === "number";
     tmr = setTimeout(function () { if (items.length) run(); }, typing ? 600 : 120);
@@ -728,7 +787,7 @@
       onOpt({ target: inp });
     });
   });
-  if (ACT) ACT.addEventListener("click", function () { TOOL === "pdf" ? makePdf() : doCrop(); });
+  if (ACT) ACT.addEventListener("click", function () { TOOL === "pdf" ? makePdf() : TOOL === "gif" ? makeAnim() : doCrop(); });
   window.addEventListener("resize", function () { if (C) cropLayout(false); });
 
   /* ---------- 알림 ---------- */
