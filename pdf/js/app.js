@@ -5,6 +5,7 @@
   var ME = document.currentScript && document.currentScript.src;
   var ROOT = ME ? new URL("../", ME).href : location.href;
   var VEND = ROOT + "vendor/";
+  var QV = ME && ME.indexOf("?") > 0 ? ME.slice(ME.indexOf("?")) : "";
   var IS_TOUCH = matchMedia("(pointer:coarse)").matches;
 
   /* ---------- 라이브러리 (필요할 때만 불러옴) ---------- */
@@ -37,6 +38,7 @@
   function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
   var uid = 0;
   function isPdf(f) { return /pdf$/i.test(f.type) || /\.pdf$/i.test(f.name); }
+  function isHwp(f) { return /\.hwpx?$/i.test(f.name || "") || /hwp/i.test(f.type || ""); }
   function isImg(f) { return /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|bmp|heic|heif|avif)$/i.test(f.name); }
   function readBytes(f) {
     if (f.arrayBuffer) return f.arrayBuffer().then(function (b) { return new Uint8Array(b); });
@@ -248,7 +250,7 @@
   };
   Tool.prototype.reset = function () {
     var T = this;
-    T.docs.forEach(function (d) { if (d.pj) try { d.pj.destroy(); } catch (e) {} if (d.url) URL.revokeObjectURL(d.url); });
+    T.docs.forEach(function (d) { if (d.pj) try { d.pj.destroy(); } catch (e) {} if (d.hd) { try { d.hd.free(); } catch (e) {} d.hd = null; } if (d.url) URL.revokeObjectURL(d.url); });
     T.docs = []; T.items.innerHTML = ""; T.list = null; T.grid = null; T.pages = null; T.error(""); T.progress(null);
     T.clearDone();
     T.stage.hidden = true; T.drop.hidden = false;
@@ -260,18 +262,18 @@
     this.outUrls = []; this.done.innerHTML = ""; this.done.hidden = true;
   };
   Tool.prototype.add = function (files) {
-    var T = this, ok = files.filter(T.h.img ? isImg : isPdf), bad = files.length - ok.length;
+    var T = this, ok = files.filter(T.h.accept || (T.h.img ? isImg : isPdf)), bad = files.length - ok.length;
     T.clearDone();
-    if (!ok.length) { T.flashDrop(T.h.img ? "사진 파일(JPG·PNG 등)만 넣을 수 있어요." : "PDF 파일만 넣을 수 있어요."); return; }
+    if (!ok.length) { T.flashDrop(T.h.only || (T.h.img ? "사진 파일(JPG·PNG 등)만 넣을 수 있어요." : "PDF 파일만 넣을 수 있어요.")); return; }
     if (!T.multi) { T.reset(); ok = ok.slice(0, 1); }
     T.drop.hidden = true; T.stage.hidden = false; T.ws.classList.add("on");
-    T.error(bad ? "PDF가 아닌 파일 " + bad + "개는 뺐어요." : "");
+    T.error(bad && !T.h.accept ? "PDF가 아닌 파일 " + bad + "개는 뺐어요." : "");
     if (T.h.img) bad && T.error("사진이 아닌 파일 " + bad + "개는 뺐어요.");
     var start = T.docs.length;
     ok.forEach(function (f) {
       var d = { id: ++uid, file: f, name: f.name, size: f.size };
       T.docs.push(d);
-      if (!T.h.img) {
+      if (!T.h.img && !T.h.accept) {
         d.bytesReady = readBytes(f).then(function (b) { d.bytes = b; return b; });
         d.pjReady = d.bytesReady.then(openPj).then(function (pj) { d.pj = pj; d.n = pj.numPages; return pj; });
         d.pjReady.catch(function (e) { d.err = friendly(e); });
@@ -338,6 +340,7 @@
       (T.h.keep === false ? "" : '<button type="button" class="lnk back">설정 바꿔서 다시 하기</button>') + '</div>';
     d.innerHTML = html; d.hidden = false;
     if (res.after) res.after(d);
+    try { if (window.PwaHint && outs.length) window.PwaHint.used(); } catch (e) {}
     var files = outs.map(function (o) { try { return new File([o.blob], o.name, { type: o.blob.type }); } catch (e) { return null; } }).filter(Boolean);
     var dl = $(".dl", d), sh = $(".sh", d);
     if (dl) dl.addEventListener("click", function () {
@@ -764,6 +767,219 @@
     reset: function (T) { T.grid = null; T.pages = null; }
   };
 
+  /* ---------- 한글(HWP·HWPX) ---------- */
+  var HWP_WASM_SIZE = 29232856;
+  function hwpLib(onp) {
+    return once("hwp", function () {
+      var conv = window.HWPConv ? Promise.resolve(window.HWPConv) : script(ROOT + "js/hwpconv.js" + QV, "HWPConv");
+      var mod = import(VEND + "rhwp/rhwp.js");
+      var wasm = fetch(VEND + "rhwp/rhwp_bg.wasm").then(function (r) {
+        if (!r.ok) throw new Error("lib");
+        if (!r.body || !r.body.getReader) return r.arrayBuffer();
+        var rd = r.body.getReader(), parts = [], got = 0;
+        return (function pump() {
+          return rd.read().then(function (x) {
+            if (x.done) {
+              var u = new Uint8Array(got), o = 0;
+              parts.forEach(function (p) { u.set(p, o); o += p.length; });
+              return u;
+            }
+            parts.push(x.value); got += x.value.length;
+            if (onp) onp(Math.min(0.99, got / HWP_WASM_SIZE));
+            return pump();
+          });
+        })();
+      });
+      return Promise.all([mod, wasm, conv]).then(function (r) {
+        var m = r[0], cx = null, last = "";
+        window.measureTextWidth = function (font, text) {
+          if (!cx) cx = document.createElement("canvas").getContext("2d");
+          if (font !== last) { cx.font = font; last = font; }
+          return cx.measureText(text).width;
+        };
+        return m.default({ module_or_path: r[1] }).then(function () { return m; });
+      }).catch(function (e) { if (!/lib/.test(String(e && e.message))) e = new Error("lib"); throw e; });
+    });
+  }
+  function hwpErr(e) {
+    var m = String(e && (e.message || e) || "");
+    if (/lib/.test(m)) return "한글 파일을 읽는 프로그램을 받지 못했어요. 인터넷 연결을 확인하고 새로고침해 주세요.";
+    if (/암호|password|encrypt|distribut|배포/i.test(m)) return "암호가 걸렸거나 배포용으로 잠긴 한글 파일이라 열 수 없어요. 한글에서 잠금을 푼 뒤 다시 넣어 주세요.";
+    if (/memory|alloc|RangeError/i.test(m)) return "기기 메모리가 부족해요. 컴퓨터에서 해 보세요.";
+    return "한글 파일이 아니거나 손상된 파일이라 열 수 없어요. (" + m.slice(0, 60) + ")";
+  }
+  /* 한 쪽을 흰 바탕 캔버스로 */
+  function hwpCanvas(hd, i, scale) {
+    var c = document.createElement("canvas");
+    hd.renderPageToCanvas(i, c, scale);
+    var x = c.getContext("2d");
+    x.save(); x.globalCompositeOperation = "destination-over"; x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.restore();
+    return c;
+  }
+  function hwpScale(pi, dpi) {
+    var s = dpi / 96, lim = 9000000;
+    if (pi.width * s * pi.height * s > lim) s = Math.sqrt(lim / (pi.width * pi.height));
+    return s;
+  }
+  var hwpQ = [], hwpBusy = false;
+  function hwpPump() {
+    if (hwpBusy) return;
+    var job = hwpQ.shift();
+    if (!job) return;
+    hwpBusy = true;
+    setTimeout(function () {
+      try {
+        if (job.box.isConnected && job.d.hd) {
+          var c = hwpCanvas(job.d.hd, job.i, Math.min(2.5, (job.w * (window.devicePixelRatio || 1)) / job.pi.width));
+          c.className = "cv"; job.box.innerHTML = ""; job.box.appendChild(c); job.box.classList.add("ld");
+        }
+      } catch (e) { job.box.classList.add("bad"); }
+      hwpBusy = false; hwpPump();
+    }, 16);
+  }
+  var hwpIo = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting && e.target._hj) { hwpQ.push(e.target._hj); e.target._hj = null; hwpIo.unobserve(e.target); hwpPump(); } });
+  }, { rootMargin: "300px" }) : null;
+
+  UI.hwp = {
+    keep: true,
+    accept: isHwp,
+    only: "한글 파일(.hwp · .hwpx)만 넣을 수 있어요.",
+    add: function (T, docs) {
+      var d = docs[0];
+      T.grid = el("div", "pgrid plain"); T.items.appendChild(T.grid);
+      var ph = el("div", "pload", '<span class="spin"></span><span class="lt">한글 파일 여는 중…</span>');
+      T.grid.appendChild(ph);
+      var lt = $(".lt", ph), first = !libs.hwp;
+      T.info.textContent = d.name;
+      d.pjReady = readBytes(d.file).then(function (b) {
+        d.bytes = b;
+        return hwpLib(function (p) { if (first) lt.textContent = "처음 한 번만 한글 읽기 프로그램을 받아요 · " + Math.round(p * 100) + "%"; });
+      }).then(function (m) {
+        lt.textContent = "한글 파일 여는 중…";
+        return tick().then(function () {
+          var hd;
+          try { hd = new m.HwpDocument(d.bytes); } catch (e) { throw new Error(String(e && e.message || e)); }
+          try { var inf = JSON.parse(hd.getDocumentInfo()); if (inf.encrypted) { hd.free(); throw new Error("encrypt"); } } catch (e) { if (/encrypt/.test(e.message)) throw e; }
+          d.hd = hd; d.n = hd.pageCount(); d.m = m;
+          return hd;
+        });
+      }).catch(function (e) { d.err = hwpErr(e); if (window.console) console.error(e); throw e; });
+      d.pjReady.then(function (hd) {
+        if (T.docs[0] !== d) return;
+        var frag = document.createDocumentFragment();
+        T.pages = [];
+        for (var i = 0; i < d.n; i++) {
+          var pi; try { pi = JSON.parse(hd.getPageInfo(i)); } catch (e) { pi = { width: 794, height: 1123 }; }
+          var card = el("div", "pg");
+          card.innerHTML = '<div class="pv" style="aspect-ratio:' + pi.width + " / " + pi.height + '"><div class="pvi"></div></div><span class="pn">' + (i + 1) + "</span>";
+          var box = $(".pvi", card);
+          box._hj = { box: box, d: d, i: i, pi: pi, w: 150 };
+          if (hwpIo) hwpIo.observe(box); else { hwpQ.push(box._hj); }
+          T.pages.push({ pi: pi });
+          frag.appendChild(card);
+        }
+        ph.replaceWith(frag);
+        hwpPump();
+        T.info.textContent = d.name + " · " + d.n + "쪽";
+        UI.hwp.opt(T);
+        ev("hwp_open", { pages: d.n, x: /x$/i.test(d.name) ? 1 : 0 });
+      }).catch(function () {
+        ph.className = "pload bad"; ph.textContent = d.err;
+      });
+    },
+    opt: function (T) {
+      var n = T.pages ? T.pages.length : 0, f = T.opt("fmt"), L = { pdf: "PDF로", docx: "워드로", jpg: "사진으로", txt: "글자로" }[f] || "";
+      T.go.textContent = n ? n + "쪽을 " + L + " 바꾸기" : L + " 바꾸기";
+    },
+    check: function (T) { var d = T.docs[0]; if (d && d.err) return d.err; return null; },
+    run: function (T) {
+      var d = T.docs[0], f = T.opt("fmt"), base = C.baseName(d.name);
+      return d.pjReady.then(function (hd) {
+        var n = d.n, H = window.HWPConv;
+        if (f === "txt") {
+          var raw = ""; try { raw = JSON.parse(hd.getTextFileText()); } catch (e) { raw = ""; }
+          var text = String(raw).replace(/\r\n?/g, "\n").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim() + "\n";
+          var chars = text.replace(/\s/g, "").length;
+          if (!chars) return { outs: [], title: "뽑을 글자가 없어요", note: "그림으로만 된 문서예요. 모양 그대로 쓰려면 PDF나 사진으로 바꿔 보세요." };
+          var prev = text.length > 200000 ? text.slice(0, 200000) + "\n…(미리보기는 여기까지예요. 전체는 받기로 저장하세요)" : text;
+          return {
+            outs: [{ blob: new Blob(["﻿" + text], { type: "text/plain;charset=utf-8" }), name: base + ".txt" }],
+            title: "글자 " + chars.toLocaleString("ko-KR") + "자를 뽑았어요", note: "표 안 글자까지 담았어요 · 바로 복사하거나 TXT로 받으세요",
+            extra: '<div class="txw"><textarea class="txo" readonly spellcheck="false" aria-label="뽑은 글자">' + esc(prev) + '</textarea><button type="button" class="btn-sub cpy">모두 복사</button></div>',
+            after: function (dn) {
+              var b = $(".cpy", dn), ta = $(".txo", dn);
+              b.addEventListener("click", function () {
+                copyText(text).then(function () { b.textContent = "복사했어요"; b.classList.add("okd"); setTimeout(function () { b.textContent = "모두 복사"; b.classList.remove("okd"); }, 1800); },
+                  function () { ta.focus(); ta.select(); b.textContent = "선택된 글자를 복사하세요"; });
+                ev("pdf_copy", { tool: T.ui });
+              });
+            }
+          };
+        }
+        if (f === "docx") {
+          T.progress(0.2, "문서 구조 읽는 중…");
+          return Promise.all([zipLib(), tick()]).then(function (r) {
+            var F = r[0], full = "";
+            try { full = JSON.parse(hd.getTextFileText()); } catch (e) {}
+            var html = H.docHtml(hd), cov = H.coverage(html, full), media = new H.Media(), body, mode;
+            var p0 = T.pages[0].pi, page = { w: p0.width, h: p0.height, mt: p0.marginTop, mb: p0.marginBottom, ml: p0.marginLeft, mr: p0.marginRight };
+            if (cov >= 0.95) {
+              mode = "dom";
+              var dom = new DOMParser().parseFromString("<!doctype html><html><body>" + html + "</body></html>", "text/html");
+              body = H.fromDom(dom.body, media);
+            } else {
+              mode = "layout";
+              var pages = [];
+              for (var i = 0; i < n; i++) {
+                var runs = []; try { runs = JSON.parse(hd.getPageTextLayout(i)).runs || []; } catch (e) {}
+                pages.push({ runs: runs, left: 24, top: 24 });
+              }
+              body = H.fromLayout(pages);
+              page.mt = page.ml = page.mr = 24; page.mb = 10;
+            }
+            T.progress(0.8, "워드 파일 만드는 중…");
+            var z = H.pack(body, media, page, F.zipSync, base);
+            ev("hwp_docx", { mode: mode, cov: Math.round(cov * 100) });
+            return {
+              outs: [{ blob: new Blob([z], { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" }), name: base + ".docx" }],
+              title: "워드(DOCX) 파일로 바꿨어요",
+              note: mode === "dom" ? "글자·표·글자 크기를 살렸어요 · 워드, 구글 문서, 한컴오피스에서 열고 고칠 수 있어요" :
+                "글상자·도형이 많은 문서라 글자 위치 위주로 옮겼어요 · 모양이 중요하면 PDF로 바꾸세요"
+            };
+          });
+        }
+        var jpg = f === "jpg";
+        return (jpg ? Promise.resolve(null) : pdfLib()).then(function (L) {
+          return L ? L.PDFDocument.create() : null;
+        }).then(function (out) {
+          var outs = [], chain = Promise.resolve(), pad = String(n).length;
+          for (var i = 0; i < n; i++) (function (k) {
+            chain = chain.then(tick).then(function () {
+              var pi = T.pages[k].pi, c = hwpCanvas(hd, k, hwpScale(pi, jpg ? 150 : 200));
+              return toBlob(c, "image/jpeg", jpg ? 0.9 : 0.88).then(function (b) {
+                c.width = c.height = 0;
+                if (jpg) { var num = String(k + 1); while (num.length < pad) num = "0" + num; outs.push({ blob: b, name: base + "_" + num + ".jpg" }); return; }
+                return b.arrayBuffer().then(function (ab) { return out.embedJpg(ab); }).then(function (img) {
+                  var w = pi.width * 0.75, h = pi.height * 0.75, pg = out.addPage([w, h]);
+                  pg.drawImage(img, { x: 0, y: 0, width: w, height: h });
+                });
+              }).then(function () { T.progress((k + 1) / n, (k + 1) + "/" + n + "쪽 바꾸는 중…"); });
+            });
+          })(i);
+          return chain.then(function () {
+            if (jpg) return { outs: outs, grid: true, title: n + "장의 JPG 사진으로 바꿨어요", note: IS_TOUCH ? "사진을 하나씩 눌러 받거나, 공유·저장에서 '이미지 저장'을 고르면 사진 앱에 들어가요" : "하나씩 눌러 받거나 ZIP으로 한 번에 받으세요", zipName: base + "_사진.zip" };
+            out.setTitle(base); out.setCreator("PDF공방");
+            return out.save({ useObjectStreams: true }).then(function (b) {
+              return { outs: [{ blob: new Blob([b], { type: "application/pdf" }), name: base + ".pdf" }], title: "PDF로 바꿨어요", note: n + "쪽 · 한글에서 보이는 모양 그대로예요 (글자 선택은 안 되는 그림 PDF)" };
+            });
+          });
+        });
+      });
+    },
+    reset: function () { hwpQ = []; }
+  };
+
   UI.compress = {
     add: function (T, docs) {
       var d = docs[0];
@@ -932,6 +1148,7 @@
     if (ui === "img2pdf") return Promise.all([samplePhoto("바다.jpg", 1600, 1067, "#3182f6", "#00c4b4", "사진 1"), samplePhoto("노을.jpg", 1067, 1600, "#ff8a00", "#f04452", "사진 2"), samplePhoto("숲.jpg", 1200, 1200, "#03b26c", "#1b64da", "사진 3")]);
     if (ui === "merge") return Promise.all([samplePdf("견적서.pdf", "견적서", 3, TINT[1]), samplePdf("계약서.pdf", "계약서", 2, TINT[2])]);
     if (ui === "pdf2txt") return fetch(VEND + "sample-meeting.pdf").then(function (r) { if (!r.ok) throw new Error("sample"); return r.blob(); }).then(function (b) { return [new File([b], "회의록_예시.pdf", { type: "application/pdf" })]; });
+    if (ui === "hwp") return fetch(VEND + "sample-plan.hwp").then(function (r) { if (!r.ok) throw new Error("sample"); return r.blob(); }).then(function (b) { return [new File([b], "활동계획서_예시.hwp", { type: "application/x-hwp" })]; });
     if (ui === "compress") return samplePdf("스캔본_예시.pdf", "2027 예시 보고서", 4, TINT[0], false, true).then(function (f) { return [f]; });
     return samplePdf("예시_보고서.pdf", "2027 예시 보고서", 6, TINT[0], ui === "organize" || ui === "pagenum").then(function (f) { return [f]; });
   }
@@ -978,8 +1195,16 @@
     function pickBtn(slug, label, main) { return '<a class="' + (main ? "btn" : "btn-sub") + '" href="' + ROOT + slug + '/?from=home" data-slug="' + slug + '">' + label + "</a>"; }
     function show(list) {
       files = list;
-      var pdfs = list.filter(isPdf), imgs = list.filter(isImg), h = "";
-      if (!pdfs.length && !imgs.length) { h = '<p class="qdm">PDF나 사진 파일만 다룰 수 있어요.</p>'; }
+      var pdfs = list.filter(isPdf), imgs = list.filter(isImg), hwps = list.filter(isHwp), h = "";
+      if (hwps.length && !pdfs.length && !imgs.length) {
+        files = hwps.slice(0, 1);
+        h = '<p class="qdm">한글 파일' + (hwps.length > 1 ? " " + hwps.length + "개 중 첫 파일" : "") + '을 골랐어요. 무엇으로 바꿀까요?</p><div class="qdb">' +
+          pickBtn("hwp", "PDF로 바꾸기", true).replace("?from=home", "?from=home&amp;fmt=pdf") + pickBtn("hwp", "워드로 바꾸기").replace("?from=home", "?from=home&amp;fmt=docx") +
+          pickBtn("hwp", "사진으로 바꾸기").replace("?from=home", "?from=home&amp;fmt=jpg") + "</div>";
+        box.innerHTML = h; box.hidden = false; qd.classList.add("has");
+        return;
+      }
+      if (!pdfs.length && !imgs.length) { h = '<p class="qdm">PDF, 사진, 한글 파일만 다룰 수 있어요.</p>'; }
       else {
         h = '<p class="qdm">' + (pdfs.length ? "PDF " + pdfs.length + "개" : "") + (pdfs.length && imgs.length ? ", " : "") + (imgs.length ? "사진 " + imgs.length + "장" : "") + "을 골랐어요. 무엇을 할까요?</p><div class=\"qdb\">";
         if (imgs.length) { h += pickBtn("jpg-to-pdf", "사진 " + imgs.length + "장을 PDF로", true); files = imgs; }
@@ -1013,12 +1238,15 @@
   if (ws) {
     var tool = new Tool(ws);
     window.__pdfTool = tool;
+    var fm = /[?&]fmt=(\w+)/.exec(location.search);
+    if (fm && tool.form && tool.form.elements.fmt) { $$('input[name="fmt"]', tool.form).forEach(function (r) { r.checked = r.value === fm[1]; }); tool.showOpts(); }
     if (/[?&]from=home/.test(location.search)) {
       takeOver().then(function (f) { if (f.length) tool.add(f); });
       try { history.replaceState(null, "", location.pathname); } catch (e) {}
     }
     /* 미리 불러 두기: 파일을 고르는 동안 라이브러리 준비 */
-    var warm = function () { (ws.getAttribute("data-ui") === "img2pdf" ? pdfLib() : pdfjs()).catch(function () {}); };
+    var wui = ws.getAttribute("data-ui");
+    var warm = function () { if (wui === "hwp") { pdfLib().catch(function () {}); return; } (wui === "img2pdf" ? pdfLib() : pdfjs()).catch(function () {}); };
     if ("requestIdleCallback" in window) requestIdleCallback(warm, { timeout: 3000 }); else setTimeout(warm, 1500);
   }
   var qd = $("#qd");
