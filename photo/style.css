@@ -266,3 +266,9 @@ footer.bot .sisl{margin-bottom:6px}
 @keyframes up{from{transform:translateY(100%)}to{transform:none}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+
+.demo{margin:-6px 0 14px;text-align:center}
+.demo button{font:inherit;font-size:13.5px;font-weight:600;color:var(--brand);background:none;border:0;padding:6px 10px;border-radius:10px;cursor:pointer}
+.demo button:active{background:var(--hl)}
+.demo button:disabled{opacity:.5}
+.app.has .demo{display:none}

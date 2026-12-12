@@ -798,8 +798,27 @@
     clearTimeout(toastT); toastT = setTimeout(function () { toastEl.classList.remove("on"); }, 2600);
   }
 
+  /* ---------- 예시 사진 ---------- */
+  var DEMO = { compress: ["sample-1.jpg"], resize: ["sample-1.jpg"], convert: ["sample-2.jpg"], heic: ["sample.heic"],
+    crop: ["sample-2.jpg"], idphoto: ["sample-portrait.jpg"], location: ["sample-gps.jpg"],
+    pdf: ["sample-1.jpg", "sample-2.jpg", "sample-3.jpg"], gif: ["sample-1.jpg", "sample-2.jpg", "sample-3.jpg"] };
+  var demoBtn = $("#demo");
+  function demo() {
+    var names = DEMO[TOOL] || ["sample-1.jpg"], base = document.querySelector('script[src*="app.js"]').src;
+    if (demoBtn) demoBtn.disabled = true;
+    Promise.all(names.map(function (n, i) {
+      return fetch(new URL("../samples/" + n, base).href).then(function (r) { if (!r.ok) throw new Error("demo"); return r.blob(); }).then(function (b) {
+        var ext = n.split(".").pop(), type = ext === "heic" ? "image/heic" : "image/jpeg";
+        return new File([b], "예시사진_" + (i + 1) + "." + ext, { type: type });
+      });
+    })).then(addFiles).catch(function () { toast("예시 사진을 못 불러왔어요. 인터넷 연결을 확인해 주세요"); })
+      .then(function () { if (demoBtn) demoBtn.disabled = false; });
+  }
+  if (demoBtn) demoBtn.addEventListener("click", demo);
+
   restore();
   checkWebp().then(syncUi);
   syncUi();
   if (!COARSE) document.body.classList.add("fine");
+  if (/[?&]demo\b/.test(location.search)) demo();
 })();
