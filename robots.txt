@@ -9,3 +9,4 @@ Sitemap: https://hibil202.github.io/welfare-calculator/sitemap.xml
 Sitemap: https://hibil202.github.io/creator-toolkit/sitemap.xml
 Sitemap: https://hibil202.github.io/photo/sitemap.xml
 Sitemap: https://hibil202.github.io/pdf/sitemap.xml
+Sitemap: https://hibil202.github.io/video/sitemap.xml
