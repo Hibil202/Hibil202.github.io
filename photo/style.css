@@ -17,7 +17,7 @@ header.top .in{max-width:var(--w);margin:0 auto;height:52px;padding:0 20px;displ
 .logo{font-weight:800;font-size:19px;letter-spacing:-.03em;text-decoration:none;color:var(--text)}
 .logo span{color:var(--brand)}
 nav.top a{font-size:14px;font-weight:600;color:var(--mute);text-decoration:none}
-main{max-width:var(--w);margin:0 auto;padding:0 20px 24px;animation:rise .5s var(--ease) both}
+main{max-width:var(--w);margin:0 auto;padding:0 20px 24px;animation:rise .5s var(--ease) backwards}
 .tabs{position:sticky;top:52px;z-index:29;display:flex;gap:6px;overflow-x:auto;margin:0 -20px;padding:6px 20px 12px;background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .tabs::-webkit-scrollbar{display:none}
 .tabs a{flex:none;padding:8px 14px;border-radius:999px;color:var(--sub);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap;transition:background .25s var(--ease),color .25s var(--ease),transform .15s var(--ease)}
