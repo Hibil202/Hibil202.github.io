@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>자동차 할부 계산기 - 월 납입금·총 이자 (원리금 균등) | 차셈</title>
+<meta name="description" content="자동차 할부 계산기. 차 값과 선수금, 할부 금리, 할부 기간(12~72개월)을 넣으면 원리금 균등 방식의 월 납입금, 총 이자, 회차별 남은 원금을 계산합니다.">
+<link rel="canonical" href="https://hibil202.github.io/car/car-installment/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="차셈">
+<meta property="og:title" content="자동차 할부 계산기 - 월 납입금·총 이자 (원리금 균등) | 차셈">
+<meta property="og:description" content="자동차 할부 계산기. 차 값과 선수금, 할부 금리, 할부 기간(12~72개월)을 넣으면 원리금 균등 방식의 월 납입금, 총 이자, 회차별 남은 원금을 계산합니다.">
+<meta property="og:url" content="https://hibil202.github.io/car/car-installment/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://hibil202.github.io/car/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f2f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101013" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css?v=afcd0419">
+<meta name="google-adsense-account" content="ca-pub-6357760379773666">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6357760379773666" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "자동차 할부 계산기", "url": "https://hibil202.github.io/car/car-installment/", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "자동차 할부 계산기. 차 값과 선수금, 할부 금리, 할부 기간(12~72개월)을 넣으면 원리금 균등 방식의 월 납입금, 총 이자, 회차별 남은 원금을 계산합니다."}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "계산 결과와 캐피탈 견적이 달라요.", "acceptedAnswer": {"@type": "Answer", "text": "회사마다 이자를 날짜로 계산하거나 수수료를 붙이는 방식이 달라 몇천 원 차이가 날 수 있어요. 정확한 금액은 견적서의 상환 스케줄을 기준으로 하세요."}}, {"@type": "Question", "name": "유예 할부(잔가 할부)는 어떻게 계산하나요?", "acceptedAnswer": {"@type": "Answer", "text": "유예 할부는 마지막에 큰 금액을 한꺼번에 내는 방식이라 이 계산기와 다르게 나와요. 매달 부담은 적지만 총 이자는 보통 더 많아요."}}, {"@type": "Question", "name": "금리 0%면 어떻게 되나요?", "acceptedAnswer": {"@type": "Answer", "text": "금리 칸에 0을 넣으면 빌린 돈을 기간으로 똑같이 나눈 금액이 나와요."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "차셈", "item": "https://hibil202.github.io/car/"}, {"@type": "ListItem", "position": 2, "name": "자동차 할부 계산기", "item": "https://hibil202.github.io/car/car-installment/"}]}</script>
+</head>
+<body>
+<header class="top"><div class="in"><a class="logo" href="../">차셈<span>.</span></a>
+<nav class="top"><a href="../">전체 계산기</a></nav></div></header>
+<main>
+<nav class="tabs" aria-label="계산기"><a href="../car-tax/">🚗 자동차세</a><a href="../car-tax-prepay/">📅 연납 할인</a><a href="../acquisition-tax/">🧾 취등록세</a><a href="../car-installment/" class="on" aria-current="page">💳 할부</a><a href="../fuel-cost/">⛽ 유류비</a><a href="../ev-vs-gas/">🔌 전기차 비교</a><a href="../car-upkeep/">🧮 유지비</a><a href="../speeding-fine/">🚨 과태료</a></nav>
+<h1 data-recent="car-installment">자동차 할부 계산기</h1>
+<p class="lead">차 값, 선수금, 금리, 기간을 넣으면 매달 낼 돈과 총 이자를 바로 알려 드려요.</p>
+<div class="card tool">
+<form class="calc" data-tool="loan" novalidate>
+<label class="f"><span class="t">차 값 (원)</span><input type="text" class="money" name="price" value="35,000,000" inputmode="numeric" autocomplete="off"></label><label class="f"><span class="t">선수금 (원)</span><input type="text" class="money" name="down" value="7,000,000" inputmode="numeric" autocomplete="off"></label><div class="row"><label class="f"><span class="t">할부 금리 (연 %)</span><input type="number" name="rate" value="5.9" inputmode="decimal" step="0.1" min="0"></label><label class="f"><span class="t">할부 기간</span><select name="months"><option value="12">12개월</option><option value="24">24개월</option><option value="36" selected>36개월</option><option value="48">48개월</option><option value="60">60개월</option><option value="72">72개월</option></select></label></div>
+<button class="btn" type="submit">결과 보기</button>
+</form>
+</div>
+<div id="result" class="card result" aria-live="polite" hidden></div>
+<div class="share"><button type="button" class="btn-sub" data-share>이 계산기 공유하기</button><span class="share-msg" aria-live="polite"></span></div>
+<div class="ad"></div>
+<article class="content">
+<h2>매달 낼 돈은 이렇게 나와요</h2>
+<p>자동차 할부는 대부분 <b>원리금 균등</b> 방식이에요. 매달 같은 돈을 내지만, 처음에는 이자 비중이 크고 갈수록 원금 비중이 커져요. 위 표에서 회차별로 이자와 남은 원금이 어떻게 줄어드는지 볼 수 있어요.</p>
+<h2>이자를 줄이는 방법</h2>
+<ul><li><b>선수금을 늘리기</b>: 빌리는 돈 자체가 줄어 이자가 가장 확실하게 줄어요.</li>
+<li><b>기간을 줄이기</b>: 매달 내는 돈은 늘지만 총 이자는 크게 줄어요. 36개월과 60개월을 바꿔 가며 비교해 보세요.</li>
+<li><b>금리 비교</b>: 제조사 할부(프로모션 금리), 캐피탈, 은행 자동차 대출 금리를 꼭 비교하세요. 0.5%p 차이도 몇십만 원이에요.</li>
+<li><b>중도상환 수수료</b>: 나중에 목돈이 생기면 미리 갚을 수 있는지, 수수료가 얼마인지 계약 전에 확인하세요.</li></ul>
+<h2>할부 말고 드는 돈도 챙기세요</h2>
+<p>차를 사면 <a href="../acquisition-tax/">취등록세</a>, 보험료, <a href="../car-tax/">자동차세</a>가 따로 들어요. 매달 실제로 나가는 돈은 <a href="../car-upkeep/">유지비 계산기</a>에 할부금을 넣어 한 번에 보세요.</p>
+<h2>자주 묻는 질문</h2>
+<div class="faq"><details><summary>계산 결과와 캐피탈 견적이 달라요.</summary><p>회사마다 이자를 날짜로 계산하거나 수수료를 붙이는 방식이 달라 몇천 원 차이가 날 수 있어요. 정확한 금액은 견적서의 상환 스케줄을 기준으로 하세요.</p></details><details><summary>유예 할부(잔가 할부)는 어떻게 계산하나요?</summary><p>유예 할부는 마지막에 큰 금액을 한꺼번에 내는 방식이라 이 계산기와 다르게 나와요. 매달 부담은 적지만 총 이자는 보통 더 많아요.</p></details><details><summary>금리 0%면 어떻게 되나요?</summary><p>금리 칸에 0을 넣으면 빌린 돈을 기간으로 똑같이 나눈 금액이 나와요.</p></details></div>
+</article>
+<section class="cp" aria-label="쿠팡 상품"><p class="cp-t">차에서 쓰기 좋은 인기 상품</p><div class="cp-b"><script src="https://ads-partners.coupang.com/g.js"></script><script>(function(o){var p=document.currentScript.parentNode;o.width=String(Math.min(680,p.clientWidth||340));new PartnersCoupang.G(o)})({"id": 1065816, "template": "carousel", "trackingCode": "AF5140895", "height": "140", "tsource": ""})</script></div><p class="cp-d">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p></section>
+<h2>같이 보면 좋은 계산기</h2>
+<ul class="tools"><li data-k="자동차 취등록세 계산기 신차·중고차 취득세와 감면 취득세 취등록세 등록세 신차 중고차 경차 전기차 다자녀 감면 7%"><a href="../acquisition-tax/"><i class="ic" aria-hidden="true">🧾</i><b>자동차 취등록세 계산기</b><small>신차·중고차 취득세와 감면</small></a></li><li data-k="자동차 유지비 계산기 한 달·1년 진짜 유지비 자동차 유지비 월 유지비 보험료 기름값 자동차세 주차비 정비 할부 첫차 사회초년생"><a href="../car-upkeep/"><i class="ic" aria-hidden="true">🧮</i><b>자동차 유지비 계산기</b><small>한 달·1년 진짜 유지비</small></a></li><li data-k="전기차 vs 휘발유차 연료비 비교 1년 연료비, 얼마나 아끼나 전기차 휘발유 하이브리드 연료비 충전비 비교 절약 전비 kWh"><a href="../ev-vs-gas/"><i class="ic" aria-hidden="true">🔌</i><b>전기차 vs 휘발유차 연료비 비교</b><small>1년 연료비, 얼마나 아끼나</small></a></li></ul>
+<p class="more"><a href="../">자동차 계산기 8개 전체 보기 →</a></p>
+<section class="sis"><h2>함께 쓰면 좋은 무료 도구</h2><ul class="tools"><li><a href="https://hibil202.github.io/Semteo/"><i class="ic" aria-hidden="true">🧮</i><b>셈터 생활 계산기</b><small>연말정산·실업급여·퇴직금·대출 이자 계산과 인터넷 속도 측정</small></a></li><li><a href="https://hibil202.github.io/welfare-calculator/"><i class="ic" aria-hidden="true">♿</i><b>복지계산기</b><small>장애인 가구 자동차세·전기·가스·통신비 감면 계산</small></a></li><li><a href="https://hibil202.github.io/random-picker/"><i class="ic" aria-hidden="true">🎯</i><b>골라줘</b><small>구슬 레이스·룰렛·사다리타기로 공정하게 뽑기</small></a></li><li><a href="https://hibil202.github.io/creator-toolkit/"><i class="ic" aria-hidden="true">🎬</i><b>HookCraft 크리에이터 툴킷</b><small>유튜브 썸네일 미리보기, 제목 점검, 쇼츠 대본 시간</small></a></li></ul></section>
+<p class="small">최종 확인일: 2026-12-12</p>
+
+</main>
+<footer class="bot"><div class="in">
+<p><a href="../about/">사이트 소개</a><a href="../privacy/">개인정보처리방침</a><a href="../terms/">이용약관</a><a href="../contact/">문의</a></p>
+<p class="sisl">다른 무료 도구: <a href="https://hibil202.github.io/Semteo/">셈터 생활 계산기</a><a href="https://hibil202.github.io/welfare-calculator/">복지계산기</a><a href="https://hibil202.github.io/random-picker/">골라줘</a><a href="https://hibil202.github.io/creator-toolkit/">HookCraft</a></p>
+<p>차셈 · 자동차세·취득세·할부·유류비 자동차 계산기 모음. 계산 결과는 참고용이며 실제 금액은 위택스·지자체·금융사 안내를 따릅니다.</p>
+</div></footer>
+<script src="../js/calc.js?v=afcd0419" defer></script><script src="../js/ui.js?v=afcd0419" defer></script>
+<script src="../js/site.js?v=afcd0419" defer></script>
+</body>
+</html>
