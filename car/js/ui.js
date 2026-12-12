@@ -55,10 +55,12 @@
   }
   function show(html) { out.innerHTML = html; out.hidden = false; animate(); }
 
+  function ccShow() { var c = el("cc"), l = c && c.closest("label"); if (l) l.hidden = val("fuel") === "ev"; }
   var H = {};
   var YEAR = function () { return +val("taxYear") || 2027; };
 
   H.tax = function () {
+    ccShow();
     var fuel = val("fuel"), r = C.carTax({ fuel: fuel, cc: num("cc"), regYear: +val("regYear"), taxYear: YEAR() });
     if (fuel !== "ev" && !num("cc")) return show(note("배기량(cc)을 넣어 주세요."));
     var p = C.prepay(r.total, 1, 0.05, YEAR());
@@ -71,11 +73,13 @@
   };
 
   H.prepay = function () {
+    ccShow();
     var fuel = val("fuel"), y = YEAR(), rate = num("rate") / 100;
     var r = C.carTax({ fuel: fuel, cc: num("cc"), regYear: +val("regYear"), taxYear: y });
     if (fuel !== "ev" && !num("cc")) return show(note("배기량(cc)을 넣어 주세요."));
-    var m = +val("month") || 1, p = C.prepay(r.total, m, rate, y);
-    var tbl = '<table class="tbl"><thead><tr><th>신청 달</th><th>아끼는 돈</th><th>그때 낼 돈</th></tr></thead><tbody>' + [1, 3, 6, 9].map(function (k) {
+    var m = +val("month") || 1, p = C.prepay(r.total, m, rate, y), MS = r.tax <= 100000 ? [1, 3] : [1, 3, 6, 9];
+    if (MS.indexOf(m) < 0) return show(note("자동차세가 10만 원 이하면 보통 6월에 1년 치가 한 번에 나와서, 6월·9월 연납은 해당이 없어요. 1월이나 3월을 골라 보세요."));
+    var tbl = '<table class="tbl"><thead><tr><th>신청 달</th><th>아끼는 돈</th><th>그때 낼 돈</th></tr></thead><tbody>' + MS.map(function (k) {
       var q = C.prepay(r.total, k, rate, y);
       return "<tr" + (k === m ? ' class="on"' : "") + "><td>" + k + "월</td><td>" + won(q.discount) + "</td><td>" + won(q.pay) + "</td></tr>";
     }).join("") + "</tbody></table>";
@@ -138,6 +142,7 @@
   };
 
   H.upkeep = function () {
+    ccShow();
     var fuel = val("fuel");
     var r = C.upkeep({ fuel: fuel, cc: num("cc"), regYear: +val("regYear"), taxYear: 2027, km: num("km"), eff: num("eff"),
       fuelPrice: num("fuelPrice"), kwhPrice: num("fuelPrice"), insurance: num("insurance"), repair: num("repair"), parking: num("parking"), installment: num("installment") });

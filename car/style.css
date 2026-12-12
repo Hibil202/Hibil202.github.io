@@ -126,6 +126,11 @@ footer.bot .sisl{margin-bottom:6px}
 /* 쿠팡파트너스 배너 */
 .cp{margin:28px 0 8px}.cp-t{margin:0 0 8px;font-size:14px;font-weight:600;color:var(--sub)}.cp-b{min-height:140px;overflow:hidden;border-radius:16px;background:var(--card)}.cp-b iframe{display:block;max-width:100%}.cp-d{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--sub);opacity:.8}
 
+.btn{display:block;width:100%;height:56px;border:0;border-radius:16px;background:var(--brand);color:#fff;font-weight:700;font-size:17px;letter-spacing:-.01em;cursor:pointer;transition:transform .18s var(--ease),background .2s var(--ease),opacity .2s}
+.btn:active{transform:scale(.97);background:var(--brand-d)}
+.btn:disabled{opacity:.45}
+.btn-sub{padding:10px 14px;border:0;border-radius:12px;background:var(--fill);color:var(--sub);font-weight:600;font-size:14px;cursor:pointer;transition:transform .15s var(--ease),background .2s var(--ease)}
+.btn-sub:active{transform:scale(.95);background:var(--fill2)}
 /* 차셈: 결과 */
 .tool input.money{width:100%;font:inherit;font-size:17px;font-weight:500;padding:14px 16px;border:0;border-radius:14px;background:var(--fill);color:var(--text);outline:none;-webkit-appearance:none;appearance:none}
 .tool input.money:focus{box-shadow:0 0 0 2px var(--brand) inset;background:var(--card)}
