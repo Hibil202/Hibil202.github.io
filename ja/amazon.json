@@ -1,0 +1,20 @@
+{
+  "_説明": "tag にアソシエイトID（例: xxxxx-22）を入れ、items に商品を足すと各ページの枠に表示されます。url は https://www.amazon.co.jp/dp/ASIN の形。空のあいだは何も表示しません。",
+  "tag": "",
+  "titles": {
+    "photo": "スマホ写真の整理・印刷に",
+    "pdf": "書類のデジタル化に",
+    "video": "動画の保存・編集に",
+    "picker": "パーティー・イベントに",
+    "hub": "あると便利なもの",
+    "chintai": "引越し・新生活に"
+  },
+  "items": {
+    "photo": [],
+    "pdf": [],
+    "video": [],
+    "picker": [],
+    "hub": [],
+    "chintai": []
+  }
+}
