@@ -114,6 +114,7 @@
       });
 
       var uni = t.rows[3];
+      var uniOther = st === 'wareki' ? (uni.outY + '年3月') : (R.eraMonthShort(uni.outY, 3) + '3月');
       var earlyTag = t.early
         ? '<span class="badge">早生まれ（1月1日〜4月1日）</span>'
         : '<span class="badge ok">早生まれではない（4月2日〜12月31日）</span>';
@@ -121,8 +122,8 @@
       out.innerHTML =
         '<div class="res-top"><span>計算結果</span>' + earlyTag + '</div>' +
         '<div class="res-num"><b>' + t.entry + '</b><small>年 4月 小学校入学</small></div>' +
-        '<p class="res-sub">同学年は ' + t.cohort + '年4月2日〜' + (t.cohort + 1) + '年4月1日生まれの区分です。大学を4年で卒業する場合、卒業は ' +
-        R.ymLabel(uni.outY, 3, st) + '（' + uni.outY + '年3月）になります。</p>' +
+        '<p class="res-sub">同学年は ' + t.cohort + '年4月2日〜' + (t.cohort + 1) + '年4月1日生まれの区分です。大学を卒業する場合、卒業は ' +
+        R.ymLabel(uni.outY, 3, st) + '（' + uniOther + '）になります。</p>' +
         '<div class="tblw"><table class="tbl"><thead><tr><th>学校</th><th>入学</th><th>卒業</th><th class="n">年齢</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
         '<details class="alt"><summary>短大・専門学校・大学院に進む場合</summary>' +
         '<div class="tblw"><table class="tbl"><thead><tr><th>学校</th><th>入学</th><th>卒業</th><th class="n">年齢</th></tr></thead><tbody>' + alt + '</tbody></table></div></details>' +
@@ -445,7 +446,7 @@
           ? '<p class="note warn">全角カタカナ以外の文字が ' + bad.length + ' 文字あります：' + bad.slice(0, 20).join(' ') + (bad.length > 20 ? ' ほか' : '') + '</p><div class="btns"><button type="button" class="btn-sub" id="furi-fix">カタカナに直す</button></div>'
           : '<p class="note">すべて全角カタカナです。このまま貼り付けられます。</p>';
         var fix = $('#furi-fix');
-        if (fix) fix.addEventListener('click', function () { fr.value = hiraToKata(fr.value); fcheck(); });
+        if (fix) fix.addEventListener('click', function () { fr.value = hiraToKata(halfKanaToFull(fr.value)); fcheck(); });
       }
       fr.addEventListener('input', fcheck); fcheck();
     }

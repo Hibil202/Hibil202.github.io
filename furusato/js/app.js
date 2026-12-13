@@ -18,7 +18,10 @@
       var family = 'single';
       $$('input[name=fam]').forEach(function (r) { if (r.checked) family = r.value; });
       var social = null;
-      if (!$('#f-social-auto').checked) social = man($('#f-social').value);
+      if (!$('#f-social-auto').checked) {
+        var sv = $('#f-social').value;
+        social = (sv === '' ? null : man(sv));
+      }
       return {
         income: income,
         family: family,
@@ -42,12 +45,14 @@
       }
       var r = F.simulate(p);
       var low = r.limit <= 5000;
+      var socialEmpty = !$('#f-social-auto').checked && $('#f-social').value === '';
       out.innerHTML =
         '<div class="res-top"><span>控除上限額の目安</span><span class="badges"><span class="badge gold">自己負担 2,000円</span><span class="badge">所得税' + Math.round(r.rate * 100) + '%の区分</span></span></div>' +
         '<div class="res-num"><b>' + yen(r.limit) + '</b><small>円</small></div>' +
         '<p class="res-sub">この額まで寄附すると、自己負担は2,000円で収まります。年収' + yen(p.income / 10000) + '万円・' +
         (p.family === 'spouse' ? '配偶者控除あり' : '配偶者控除なし') + 'の場合の概算です。</p>' +
         (low ? '<p class="note warn">住民税の所得割がほとんどないため、控除できる枠がほぼありません。寄附しても自己負担が増えるだけになる可能性があります。</p>' : '') +
+        (socialEmpty ? '<p class="note">社会保険料が空のため、年収の15%（' + yen(Math.round(p.income * 0.15 / 1000) * 1000) + '円）で概算しています。</p>' : '') +
         '<div class="grid2">' +
         '<div class="stat good"><small>安全に収まる額（上限の90%）</small><b>' + yen(r.safe) + '円</b></div>' +
         '<div class="stat gift"><small>返礼品の目安（約30%）</small><b>' + yen(r.gift) + '円</b></div>' +

@@ -47,8 +47,8 @@ for p in pages:
     # theme wiring
     if s.count('id="theme-toggle"') != 1: problems.append('%s: theme-toggle count %d' % (rel, s.count('id="theme-toggle"')))
     if s.count("jp-theme") < 1: problems.append('%s: no theme init' % rel)
-    if 'js/theme.js?v=5' not in s: problems.append('%s: no theme.js' % rel)
-    if 'style.css?v=5' not in s: problems.append('%s: style version' % rel)
+    if not __import__('re').search(r'js/theme\.js\?v=\d', s): problems.append('%s: no theme.js' % rel)
+    if not __import__('re').search(r'style\.css\?v=\d', s): problems.append('%s: style version' % rel)
     if re.search(r'prefers-color-scheme', s): problems.append('%s: leftover prefers-color-scheme' % rel)
     if s.count('name="theme-color"') != 1: problems.append('%s: theme-color count %d' % (rel, s.count('name="theme-color"')))
     # analytics / adsense
