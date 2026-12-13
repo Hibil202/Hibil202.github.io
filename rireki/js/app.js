@@ -98,17 +98,18 @@
       var st = style();
       var rows = '';
       var main = t.rows.slice(0, 4);
+      function subYear(yr, mo) { return st === 'wareki' ? yr + '年' : R.eraMonth(yr, mo); }
       main.forEach(function (r) {
         rows += '<tr><td class="wrap"><b>' + r.name + '</b></td>' +
-          '<td><b>' + R.ymLabel(r.inY, 4, st) + '</b><span class="yr">' + r.inY + '年</span></td>' +
-          '<td><b>' + R.ymLabel(r.outY, 3, st) + '</b><span class="yr">' + r.outY + '年</span></td>' +
+          '<td><b>' + R.ymLabel(r.inY, 4, st) + '</b><span class="yr">' + subYear(r.inY, 4) + '</span></td>' +
+          '<td><b>' + R.ymLabel(r.outY, 3, st) + '</b><span class="yr">' + subYear(r.outY, 3) + '</span></td>' +
           '<td class="n">' + r.inAge + '歳 → ' + r.outAge + '歳</td></tr>';
       });
       var alt = '';
       t.rows.slice(4).forEach(function (r) {
         alt += '<tr><td class="wrap">' + r.name + '</td>' +
-          '<td>' + R.ymLabel(r.inY, 4, st) + '<span class="yr">' + r.inY + '年</span></td>' +
-          '<td>' + R.ymLabel(r.outY, 3, st) + '<span class="yr">' + r.outY + '年</span></td>' +
+          '<td>' + R.ymLabel(r.inY, 4, st) + '<span class="yr">' + subYear(r.inY, 4) + '</span></td>' +
+          '<td>' + R.ymLabel(r.outY, 3, st) + '<span class="yr">' + subYear(r.outY, 3) + '</span></td>' +
           '<td class="n">' + r.inAge + '歳 → ' + r.outAge + '歳</td></tr>';
       });
 
@@ -120,7 +121,7 @@
       out.innerHTML =
         '<div class="res-top"><span>計算結果</span>' + earlyTag + '</div>' +
         '<div class="res-num"><b>' + t.entry + '</b><small>年 4月 小学校入学</small></div>' +
-        '<p class="res-sub">同学年は ' + t.cohort + '年生まれ（' + R.eraMonthShort(t.cohort, 4) + '生まれ）の区分です。大学を4年で卒業する場合、卒業は ' +
+        '<p class="res-sub">同学年は ' + t.cohort + '年4月2日〜' + (t.cohort + 1) + '年4月1日生まれの区分です。大学を4年で卒業する場合、卒業は ' +
         R.ymLabel(uni.outY, 3, st) + '（' + uni.outY + '年3月）になります。</p>' +
         '<div class="tblw"><table class="tbl"><thead><tr><th>学校</th><th>入学</th><th>卒業</th><th class="n">年齢</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
         '<details class="alt"><summary>短大・専門学校・大学院に進む場合</summary>' +
@@ -190,20 +191,22 @@
       var eS = $('select[name=era]', fromW), yS = $('input[name=wn]', fromW), mS = $('select[name=wm]', fromW), dS = $('select[name=wd]', fromW);
       var res2 = $('#w2-result');
       function fillDays2() {
-        var m = +mS.value || 1, max = daysIn(2000, m), cur = +dS.value || 1;
+        var m = +mS.value || 1, max = daysIn(2000, m), cur = +dS.value || 0;
         var h = '<option value="">--</option>';
         for (var d = 1; d <= max; d++) h += '<option value="' + d + '"' + (cur === d ? ' selected' : '') + '>' + d + '日</option>';
         dS.innerHTML = h;
       }
+      mS.innerHTML = '<option value="">--</option>';
       for (var m = 1; m <= 12; m++) mS.innerHTML += '<option value="' + m + '">' + m + '月</option>';
       fillDays2();
       mS.addEventListener('change', fillDays2);
       function render2() {
         var era = eS.value, raw = (yS.value || '').trim();
         var n = raw === '元' || raw === '元号' ? 1 : parseInt(raw.replace(/[^0-9]/g, ''), 10);
-        var m = +mS.value || null, d = +dS.value || null;
+        var m = mS.value ? +mS.value : null, d = dS.value ? +dS.value : null;
         if (!n || n < 1 || n > 99) { res2.innerHTML = '<p class="note">元号と年を入れてください（例：令和 8）。</p>'; return; }
-        var s = R.toSeireki(era, n, m || 1, d || null);
+        if (d && !m) { res2.innerHTML = '<p class="note">日まで入れるときは月も選んでください。</p>'; return; }
+        var s = R.toSeireki(era, n, m || 1, d);
         if (!s) {
           var e = null; R.ERAS.forEach(function (x) { if (x.name === era) e = x; });
           var end = e ? R.eraEnd(e) : null;
@@ -215,7 +218,7 @@
         res2.innerHTML =
           '<div class="res-top"><span>西暦</span><span class="badge">' + s.y + '年</span></div>' +
           '<div class="res-num"><b>' + s.y + '</b><small>年' + (m ? m + '月' : '') + (d ? d + '日' : '') + '</small></div>' +
-          '<p class="res-sub">' + era + (n === 1 ? '元年' : n + '年') + ' は ' + s.y + '年です。干支は' + R.eto(s.y) + '（' + R.kanshi(s.y) + '）。</p>' +
+          '<p class="res-sub">' + era + (n === 1 ? '元年' : n + '年') + ' は ' + s.y + '年' + (m ? m + '月' : '') + (d ? d + '日' : '') + 'です。干支は' + R.eto(s.y) + '（' + R.kanshi(s.y) + '）。</p>' +
           (age >= 0 && d ? '<ul class="lines"><li><span>満年齢</span><b>' + age + '歳</b></li><li><span>数え年</span><b>' + R.kazoedoshi(s, tg) + '歳</b></li></ul>' : '') +
           '<div class="copybar"><button type="button" class="btn-sub" id="copy-s">「' + s.y + '年' + (m ? m + '月' : '') + (d ? d + '日' : '') + '」をコピー</button></div>';
         bindCopy($('#copy-s'), function () { return s.y + '年' + (m ? m + '月' : '') + (d ? d + '日' : ''); });
@@ -382,13 +385,15 @@
       var noBreak = v.replace(/\r?\n/g, '').length;
       var lines = v ? v.split(/\r?\n/).length : 0;
       var pages = v ? (chars.length / 400) : 0;
+      var sentences = v.split(/[。．！？!?\n]/).filter(function (s) { return s.trim().length; }).length;
+      var avg = sentences ? Math.round(chars.length / sentences) : 0;
       stats.innerHTML =
         '<div class="stat"><small>文字数（空白を含む）</small><b class="num">' + chars.length + '</b></div>' +
         '<div class="stat"><small>文字数（空白を除く）</small><b class="num">' + noSpace + '</b></div>' +
         '<div class="stat"><small>改行を除く</small><b class="num">' + noBreak + '</b></div>' +
         '<div class="stat"><small>行数</small><b class="num">' + lines + '</b></div>' +
         '<div class="stat"><small>原稿用紙（400字）</small><b class="num">' + pages.toFixed(2) + '枚</b></div>' +
-        '<div class="stat"><small>全文コピー用</small><b class="num">' + Array.from(v).length + '字</b></div>';
+        '<div class="stat"><small>1文あたりの平均</small><b class="num">' + avg + '字</b></div>';
       var lim = +limitS.value || 0;
       if (lim) {
         var pct = Math.min(100, noSpace / lim * 100);
