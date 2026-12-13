@@ -308,6 +308,7 @@ nav.top a:before{content:"≡ ";color:var(--brand)}
 .tabs{background:var(--bg)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .tabs a{background:#fff!important;border:1px solid var(--jp-line)!important;border-radius:8px!important;color:var(--sub)!important;font-weight:700!important;box-shadow:none!important}
 .tabs a.on{background:var(--brand)!important;border-color:var(--brand)!important;color:#fff!important}
+@media (min-width:760px){.tabs{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:6px!important}.tabs a{flex:none!important}}
 h1{font-weight:700!important;letter-spacing:.02em!important;line-height:1.45!important}
 main>h1,h1.ph,.hero h1{padding-left:12px;border-left:5px solid var(--brand)}
 .hero{text-align:left!important}
