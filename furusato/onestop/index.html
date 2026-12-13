@@ -11,7 +11,9 @@ gtag('config', 'G-KHGJPR4GH3');
 window.__GA4_STATIC = true;
 </script>
 <meta charset="utf-8">
+<script>try{if(localStorage.getItem('jp-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="theme-color" content="#f6faf9">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ワンストップ特例か確定申告か すぐ判定｜5か所ルールと1月10日の期限 | ふるさと納税ナビ</title>
 <meta name="description" content="寄附した自治体の数と、医療費控除・住宅ローン控除などの事情を選ぶだけで、ワンストップ特例が使えるか確定申告が必要かを判定します。申請書の期限（翌年1月10日必着）と提出前チェックリストもまとめました。">
@@ -24,15 +26,13 @@ window.__GA4_STATIC = true;
 <meta property="og:locale" content="ja_JP">
 <meta property="og:image" content="https://hibil202.github.io/furusato/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#faf7f2" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#100e0c" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ふるさと納税ナビ">
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="apple-touch-icon" href="../icon-192.png">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 
-<link rel="stylesheet" href="../style.css?v=4">
+<link rel="stylesheet" href="../style.css?v=5">
 <meta name="google-adsense-account" content="ca-pub-6357760379773666">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6357760379773666" crossorigin="anonymous"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"ワンストップ特例の判定","url":"https://hibil202.github.io/furusato/onestop/","applicationCategory":"UtilitiesApplication","operatingSystem":"All","inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"寄附した自治体の数と確定申告が必要な事情から、ワンストップ特例が使えるか、確定申告が必要かを判定します。期限と提出前のチェックリストも掲載。","isAccessibleForFree":true}</script>
@@ -41,9 +41,10 @@ window.__GA4_STATIC = true;
 
 </head><body>
 <header class="top"><div class="in">
-<a class="logo" href="../"><svg class="lg" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#c1542a"/><path d="M6 20h20v3H6z" fill="#fff"/><path d="M9 20l7-9 7 9z" fill="#fff"/><circle cx="16" cy="17" r="2.2" fill="#c1542a"/></svg><span>ふるさと納税ナビ</span></a>
+<a class="logo" href="../"><svg class="lg" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0f766e"/><path d="M6 20h20v3H6z" fill="#fff"/><path d="M9 20l7-9 7 9z" fill="#fff"/><circle cx="16" cy="17" r="2.2" fill="#0f766e"/></svg><span>ふるさと納税ナビ</span></a>
 <nav class="dnav" aria-label="ふるさと納税ナビのツール"><a href="../">上限額計算</a><a href="../onestop/" class="on">ワンストップ判定</a><a href="../hayamihyou/">年収別早見表</a></nav>
-<a class="all" href="../">すべてのツール</a>
+<a class="all" href="https://hibil202.github.io/ja/">すべてのツール</a>
+<button type="button" class="theme" id="theme-toggle" aria-pressed="false" aria-label="ダークモードに切り替える" title="ダークモードに切り替える"><span class="ti" aria-hidden="true">☾</span><span class="tt">ダーク</span></button>
 </div></header>
 <nav class="tabs" aria-label="ふるさと納税ナビのツール"><a href="../">上限額計算</a><a href="../onestop/">ワンストップ判定</a><a href="../hayamihyou/">年収別早見表</a></nav>
 <main>
@@ -113,25 +114,26 @@ window.__GA4_STATIC = true;
 <div class="faq"><details><summary>ワンストップ特例の申請書は、いつまでに出せばいいですか？</summary><p>寄附をした翌年の1月10日必着です。12月に寄附した場合も同じ期限なので、年末は郵送が遅れやすいことを考えて、早めに投函してください。</p></details><details><summary>同じ自治体に2回寄附したら、申請書は1枚でいいですか？</summary><p>寄附ごとに1枚必要です。同じ自治体でも、寄附のたびに申請書を出します。自治体によっては2回目以降の寄附をまとめて扱う場合もあるため、届いた書類の案内に従ってください。</p></details><details><summary>申請書を出したあとで、寄附を追加したらどうなりますか？</summary><p>追加した寄附についても、改めて申請書を出す必要があります。期限までに届かないと、その分は控除されません。</p></details><details><summary>ワンストップ特例を使ったのに、確定申告をしてしまいました。</summary><p>確定申告をすると、ワンストップ特例の申請はなかったものとして扱われます。二重に控除されることはありません。確定申告の中で寄附金控除を申告していれば、控除自体は受けられます。</p></details><details><summary>年の途中で引っ越した場合、どこに申請しますか？</summary><p>寄附した翌年の1月1日時点の住所地の自治体へ申請します。引っ越しで住所が変わった場合は、新しい住所地の自治体です。</p></details><details><summary>6か所に寄附してしまいました。あとから減らせますか？</summary><p>寄附を取り消すことはできません。6か所以上になった場合は、ワンストップ特例は使えないので、確定申告で寄附金控除を申告してください。</p></details></div>
 
 <h2>次のツール</h2>
-<ul class="tools"><li><a href="../hayamihyou/"><i class="ic" style="--c:#c1542a">表</i><b>年収別 早見表</b><small>年収300万〜1,500万円を家族構成別に一覧</small></a></li><li><a href="../onestop/"><i class="ic" style="--c:#2f7d57">判</i><b>ワンストップ特例の判定</b><small>5か所ルールと確定申告が必要な条件がすぐ分かる</small></a></li></ul>
+<ul class="tools"><li><a href="../hayamihyou/"><i class="ic" style="--c:#0f766e">表</i><b>年収別 早見表</b><small>年収300万〜1,500万円を家族構成別に一覧</small></a></li><li><a href="../onestop/"><i class="ic" style="--c:#059669">判</i><b>ワンストップ特例の判定</b><small>5か所ルールと確定申告が必要な条件がすぐ分かる</small></a></li></ul>
 <p><a href="../">控除上限額のシミュレーターに戻る</a></p>
 </article>
 <aside class="more">
 <h2>関連ページ</h2>
 <ul class="tools">
-<li><a href="../"><i class="ic" style="--c:#c1542a">算</i><b>控除上限額の計算</b><small>年収と家族構成から試算</small></a></li>
-<li><a href="../hayamihyou/"><i class="ic" style="--c:#2f7d57">表</i><b>年収別 早見表</b><small>家族構成別に一覧で確認</small></a></li>
+<li><a href="../"><i class="ic" style="--c:#0f766e">算</i><b>控除上限額の計算</b><small>年収と家族構成から試算</small></a></li>
+<li><a href="../hayamihyou/"><i class="ic" style="--c:#059669">表</i><b>年収別 早見表</b><small>家族構成別に一覧で確認</small></a></li>
 </ul>
 <div class="ad"></div>
 </aside>
 </div>
 </main>
 <footer class="bot"><div class="in">
-<p class="fl"><a href="../about/">サイトについて</a><a href="../privacy/">プライバシーポリシー</a><a href="../terms/">利用規約</a><a href="../contact/">お問い合わせ</a></p>
+<p class="fl"><a href="https://hibil202.github.io/ja/">ツール一覧</a><a href="../about/">サイトについて</a><a href="../privacy/">プライバシーポリシー</a><a href="../terms/">利用規約</a><a href="../contact/">お問い合わせ</a></p>
 <p class="jp">ふるさと納税ナビは、控除上限額とワンストップ特例の判定をブラウザだけで試せる無料ツールです。入力した年収などの内容はサーバーへ送信されません。</p>
 <p><span>あわせてどうぞ：</span><a href="https://hibil202.github.io/rireki/">履歴書ラボ</a></p>
 </div></footer>
-<script src="../js/calc.js?v=4" defer></script>
-<script src="../js/app.js?v=4" defer></script>
+<script src="../js/theme.js?v=5" defer></script>
+<script src="../js/calc.js?v=5" defer></script>
+<script src="../js/app.js?v=5" defer></script>
 </body>
 </html>

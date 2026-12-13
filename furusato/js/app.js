@@ -43,14 +43,14 @@
       var r = F.simulate(p);
       var low = r.limit <= 5000;
       out.innerHTML =
-        '<div class="res-top"><span>控除上限額の目安</span><span class="badge">所得税' + Math.round(r.rate * 100) + '%の区分</span></div>' +
+        '<div class="res-top"><span>控除上限額の目安</span><span class="badges"><span class="badge gold">自己負担 2,000円</span><span class="badge">所得税' + Math.round(r.rate * 100) + '%の区分</span></span></div>' +
         '<div class="res-num"><b>' + yen(r.limit) + '</b><small>円</small></div>' +
         '<p class="res-sub">この額まで寄附すると、自己負担は2,000円で収まります。年収' + yen(p.income / 10000) + '万円・' +
         (p.family === 'spouse' ? '配偶者控除あり' : '配偶者控除なし') + 'の場合の概算です。</p>' +
         (low ? '<p class="note warn">住民税の所得割がほとんどないため、控除できる枠がほぼありません。寄附しても自己負担が増えるだけになる可能性があります。</p>' : '') +
         '<div class="grid2">' +
         '<div class="stat good"><small>安全に収まる額（上限の90%）</small><b>' + yen(r.safe) + '円</b></div>' +
-        '<div class="stat"><small>返礼品の目安（約30%）</small><b>' + yen(r.gift) + '円</b></div>' +
+        '<div class="stat gift"><small>返礼品の目安（約30%）</small><b>' + yen(r.gift) + '円</b></div>' +
         '</div>' +
         '<ul class="lines">' +
         '<li><span>寄附額</span><b>' + yen(r.limit) + '円</b></li>' +

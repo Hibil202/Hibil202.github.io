@@ -44,7 +44,7 @@
   function copyText(txt, btn) {
     function done() {
       if (!btn) return;
-      var old = btn.textContent; btn.textContent = 'コピーしました'; btn.classList.add('copied');
+      var old = btn.textContent; btn.textContent = '✓ コピーしました'; btn.classList.add('copied');
       setTimeout(function () { btn.textContent = old; btn.classList.remove('copied'); }, 1600);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {

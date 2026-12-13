@@ -11,7 +11,9 @@ gtag('config', 'G-KHGJPR4GH3');
 window.__GA4_STATIC = true;
 </script>
 <meta charset="utf-8">
+<script>try{if(localStorage.getItem('jp-theme')==='dark')document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="theme-color" content="#f6faf9">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ふるさと納税 控除上限額シミュレーター｜年収と家族構成で即計算 | ふるさと納税ナビ</title>
 <meta name="description" content="年収と家族構成を入れるだけで、ふるさと納税の控除上限額（自己負担2,000円で済む寄附額）を計算します。社会保険料・iDeCo・医療費・住宅ローン控除にも対応。返礼品の目安と安全に収まる額も表示します。">
@@ -24,15 +26,13 @@ window.__GA4_STATIC = true;
 <meta property="og:locale" content="ja_JP">
 <meta property="og:image" content="https://hibil202.github.io/furusato/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#faf7f2" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#100e0c" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ふるさと納税ナビ">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <meta name="google-adsense-account" content="ca-pub-6357760379773666">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6357760379773666" crossorigin="anonymous"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ふるさと納税ナビ","url":"https://hibil202.github.io/furusato/","inLanguage":"ja","description":"年収と家族構成から、ふるさと納税の控除上限額を計算します。iDeCo・医療費・住宅ローン控除にも対応。"}</script>
@@ -42,9 +42,10 @@ window.__GA4_STATIC = true;
 
 </head><body>
 <header class="top"><div class="in">
-<a class="logo" href=""><svg class="lg" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#c1542a"/><path d="M6 20h20v3H6z" fill="#fff"/><path d="M9 20l7-9 7 9z" fill="#fff"/><circle cx="16" cy="17" r="2.2" fill="#c1542a"/></svg><span>ふるさと納税ナビ</span></a>
+<a class="logo" href=""><svg class="lg" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0f766e"/><path d="M6 20h20v3H6z" fill="#fff"/><path d="M9 20l7-9 7 9z" fill="#fff"/><circle cx="16" cy="17" r="2.2" fill="#0f766e"/></svg><span>ふるさと納税ナビ</span></a>
 <nav class="dnav" aria-label="ふるさと納税ナビのツール"><a href="" class="on">上限額計算</a><a href="onestop/">ワンストップ判定</a><a href="hayamihyou/">年収別早見表</a></nav>
-<a class="all" href="">すべてのツール</a>
+<a class="all" href="https://hibil202.github.io/ja/">すべてのツール</a>
+<button type="button" class="theme" id="theme-toggle" aria-pressed="false" aria-label="ダークモードに切り替える" title="ダークモードに切り替える"><span class="ti" aria-hidden="true">☾</span><span class="tt">ダーク</span></button>
 </div></header>
 <nav class="tabs" aria-label="ふるさと納税ナビのツール"><a href="">上限額計算</a><a href="onestop/">ワンストップ判定</a><a href="hayamihyou/">年収別早見表</a></nav>
 <main>
@@ -56,15 +57,16 @@ window.__GA4_STATIC = true;
 
 <section class="panel">
 <form id="sim" novalidate>
-<label class="f"><span class="t">年収（額面）<small>（万円）</small></span><input type="number" id="f-income" value="500" min="0" max="5000" step="10" inputmode="numeric"></label>
+<label class="f"><span class="t"><span class="stepno">STEP 1</span>年収（額面）<small>（万円）</small></span><input type="number" id="f-income" value="500" min="0" max="5000" step="10" inputmode="numeric"></label>
 
+<h3><span class="stepno">STEP 2</span>家族構成</h3>
 <fieldset class="seg"><legend>配偶者</legend>
 <div class="opts">
 <label><input type="radio" name="fam" value="single" checked><span>独身・共働き</span></label>
 <label><input type="radio" name="fam" value="spouse"><span>配偶者控除あり</span></label>
 </div></fieldset>
 
-<h3>扶養している家族</h3>
+<p class="subttl">扶養している家族</p>
 <div class="row2">
 <label class="f"><span class="t">一般<small>（16〜18歳・23〜69歳）</small></span><select id="f-dep-g"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
 <label class="f"><span class="t">特定<small>（19〜22歳）</small></span><select id="f-dep-s"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
@@ -73,7 +75,7 @@ window.__GA4_STATIC = true;
 </div>
 <p class="note">中学生以下の子どもは扶養控除の対象外なので、人数に入れる必要はありません。</p>
 
-<h3>控除の入力（任意）</h3>
+<h3><span class="stepno">STEP 3</span>控除の入力（任意）</h3>
 <label class="chk"><input type="checkbox" id="f-social-auto" checked><span>社会保険料は年収の15%で概算する</span></label>
 <div id="f-social-wrap" hidden>
 <label class="f"><span class="t">社会保険料の年額<small>（万円・源泉徴収票の「社会保険料等の金額」）</small></span><input type="number" id="f-social" value="75" min="0" step="1" inputmode="decimal"></label>
@@ -127,24 +129,25 @@ window.__GA4_STATIC = true;
 <div class="faq"><details><summary>シミュレーターの金額は、そのまま使えますか？</summary><p>目安としてお使いください。社会保険料を年収の15%で概算し、調整控除・均等割・森林環境税は含めていないため、実際の上限額とは数千円〜数万円ずれることがあります。正確な額は、お住まいの自治体が発行する住民税決定通知書の「所得割額」で確認するのがいちばん確実です。</p></details><details><summary>上限を超えて寄附すると、どうなりますか？</summary><p>超えた分は控除の対象にならず、全額が自己負担になります。控除されるのは上限額までです。返礼品は届きますが、その分は自分のお金で買ったのと同じになります。</p></details><details><summary>ワンストップ特例と確定申告は、どちらを選べばいいですか？</summary><p>寄附先が5か所以内で、ほかに確定申告が必要な事情がなければ、ワンストップ特例が簡単です。6か所以上になった場合や、医療費控除・住宅ローン控除（1年目）などで確定申告をする場合は、確定申告でまとめて申告します。</p></details><details><summary>住宅ローン控除があると、上限は下がりますか？</summary><p>下がります。住宅ローン控除は所得税から引ききれない分が住民税からも引かれ、その分だけ住民税の所得割が減るためです。このツールでは「住宅ローン控除（年間）」に入力すると、その分を反映します。</p></details><details><summary>iDeCo や医療費控除は、上限を上げますか？</summary><p>iDeCo（小規模企業共済等掛金）や医療費控除は所得控除なので、課税所得が下がり、住民税の所得割も下がります。つまり上限額は下がります。「控除が増えると得をする」と誤解されやすいところなので、注意してください。</p></details><details><summary>ふるさと納税は、いつまでに寄附すればいいですか？</summary><p>控除の対象になるのは、その年の1月1日から12月31日までに寄附した分です。駆け込みの寄附は、決済が年をまたぐと翌年の扱いになることがあるため、12月中に余裕をもって済ませてください。</p></details><details><summary>返礼品の価値は、どのくらいが目安ですか？</summary><p>一般的には寄附額の3割程度が返礼品の調達額の上限とされています。このツールでは返礼品の目安を寄附額の30%で表示していますが、実際の内容は自治体や品目によって異なります。</p></details></div>
 
 <h2>次のツール</h2>
-<ul class="tools"><li><a href="hayamihyou/"><i class="ic" style="--c:#c1542a">表</i><b>年収別 早見表</b><small>年収300万〜1,500万円を家族構成別に一覧</small></a></li><li><a href="onestop/"><i class="ic" style="--c:#2f7d57">判</i><b>ワンストップ特例の判定</b><small>5か所ルールと確定申告が必要な条件がすぐ分かる</small></a></li></ul>
+<ul class="tools"><li><a href="hayamihyou/"><i class="ic" style="--c:#0f766e">表</i><b>年収別 早見表</b><small>年収300万〜1,500万円を家族構成別に一覧</small></a></li><li><a href="onestop/"><i class="ic" style="--c:#059669">判</i><b>ワンストップ特例の判定</b><small>5か所ルールと確定申告が必要な条件がすぐ分かる</small></a></li></ul>
 </article>
 <aside class="more">
 <h2>関連ページ</h2>
 <ul class="tools">
-<li><a href="hayamihyou/"><i class="ic" style="--c:#c1542a">表</i><b>年収別 早見表</b><small>300万〜1,500万円を一覧で</small></a></li>
-<li><a href="onestop/"><i class="ic" style="--c:#2f7d57">判</i><b>ワンストップ特例の判定</b><small>確定申告が必要かどうか</small></a></li>
+<li><a href="hayamihyou/"><i class="ic" style="--c:#0f766e">表</i><b>年収別 早見表</b><small>300万〜1,500万円を一覧で</small></a></li>
+<li><a href="onestop/"><i class="ic" style="--c:#059669">判</i><b>ワンストップ特例の判定</b><small>確定申告が必要かどうか</small></a></li>
 </ul>
 <div class="ad"></div>
 </aside>
 </div>
 </main>
 <footer class="bot"><div class="in">
-<p class="fl"><a href="about/">サイトについて</a><a href="privacy/">プライバシーポリシー</a><a href="terms/">利用規約</a><a href="contact/">お問い合わせ</a></p>
+<p class="fl"><a href="https://hibil202.github.io/ja/">ツール一覧</a><a href="about/">サイトについて</a><a href="privacy/">プライバシーポリシー</a><a href="terms/">利用規約</a><a href="contact/">お問い合わせ</a></p>
 <p class="jp">ふるさと納税ナビは、控除上限額とワンストップ特例の判定をブラウザだけで試せる無料ツールです。入力した年収などの内容はサーバーへ送信されません。</p>
 <p><span>あわせてどうぞ：</span><a href="https://hibil202.github.io/rireki/">履歴書ラボ</a></p>
 </div></footer>
-<script src="js/calc.js?v=4" defer></script>
-<script src="js/app.js?v=4" defer></script>
+<script src="js/theme.js?v=5" defer></script>
+<script src="js/calc.js?v=5" defer></script>
+<script src="js/app.js?v=5" defer></script>
 </body>
 </html>
