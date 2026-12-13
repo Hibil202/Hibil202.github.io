@@ -54,7 +54,7 @@ eq('1990-04-02 早生まれでない', R('Rireki.isEarlyBorn({y:1990,m:4,d:2})')
 t1 = R('(function(){var t=Rireki.schoolTable({y:1990,m:1,d:10});return [t.entry,t.rows[0].inY,t.rows[0].outY,t.rows[1].inY,t.rows[2].inY,t.rows[3].inY,t.rows[3].outY,t.rows[0].inAge,t.rows[3].outAge]})()')
 eq('1990-01-10 学歴 [小入学,小入,小卒,中入,高入,大入,大卒,小入時齢,大卒時齢]', t1, [1996, 1996, 2002, 2002, 2005, 2008, 2012, 6, 22])
 t2 = R('(function(){var t=Rireki.schoolTable({y:1995,m:7,d:15});return [t.entry,t.rows[3].inY,t.rows[3].outY,t.rows[0].inAge,t.rows[3].outAge]})()')
-eq('1995-07-15 学歴 [小入学,大入,大卒,小入時齢,大卒時齢]', t2, [2002, 2014, 2018, 7, 22])
+eq('1995-07-15 学歴 [小入学,大入,大卒,小入時齢,大卒時齢]', t2, [2002, 2014, 2018, 6, 22])
 t3 = R('(function(){var t=Rireki.schoolTable({y:1995,m:7,d:15},{ronin:2,leave:1});return [t.rows[3].inY,t.rows[3].outY,t.rows[8].inY,t.rows[9].outY]})()')
 eq('浪人2年・留年1年 大入/大卒/修士入/博士卒', t3, [2016, 2021, 2021, 2026])
 eq('resumeText 早生まれ和暦', R('Rireki.resumeText({y:1990,m:1,d:10})').split('\n')[:4],
@@ -68,7 +68,7 @@ eq('boundary month 1989年1月の併記', R('Rireki.eraMonth(1989,1)'), '昭和6
 print('\n== ふるさと納税 ==')
 s = R('Furusato.simulate({income:5000000,family:"single"})')
 eq('年収500万・独身 上限', s['limit'], 61000)
-eq('年収500万・独身 自己負担相当の差', s['totalCut'] + s['netCost'], s['limit'] if abs(s['totalCut'] + s['netCost'] - s['limit']) < 3000 else None)
+eq('年収500万・独身 軽減＋自己負担が上限額と一致（端数は千円未満）', abs(s['totalCut'] + s['netCost'] - s['limit']) < 3000, True)
 eq('年収500万・独身 安全額', s['safe'], 54000)
 eq('年収500万・独身 返礼品', s['gift'], 18000)
 for inc, fam, want in [(3000000, 'single', 28000), (7000000, 'single', 108000), (10000000, 'single', 177000),

@@ -218,6 +218,9 @@ textarea.txa:focus{background:var(--card);border-color:var(--brand);box-shadow:0
 /* 本文・FAQ */
 .cols{display:grid;grid-template-columns:1fr;gap:8px}
 @media (min-width:940px){.cols{grid-template-columns:minmax(0,1fr) 330px;gap:44px}.more{position:sticky;top:76px;align-self:start}}
+
+/* サイドバーの一覧は1列（狭い幅で文字が折れすぎないように） */
+.more .tools,.more .slist{grid-template-columns:1fr}
 .content{font-size:15.5px;color:var(--sub);line-height:1.95;min-width:0}
 .content h2,.content h3{color:var(--text)}
 .content h2{font-size:20px;margin:38px 0 12px;padding:2px 0 2px 12px;border-left:4px solid var(--brand);line-height:1.5}
