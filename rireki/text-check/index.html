@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) · GA4 G-KHGJPR4GH3 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KHGJPR4GH3"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KHGJPR4GH3');
+window.__GA4_STATIC = true;
+</script>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>文字数カウント・全角半角変換・フリガナとローマ字チェック | 履歴書ラボ</title>
+<meta name="description" content="志望動機・自己PRの文字数を空白込み／抜きでその場で数え、200・300・400・500字の上限と比べられます。全角と半角、ひらがなとカタカナの相互変換、フリガナの全角カタカナチェック、氏名のヘボン式ローマ字表記にも対応。">
+<link rel="canonical" href="https://hibil202.github.io/rireki/text-check/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="履歴書ラボ">
+<meta property="og:title" content="文字数カウント・全角半角変換・フリガナとローマ字チェック | 履歴書ラボ">
+<meta property="og:description" content="志望動機・自己PRの文字数を空白込み／抜きでその場で数え、200・300・400・500字の上限と比べられます。全角と半角、ひらがなとカタカナの相互変換、フリガナの全角カタカナチェック、氏名のヘボン式ローマ字表記にも対応。">
+<meta property="og:url" content="https://hibil202.github.io/rireki/text-check/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://hibil202.github.io/rireki/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4f5f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1015" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="履歴書ラボ">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="../style.css?v=1">
+<meta name="google-adsense-account" content="ca-pub-6357760379773666">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6357760379773666" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"文字数・全角半角・フリガナチェック","url":"https://hibil202.github.io/rireki/text-check/","applicationCategory":"UtilitiesApplication","operatingSystem":"All","inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"志望動機や自己PRの文字数を空白込み・抜きで数え、全角と半角、ひらがなとカタカナを相互に変換します。フリガナと氏名のローマ字（ヘボン式）の確認もできます。","isAccessibleForFree":true}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"文字数は空白を含めて数えますか？","acceptedAnswer":{"@type":"Answer","text":"このツールは「空白を含む」「空白を除く」「改行を除く」の3つを同時に出します。募集要項に「400字以内（空白含む）」とあれば空白を含む数、「本文のみ」とあれば空白を除く数を見てください。"}},{"@type":"Question","name":"原稿用紙1枚は何字ですか？","acceptedAnswer":{"@type":"Answer","text":"一般的な400字詰め原稿用紙で400字です。履歴書の志望動機欄は、手書きなら400字前後、パソコンなら300〜400字が読みやすい長さの目安になります。"}},{"@type":"Question","name":"フリガナはひらがなでもいいですか？","acceptedAnswer":{"@type":"Answer","text":"履歴書のフリガナ欄は、全角カタカナで書くのが一般的です。「ふりがな」とあればひらがな、「フリガナ」とあればカタカナが基本ですが、迷ったらカタカナにそろえておくと安全です。"}},{"@type":"Question","name":"ローマ字はヘボン式と訓令式のどちらですか？","acceptedAnswer":{"@type":"Answer","text":"パスポートや履歴書のローマ字はヘボン式が一般的です。「し」はSHI、「ち」はCHI、「つ」はTSU と書きます。このツールはヘボン式で変換し、長音を書く場合と書かない場合の両方を表示します。"}},{"@type":"Question","name":"半角カナは使わないほうがいいですか？","acceptedAnswer":{"@type":"Answer","text":"履歴書やビジネス文書では半角カナは避け、全角カナに統一してください。メールやシステム入力では半角が求められることもあるため、このツールで相互に変換できるようにしています。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"履歴書ラボ","item":"https://hibil202.github.io/rireki/"},{"@type":"ListItem","position":2,"name":"文字数・全角半角チェック","item":"https://hibil202.github.io/rireki/text-check/"}]}</script>
+
+</head><body>
+<header class="top"><div class="in">
+<a class="logo" href="../"><svg class="lg" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2c4a7c"/><path d="M9 7h11l4 4v14H9z" fill="#fff"/><path d="M10.5 15h9M10.5 19h9M10.5 23h5.5" stroke="#2c4a7c" stroke-width="1.9" stroke-linecap="round"/><circle cx="21.6" cy="9.6" r="2.5" fill="#c0382c"/></svg><span>履歴書ラボ</span></a>
+<nav class="dnav" aria-label="履歴書ラボのツール"><a href="../">学歴計算</a><a href="../wareki/">和暦変換</a><a href="../text-check/" class="on">文字数チェック</a><a href="../guide/">書き方ガイド</a></nav>
+<a class="all" href="../">すべてのツール</a>
+</div></header>
+<nav class="tabs" aria-label="履歴書ラボのツール"><a href="../">学歴計算</a><a href="../wareki/">和暦変換</a><a href="../text-check/">文字数チェック</a><a href="../guide/">書き方ガイド</a></nav>
+<main>
+<div class="ttl">
+<h1>文字数カウントと全角・半角の変換</h1>
+<p class="lead">志望動機や自己PRの文字数をその場で数え、全角と半角、ひらがなとカタカナを相互に変換します。フリガナとローマ字表記の確認もできます。</p>
+</div>
+
+<section class="panel">
+<h2>文字数を数える</h2>
+<label class="f"><span class="t">本文</span><textarea class="txa" id="tc-text" placeholder="志望動機や自己PRをここに貼り付けてください"></textarea></label>
+<label class="f"><span class="t">上限の字数</span><select id="tc-limit">
+<option value="0">指定なし</option>
+<option value="200">200字</option>
+<option value="300">300字</option>
+<option value="400" selected>400字</option>
+<option value="500">500字</option>
+<option value="800">800字</option>
+<option value="1000">1,000字</option>
+</select></label>
+<div class="grid2" id="tc-stats"></div>
+<div class="bar" id="tc-bar" hidden><div class="track"><i></i></div><span></span></div>
+<p class="note" id="tc-warn" hidden></p>
+<div class="btns" style="margin-top:12px">
+<button type="button" class="btn-sub" data-conv="trim">余分な空白を整える</button>
+<button type="button" class="btn-sub" data-conv="clear">全部消す</button>
+</div>
+</section>
+
+<section class="panel">
+<h2>全角・半角・かなを変換</h2>
+<p class="note">上の本文にそのまま反映されます。変換前に必要な部分だけコピーしておくと安心です。</p>
+<div class="btns">
+<button type="button" class="btn-sub" data-conv="han">全角英数 → 半角</button>
+<button type="button" class="btn-sub" data-conv="zen">半角英数 → 全角</button>
+<button type="button" class="btn-sub" data-conv="hkata">ひらがな → カタカナ</button>
+<button type="button" class="btn-sub" data-conv="hira">カタカナ → ひらがな</button>
+<button type="button" class="btn-sub" data-conv="hankata">全角カナ → 半角カナ</button>
+<button type="button" class="btn-sub" data-conv="zenkata">半角カナ → 全角カナ</button>
+<button type="button" class="btn-sub" data-conv="comma">、。 → ，．</button>
+<button type="button" class="btn-sub" data-conv="jpcomma">，． → 、。</button>
+</div>
+</section>
+
+<section class="panel">
+<h2>フリガナのチェック</h2>
+<label class="f"><span class="t">フリガナ欄に入れる文字</span><textarea class="txa" id="tc-furi" style="min-height:90px" placeholder="サトウ タロウ"></textarea></label>
+<div id="tc-furi-result"></div>
+</section>
+
+<section class="panel">
+<h2>氏名のローマ字（ヘボン式）</h2>
+<label class="f"><span class="t">氏名の読み<small>（ひらがな・カタカナ）</small></span><input type="text" id="tc-name" placeholder="さとう たろう" autocomplete="off"></label>
+<div id="tc-name-result"></div>
+</section>
+
+<div class="ad"></div>
+
+<div class="cols">
+<article class="content">
+<h2>履歴書の字数は、どこまで書けばいい？</h2>
+<p>手書きの履歴書でいちばん多いのが400字詰めの志望動機欄です。パソコンで作る場合は、氏名や学歴を除いた本文で<strong>300〜400字</strong>が読みやすい目安になります。枠いっぱいに埋める必要はありませんが、6割を大きく下回ると熱意が伝わりにくくなります。</p>
+<div class="tblw"><table class="tbl">
+<thead><tr><th>欄</th><th>目安の字数</th><th>書き出しの例</th></tr></thead>
+<tbody>
+<tr><td>志望動機</td><td>300〜400字</td><td>「貴社の○○という取り組みに惹かれ、応募いたしました。」</td></tr>
+<tr><td>自己PR</td><td>300〜400字</td><td>「私は○○を○○年間続けてきた経験から、○○を身につけました。」</td></tr>
+<tr><td>本人希望記入欄</td><td>20〜60字</td><td>「貴社の規定に従います。」</td></tr>
+<tr><td>職務経歴書（1社あたり）</td><td>150〜300字</td><td>「○○の業務を担当し、○○を○○％改善しました。」</td></tr>
+</tbody></table></div>
+<p>文字数を気にするあまり、同じ言葉を繰り返して水増しすると、かえって読みにくくなります。具体例をひとつ入れて、残りを短くまとめるほうが伝わります。</p>
+
+<h2>全角と半角の使い分け</h2>
+<ul>
+<li><strong>数字</strong>：履歴書では全角でも半角でも構いませんが、統一します。「２０２６年」と「2026年」が混ざるのは避けます。</li>
+<li><strong>英字</strong>：会社名や資格名は半角が基本です（TOEIC、Web など）。</li>
+<li><strong>カタカナ</strong>：全角カタカナに統一します。半角カナは文字化けの原因にもなります。</li>
+<li><strong>記号</strong>：句読点は「、。」が基本です。「，．」は論文や技術文書で使われます。</li>
+</ul>
+
+<h2>ローマ字表記のルール</h2>
+<p>履歴書やパスポートではヘボン式ローマ字が使われます。訓令式（SI、TI、TU）とは書き方が違うため、混ざらないように注意してください。</p>
+<div class="tblw"><table class="tbl">
+<thead><tr><th>かな</th><th>ヘボン式</th><th>訓令式</th></tr></thead>
+<tbody>
+<tr><td>し</td><td>SHI</td><td>SI</td></tr>
+<tr><td>ち</td><td>CHI</td><td>TI</td></tr>
+<tr><td>つ</td><td>TSU</td><td>TU</td></tr>
+<tr><td>ふ</td><td>FU</td><td>HU</td></tr>
+<tr><td>じ</td><td>JI</td><td>ZI</td></tr>
+<tr><td>しゃ</td><td>SHA</td><td>SYA</td></tr>
+</tbody></table></div>
+<p>長音は、パスポートでは書かないのが原則です（佐藤 → SATO）。ただし「長音を表記する」と決めている場合は、Ō のように記号を付けます。どちらにするかは、提出先の指示に従ってください。</p>
+
+<h2>よくある質問</h2>
+<div class="faq"><details><summary>文字数は空白を含めて数えますか？</summary><p>このツールは「空白を含む」「空白を除く」「改行を除く」の3つを同時に出します。募集要項に「400字以内（空白含む）」とあれば空白を含む数、「本文のみ」とあれば空白を除く数を見てください。</p></details><details><summary>原稿用紙1枚は何字ですか？</summary><p>一般的な400字詰め原稿用紙で400字です。履歴書の志望動機欄は、手書きなら400字前後、パソコンなら300〜400字が読みやすい長さの目安になります。</p></details><details><summary>フリガナはひらがなでもいいですか？</summary><p>履歴書のフリガナ欄は、全角カタカナで書くのが一般的です。「ふりがな」とあればひらがな、「フリガナ」とあればカタカナが基本ですが、迷ったらカタカナにそろえておくと安全です。</p></details><details><summary>ローマ字はヘボン式と訓令式のどちらですか？</summary><p>パスポートや履歴書のローマ字はヘボン式が一般的です。「し」はSHI、「ち」はCHI、「つ」はTSU と書きます。このツールはヘボン式で変換し、長音を書く場合と書かない場合の両方を表示します。</p></details><details><summary>半角カナは使わないほうがいいですか？</summary><p>履歴書やビジネス文書では半角カナは避け、全角カナに統一してください。メールやシステム入力では半角が求められることもあるため、このツールで相互に変換できるようにしています。</p></details></div>
+
+<h2>ほかのツール</h2>
+<ul class="tools grid"><li><a href="../wareki/"><i class="ic" style="--c:#2c4a7c">暦</i><b>西暦・和暦 変換と満年齢</b><small>明治から令和まで。元号の切り替え日も正しく判定</small></a></li><li><a href="../text-check/"><i class="ic" style="--c:#c0382c">字</i><b>文字数・全角半角チェック</b><small>志望動機の400字、フリガナ、ローマ字表記まで</small></a></li><li><a href="../guide/"><i class="ic" style="--c:#2f7d57">稿</i><b>履歴書の書き方ガイド</b><small>学歴・職歴・志望動機の書き方と提出前チェック</small></a></li></ul>
+</article>
+</div>
+</main>
+<footer class="bot"><div class="in">
+<p class="fl"><a href="../about/">サイトについて</a><a href="../privacy/">プライバシーポリシー</a><a href="../terms/">利用規約</a><a href="../contact/">お問い合わせ</a></p>
+<p class="jp">履歴書ラボは、学歴・和暦・文字数の計算をブラウザだけで済ませる無料ツールです。入力した内容はサーバーへ送信されません。</p>
+<p><span>あわせてどうぞ：</span><a href="https://hibil202.github.io/furusato/">ふるさと納税ナビ</a></p>
+</div></footer>
+<script src="../js/calc.js?v=1" defer></script>
+<script src="../js/app.js?v=1" defer></script>
+</body>
+</html>

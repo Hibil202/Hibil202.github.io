@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<!-- Google tag (gtag.js) · GA4 G-KHGJPR4GH3 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KHGJPR4GH3"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KHGJPR4GH3');
+window.__GA4_STATIC = true;
+</script>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>西暦・和暦 変換と満年齢計算（明治・大正・昭和・平成・令和） | 履歴書ラボ</title>
+<meta name="description" content="西暦と和暦を相互に変換し、満年齢・数え年・干支を計算します。令和元年（2019年5月1日）や平成元年（1989年1月8日）など元号の切り替え日も正確に判定。履歴書の年号確認にどうぞ。">
+<link rel="canonical" href="https://hibil202.github.io/rireki/wareki/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="履歴書ラボ">
+<meta property="og:title" content="西暦・和暦 変換と満年齢計算（明治・大正・昭和・平成・令和） | 履歴書ラボ">
+<meta property="og:description" content="西暦と和暦を相互に変換し、満年齢・数え年・干支を計算します。令和元年（2019年5月1日）や平成元年（1989年1月8日）など元号の切り替え日も正確に判定。履歴書の年号確認にどうぞ。">
+<meta property="og:url" content="https://hibil202.github.io/rireki/wareki/">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="https://hibil202.github.io/rireki/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f4f5f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1015" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="履歴書ラボ">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-192.png">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="../style.css?v=1">
+<meta name="google-adsense-account" content="ca-pub-6357760379773666">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6357760379773666" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"西暦・和暦 変換と満年齢計算","url":"https://hibil202.github.io/rireki/wareki/","applicationCategory":"UtilitiesApplication","operatingSystem":"All","inLanguage":"ja","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"description":"西暦と和暦（明治・大正・昭和・平成・令和）を相互に変換し、満年齢・数え年・干支を計算します。元号の切り替え日にも対応。","isAccessibleForFree":true}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"令和元年は2019年ですか？","acceptedAnswer":{"@type":"Answer","text":"令和元年は2019年5月1日から12月31日までです。2019年1月1日から4月30日までは平成31年になります。"}},{"@type":"Question","name":"昭和64年は存在しますか？","acceptedAnswer":{"@type":"Answer","text":"昭和64年は1989年1月1日から1月7日までの7日間だけ存在します。1月8日からは平成元年です。日付まで指定すると、存在しない年月日はエラーとしてお知らせします。"}},{"@type":"Question","name":"数え年はどうやって数えますか？","acceptedAnswer":{"@type":"Answer","text":"生まれた年を1歳とし、元日が来るたびに1歳を足す数え方です。満年齢に1を足した数が基本ですが、誕生日がまだ来ていない年は2を足すことになります。"}},{"@type":"Question","name":"干支は生まれ年で決まりますか？","acceptedAnswer":{"@type":"Answer","text":"一般的な「生まれ年の干支」は、その年の1月1日から12月31日までをひとつの干支として数えます。節分や立春で切り替える数え方もありますが、履歴書や年賀状では生まれ年で数えるのが普通です。"}},{"@type":"Question","name":"明治より前の元号は変換できますか？","acceptedAnswer":{"@type":"Answer","text":"このツールは明治・大正・昭和・平成・令和の5つに対応しています。慶応以前は元号の開始日が旧暦で定められていたため、日付の変換は行っていません。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"履歴書ラボ","item":"https://hibil202.github.io/rireki/"},{"@type":"ListItem","position":2,"name":"西暦・和暦 変換","item":"https://hibil202.github.io/rireki/wareki/"}]}</script>
+
+</head><body>
+<header class="top"><div class="in">
+<a class="logo" href="../"><svg class="lg" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#2c4a7c"/><path d="M9 7h11l4 4v14H9z" fill="#fff"/><path d="M10.5 15h9M10.5 19h9M10.5 23h5.5" stroke="#2c4a7c" stroke-width="1.9" stroke-linecap="round"/><circle cx="21.6" cy="9.6" r="2.5" fill="#c0382c"/></svg><span>履歴書ラボ</span></a>
+<nav class="dnav" aria-label="履歴書ラボのツール"><a href="../">学歴計算</a><a href="../wareki/" class="on">和暦変換</a><a href="../text-check/">文字数チェック</a><a href="../guide/">書き方ガイド</a></nav>
+<a class="all" href="../">すべてのツール</a>
+</div></header>
+<nav class="tabs" aria-label="履歴書ラボのツール"><a href="../">学歴計算</a><a href="../wareki/">和暦変換</a><a href="../text-check/">文字数チェック</a><a href="../guide/">書き方ガイド</a></nav>
+<main>
+<div class="ttl">
+<h1>西暦・和暦の変換と満年齢</h1>
+<p class="lead">生年月日や調べたい日を入れると、和暦・干支・満年齢がすぐに出ます。元号が切り替わった日も正しく判定します。</p>
+</div>
+
+<section class="panel">
+<h2>西暦から和暦へ</h2>
+<label class="f"><span class="t">調べたい日</span><div class="row3" id="to-wareki"></div></label>
+<div class="res" id="w-result"></div>
+</section>
+
+<section class="panel">
+<h2>和暦から西暦へ</h2>
+<form id="from-wareki" novalidate>
+<div class="row3">
+<label class="f"><span class="t">元号</span><select name="era"><option>令和</option><option>平成</option><option>昭和</option><option>大正</option><option>明治</option></select></label>
+<label class="f"><span class="t">年<small>（元号1年は「元」）</small></span><input type="text" name="wn" inputmode="numeric" placeholder="8" autocomplete="off"></label>
+<label class="f"><span class="t">月</span><select name="wm"></select></label>
+</div>
+<label class="f"><span class="t">日<small>（任意）</small></span><select name="wd"></select></label>
+</form>
+<div class="res" id="w2-result"></div>
+</section>
+
+<section class="panel">
+<h2>満年齢と干支</h2>
+<label class="f"><span class="t">生年月日</span><div class="row3" id="age-birth"></div></label>
+<div class="res" id="age-result"></div>
+</section>
+
+<div class="ad"></div>
+
+<div class="cols">
+<article class="content">
+<h2>元号と西暦の対応</h2>
+<div class="tblw"><table class="tbl">
+<thead><tr><th>元号</th><th>始まり</th><th>終わり</th><th>西暦の範囲</th></tr></thead>
+<tbody>
+<tr><td>令和</td><td>2019年5月1日</td><td>—</td><td>2019年〜</td></tr>
+<tr><td>平成</td><td>1989年1月8日</td><td>2019年4月30日</td><td>1989年〜2019年</td></tr>
+<tr><td>昭和</td><td>1926年12月25日</td><td>1989年1月7日</td><td>1926年〜1989年</td></tr>
+<tr><td>大正</td><td>1912年7月30日</td><td>1926年12月24日</td><td>1912年〜1926年</td></tr>
+<tr><td>明治</td><td>1868年1月25日</td><td>1912年7月29日</td><td>1868年〜1912年</td></tr>
+</tbody></table></div>
+<p class="tblhint">元号が変わる月は、同じ月の中に2つの元号が混ざります。たとえば1989年1月は、1日から7日が昭和64年、8日から31日が平成元年です。</p>
+
+<h2>和暦から西暦を出す計算</h2>
+<p>元号ごとの開始年を覚えておくと、暗算でも出せます。</p>
+<ul>
+<li><strong>令和</strong>：西暦 = 和暦 + 2018（令和8年 → 2026年）</li>
+<li><strong>平成</strong>：西暦 = 和暦 + 1988（平成31年 → 2019年）</li>
+<li><strong>昭和</strong>：西暦 = 和暦 + 1925（昭和64年 → 1989年）</li>
+<li><strong>大正</strong>：西暦 = 和暦 + 1911（大正15年 → 1926年）</li>
+<li><strong>明治</strong>：西暦 = 和暦 + 1867（明治45年 → 1912年）</li>
+</ul>
+<p>ただし元号が切り替わった年は、月日まで見ないと決まりません。上のツールは日付まで判定して、存在しない年月日ならその旨を返します。</p>
+
+<h2>履歴書では、どちらの表記がいい？</h2>
+<p>和暦でも西暦でも構いません。採用する側が見慣れているのは和暦ですが、近年は西暦で統一する人も増えています。大切なのは<strong>1枚の中で統一すること</strong>と、<strong>「令和」を「R」と略さないこと</strong>です。</p>
+<p>和暦で書く場合は、平成・昭和の区別がつくように元号を省略しないでください。「31年4月」だけでは、平成31年なのか令和31年なのか分かりません。</p>
+
+<h2>よくある質問</h2>
+<div class="faq"><details><summary>令和元年は2019年ですか？</summary><p>令和元年は2019年5月1日から12月31日までです。2019年1月1日から4月30日までは平成31年になります。</p></details><details><summary>昭和64年は存在しますか？</summary><p>昭和64年は1989年1月1日から1月7日までの7日間だけ存在します。1月8日からは平成元年です。日付まで指定すると、存在しない年月日はエラーとしてお知らせします。</p></details><details><summary>数え年はどうやって数えますか？</summary><p>生まれた年を1歳とし、元日が来るたびに1歳を足す数え方です。満年齢に1を足した数が基本ですが、誕生日がまだ来ていない年は2を足すことになります。</p></details><details><summary>干支は生まれ年で決まりますか？</summary><p>一般的な「生まれ年の干支」は、その年の1月1日から12月31日までをひとつの干支として数えます。節分や立春で切り替える数え方もありますが、履歴書や年賀状では生まれ年で数えるのが普通です。</p></details><details><summary>明治より前の元号は変換できますか？</summary><p>このツールは明治・大正・昭和・平成・令和の5つに対応しています。慶応以前は元号の開始日が旧暦で定められていたため、日付の変換は行っていません。</p></details></div>
+
+<h2>ほかのツール</h2>
+<ul class="tools grid"><li><a href="../wareki/"><i class="ic" style="--c:#2c4a7c">暦</i><b>西暦・和暦 変換と満年齢</b><small>明治から令和まで。元号の切り替え日も正しく判定</small></a></li><li><a href="../text-check/"><i class="ic" style="--c:#c0382c">字</i><b>文字数・全角半角チェック</b><small>志望動機の400字、フリガナ、ローマ字表記まで</small></a></li><li><a href="../guide/"><i class="ic" style="--c:#2f7d57">稿</i><b>履歴書の書き方ガイド</b><small>学歴・職歴・志望動機の書き方と提出前チェック</small></a></li></ul>
+</article>
+</div>
+</main>
+<footer class="bot"><div class="in">
+<p class="fl"><a href="../about/">サイトについて</a><a href="../privacy/">プライバシーポリシー</a><a href="../terms/">利用規約</a><a href="../contact/">お問い合わせ</a></p>
+<p class="jp">履歴書ラボは、学歴・和暦・文字数の計算をブラウザだけで済ませる無料ツールです。入力した内容はサーバーへ送信されません。</p>
+<p><span>あわせてどうぞ：</span><a href="https://hibil202.github.io/furusato/">ふるさと納税ナビ</a></p>
+</div></footer>
+<script src="../js/calc.js?v=1" defer></script>
+<script src="../js/app.js?v=1" defer></script>
+</body>
+</html>
