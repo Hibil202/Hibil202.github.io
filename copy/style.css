@@ -1,6 +1,5 @@
 /* 복붙 — 미니멀 · 휴대폰 우선 · 컴퓨터에서도 넓게 */
 :root{--bg:#f2f4f6;--card:#fff;--fill:#f2f4f6;--fill2:#e5e8eb;--text:#191f28;--sub:#4e5968;--mute:#8b95a1;--line:#e5e8eb;--brand:#e64980;--brand-d:#c2255c;--hl:#fff0f6;--glass:rgba(242,244,246,.8);--shadow:0 1px 2px rgba(0,0,0,.03),0 6px 24px rgba(0,0,0,.04);--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1);--r:24px;--w:760px}
-@media (prefers-color-scheme:dark){:root{--bg:#101013;--card:#1c1c21;--fill:#2a2a31;--fill2:#36363e;--text:#f2f3f5;--sub:#b0b8c1;--mute:#7e8690;--line:#2a2a31;--brand:#f06595;--brand-d:#e64980;--hl:#3a1a28;--glass:rgba(16,16,19,.74);--shadow:none}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{overflow-x:clip}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:64px}
@@ -183,3 +182,7 @@ footer.bot .sisl{margin-bottom:6px}
 @keyframes ok{0%{background:var(--brand);color:#fff;transform:scale(.9)}60%{transform:scale(1.06)}100%{transform:none}}
 @keyframes okm{0%{box-shadow:0 0 0 2px var(--brand)}100%{box-shadow:var(--shadow)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+
+/* 2026-12: 화이트 고정 · 경쾌한 톤 다듬기 */
+.card,.sg{border:1px solid #f3eef1}
+.btn{box-shadow:0 8px 20px rgba(230,73,128,.20)}

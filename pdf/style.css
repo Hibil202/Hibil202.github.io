@@ -1,6 +1,5 @@
 /* PDF공방 — 미니멀 · 휴대폰과 컴퓨터 모두 (토스/애플 느낌) */
 :root{--bg:#f5f6f8;--card:#fff;--fill:#f2f4f6;--fill2:#e5e8eb;--text:#191f28;--sub:#4e5968;--mute:#8b95a1;--line:#eceef1;--brand:#f04452;--brand-d:#d9303f;--hl:#ffeef0;--ink:#191f28;--ink-t:#fff;--ok:#03b26c;--glass:rgba(245,246,248,.8);--shadow:0 1px 2px rgba(0,0,0,.03),0 8px 28px rgba(0,0,0,.05);--shadow2:0 2px 6px rgba(0,0,0,.05),0 18px 48px rgba(0,0,0,.08);--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1);--r:24px;--w:1120px}
-@media (prefers-color-scheme:dark){:root{--bg:#0f0f12;--card:#1b1b20;--fill:#26262d;--fill2:#33333b;--text:#f2f3f5;--sub:#b0b8c1;--mute:#7e8690;--line:#2a2a31;--brand:#ff5a68;--brand-d:#f04452;--hl:#3a1c21;--ink:#f2f3f5;--ink-t:#111;--glass:rgba(15,15,18,.76);--shadow:none;--shadow2:0 0 0 1px #2a2a31}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{overflow-x:clip}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
@@ -146,7 +145,6 @@ p.note{margin:0 0 14px;padding:12px 14px;border-radius:14px;background:var(--fil
 .ib:active{transform:scale(.9)}
 @media (hover:hover){.ib:hover{background:var(--fill2);color:var(--text)}.btn:hover:not(:disabled){opacity:.92}}
 .err{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:var(--hl);color:var(--brand-d);font-size:14px;font-weight:600;line-height:1.5}
-@media (prefers-color-scheme:dark){.err{color:#ff9aa3}}
 .prog{margin-top:14px}
 .pbar{height:8px;border-radius:99px;background:var(--fill);overflow:hidden}
 .pbar i{display:block;height:100%;background:var(--brand);border-radius:99px;transform-origin:left;transform:scaleX(.03);transition:transform .3s var(--ease)}
@@ -275,3 +273,10 @@ footer.bot p{margin:0 0 6px}
 .txw .cpy{width:100%;height:48px;margin-top:10px;font-size:15px}
 .txw .cpy.okd{color:var(--ok,#03b26c)}
 @media (min-width:900px){.txo{height:360px}}
+
+/* 2026-12: 화이트 고정 · PDF 도구 안심 느낌 다듬기 */
+.hero{background:radial-gradient(560px 240px at 50% -30%,rgba(240,68,82,.10),transparent 70%)}
+.tabs a.on{background:var(--brand);color:#fff}
+.btn{background:var(--brand);box-shadow:0 8px 20px rgba(240,68,82,.22)}
+.card{border:1px solid #f1f1f4}
+.safe{display:inline-flex;align-items:center;gap:6px;margin:14px 0 0;padding:7px 12px;border-radius:999px;background:#e6f6f1;color:#067a4f;font-size:13px;font-weight:700}

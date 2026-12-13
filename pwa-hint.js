@@ -93,9 +93,6 @@
       ".ssm-h-steps i{font-style:normal;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:7px;background:#fff;color:#3182f6;box-shadow:0 1px 2px rgba(0,0,0,.08)}" +
       ".ssm-h kbd{font:600 12px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;padding:3px 6px;border-radius:6px;background:#f2f4f6;border:1px solid #e5e8eb;color:#333d4b}" +
       "@keyframes ssmIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}" +
-      "@media (prefers-color-scheme:dark){.ssm-h{color:#f2f4f6;background:rgba(32,34,40,.94);border-color:rgba(255,255,255,.08);box-shadow:0 10px 34px rgba(0,0,0,.45)}" +
-      ".ssm-h-tx span{color:#a3acb7}.ssm-h-go{background:rgba(49,130,246,.2);color:#8ab8ff}.ssm-h-x{color:#a3acb7}.ssm-h-x:hover{background:rgba(255,255,255,.08)}" +
-      ".ssm-h-steps{background:rgba(255,255,255,.06)}.ssm-h-steps i{background:rgba(255,255,255,.1);color:#8ab8ff}.ssm-h kbd{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.12);color:#e5e8eb}}" +
       "@media (prefers-reduced-motion:reduce){.ssm-h{transition:opacity .2s}.ssm-h,.ssm-h.on{transform:translate(-50%,0)}}" +
       "@media print{.ssm-h{display:none}}";
     d.head.appendChild(st);
