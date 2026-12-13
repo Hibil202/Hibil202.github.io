@@ -21,7 +21,7 @@ main{max-width:var(--w);margin:0 auto;padding:0 20px 24px;animation:rise .5s var
 .tabs::-webkit-scrollbar{display:none}
 .tabs a{flex:none;padding:8px 14px;border-radius:999px;color:var(--sub);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap;transition:background .25s var(--ease),color .25s var(--ease),transform .15s var(--ease)}
 .tabs a:active{transform:scale(.94)}
-.tabs a.on{background:var(--text);color:var(--bg)}
+.tabs a.on{background:var(--brand);color:#fff;box-shadow:0 4px 12px rgba(49,130,246,.25)}
 @media (hover:hover){.tabs a:not(.on):hover{background:var(--fill2)}nav.top a:hover{color:var(--text)}}
 
 /* 글 */
@@ -271,7 +271,7 @@ footer.bot .sisl{margin-bottom:6px}
 .demo button:active{background:var(--hl)}
 .demo button:disabled{opacity:.5}
 .app.has .demo{display:none}
-@media (max-width:759px){.tabs{position:static;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;overflow:visible;margin:0 0 6px;padding:4px 0 14px;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}.tabs a{text-align:center;padding:10px 4px;font-size:13.5px;letter-spacing:-.2px;background:var(--card);border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.05)}.tabs a.on{background:var(--text)}}
+@media (max-width:759px){.tabs{position:static;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;overflow:visible;margin:0 0 6px;padding:4px 0 14px;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}.tabs a{text-align:center;padding:10px 4px;font-size:13.5px;letter-spacing:-.2px;background:var(--card);border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.05)}.tabs a.on{background:var(--brand)}}
 @media (max-width:360px){.tabs a{font-size:12.5px;padding:9px 2px}}
 @media (min-width:760px){.tabs{flex-wrap:wrap;overflow:visible;gap:4px}.tabs a{flex:1 1 auto;text-align:center;padding:8px 8px;font-size:13.5px}}
 

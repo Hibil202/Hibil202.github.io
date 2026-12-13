@@ -25,7 +25,7 @@ main{max-width:var(--w);margin:0 auto;padding:0 20px 24px;animation:rise .5s var
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
 .chips a{padding:7px 13px;border-radius:999px;background:var(--card);color:var(--sub);font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 1px 2px rgba(0,0,0,.04);transition:background .2s var(--ease),color .2s var(--ease),transform .15s var(--ease)}
 .chips a:active{transform:scale(.94)}
-.chips a.on{background:var(--text);color:var(--bg)}
+.chips a.on{background:var(--brand);color:#fff;box-shadow:0 4px 12px rgba(230,73,128,.25)}
 @media (hover:hover){.chips a:not(.on):hover{background:var(--fill2)}.seg2 a:not(.on):hover{color:var(--text)}nav.top a:hover{color:var(--text)}}
 
 /* 글 */
