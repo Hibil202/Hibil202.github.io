@@ -283,8 +283,8 @@ details.more .yen input{background:var(--card)!important}
 html,body{background:var(--bg)}
 body{letter-spacing:.02em;line-height:1.75}
 header.top,body>header{background:#fff!important;border-top:3px solid var(--brand);border-bottom:1px solid var(--jp-line);box-shadow:0 1px 3px rgba(20,30,50,.04)}
-.logo{font-weight:700!important;letter-spacing:.02em!important;display:inline-flex!important;align-items:center;gap:8px;color:var(--text)!important}
-.logo .lgm{width:26px;height:26px;border-radius:7px;flex:none;display:block}
+.logo{font-weight:700!important;letter-spacing:.02em!important;display:inline-flex!important;align-items:center;color:var(--text)!important}
+.logo .lgm,.logo .lg,.logo img{width:26px;height:26px;border-radius:7px;flex:none;display:block;margin-right:8px}
 nav.top a,header nav a{color:var(--sub)!important;font-weight:700}
 nav.top a:before{content:"≡ ";color:var(--brand)}
 .bc{font-size:12.5px;color:var(--mute);margin:12px 0 4px;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -295,7 +295,11 @@ nav.top a:before{content:"≡ ";color:var(--brand)}
 .tabs a{background:#fff!important;border:1px solid var(--jp-line)!important;border-radius:8px!important;color:var(--sub)!important;font-weight:700!important;box-shadow:none!important}
 .tabs a.on{background:var(--brand)!important;border-color:var(--brand)!important;color:#fff!important}
 h1{font-weight:700!important;letter-spacing:.02em!important;line-height:1.45!important}
-main>h1,.hero h1,h1.ph{padding-left:12px;border-left:5px solid var(--brand)}
+main>h1,h1.ph,.hero h1{padding-left:12px;border-left:5px solid var(--brand)}
+.hero{text-align:left!important}
+.hero p.lead{margin-left:0!important}
+.tool input[type=text],.tool input[type=number],.tool input[type=tel],.tool textarea,.tool select,.yen input,.opts input[type=number],.f input[type=text],.f input[type=number],.lgrid input{background:#fff!important;border:1px solid #c9d1dc!important;border-radius:8px!important;box-shadow:none!important}
+.tool input:focus,.tool textarea:focus,.tool select:focus,.yen input:focus,.f input:focus,.lgrid input:focus{border-color:var(--brand)!important;box-shadow:0 0 0 3px var(--hl)!important;outline:0}
 p.lead{color:var(--sub)!important}
 .card,.drop,.qd,.ws,.tool,.result,.opts.card,.panel{border-radius:12px!important;box-shadow:0 1px 2px rgba(20,30,50,.05)!important}
 .card,.tool,.panel,.ws{background:#fff!important;border:1px solid var(--jp-line)!important}
@@ -314,9 +318,12 @@ p.lead{color:var(--sub)!important}
 .content th,.content td,.panel th,.panel td{border:1px solid var(--jp-line)!important;padding:8px 10px!important}
 .content th,.panel th{background:var(--hl)!important;color:var(--text)!important;font-weight:700}
 .content tbody tr:nth-child(even) td,.panel tbody tr:nth-child(even) td{background:#f9fafc}
-.faq details{background:#fff;border:1px solid var(--jp-line)!important;border-radius:10px;margin-bottom:8px;padding:0 14px!important}
-.faq summary{font-weight:700}
-.faq summary::before{content:"Q";display:inline-grid;place-items:center;width:22px;height:22px;margin-right:8px;border-radius:50%;background:var(--brand);color:#fff;font-size:12.5px;font-weight:700;vertical-align:1px}
+.faq{background:#fff!important;border:1px solid var(--jp-line);border-radius:12px!important;padding:2px 14px!important}
+.faq details{border:0!important;border-bottom:1px solid var(--jp-line)!important;border-radius:0!important;margin:0!important;background:none!important}
+.faq details:last-child{border-bottom:0!important}
+.faq summary{font-weight:700;display:flex!important;justify-content:flex-start!important;align-items:center;text-align:left!important}
+.faq summary::after{margin-left:auto!important;flex:none}
+.faq summary::before{content:"Q";flex:none;display:inline-grid;place-items:center;width:22px;height:22px;margin-right:8px;border-radius:50%;background:var(--brand);color:#fff;font-size:12.5px;font-weight:700;vertical-align:1px}
 .faq details>p:first-of-type::before{content:"A";display:inline-grid;place-items:center;width:22px;height:22px;margin-right:8px;border-radius:50%;background:#e8833a;color:#fff;font-size:12.5px;font-weight:700;vertical-align:1px}
 .tools a,.slist a,.grid a{background:#fff!important;border:1px solid var(--jp-line)!important;border-radius:10px!important;box-shadow:none!important;transition:border-color .15s}
 .tools a:hover,.slist a:hover,.grid a:hover{border-color:var(--brand)!important}
