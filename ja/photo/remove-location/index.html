@@ -27,8 +27,8 @@ window.__GA4_STATIC = true;
 <meta property="og:locale" content="ja_JP">
 <meta property="og:image" content="https://hibil202.github.io/ja/photo/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f2f4f6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#101013" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-title" content="ちぢめて">
 <meta name="google-adsense-account" content="ca-pub-6357760379773666">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6357760379773666" crossorigin="anonymous"></script>
@@ -38,12 +38,12 @@ window.__GA4_STATIC = true;
 <link rel="stylesheet" href="../style.css?v=ebdad723">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "写真の位置情報削除", "url": "https://hibil202.github.io/ja/photo/remove-location/", "applicationCategory": "MultimediaApplication", "operatingSystem": "All", "inLanguage": "ja", "browserRequirements": "JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "description": "写真に含まれるGPS位置情報・機種・撮影日時（Exif）を確認し、画質を落とさずに削除できる無料ツール。SNSやフリマに投稿する前の身バレ防止に。サーバーへのアップロードはありません。"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "画質は落ちますか？", "acceptedAnswer": {"@type": "Answer", "text": "JPGとPNGは画像データに手を加えず、付加情報だけを取り除くので画質はまったく同じです。HEICなどはJPGに変換して保存します。"}}, {"@type": "Question", "name": "写真の向きはどうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "向き（回転）情報だけは残すので、横倒しになることはありません。"}}, {"@type": "Question", "name": "位置情報がないと表示されました。", "acceptedAnswer": {"@type": "Answer", "text": "カメラの位置情報がオフになっている、またはSNSなどで一度削除された写真です。そのまま使っても場所は分かりません。"}}, {"@type": "Question", "name": "どんな情報を消しますか？", "acceptedAnswer": {"@type": "Answer", "text": "GPS位置情報、機種名、撮影日時、編集ソフト名、コメントなどのExif・XMP・IPTC情報をまとめて削除します。色のプロファイル（ICC）は色味を保つために残します。"}}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ちぢめて", "item": "https://hibil202.github.io/ja/photo/"}, {"@type": "ListItem", "position": 2, "name": "写真の位置情報削除", "item": "https://hibil202.github.io/ja/photo/remove-location/"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ツールばこ", "item": "https://hibil202.github.io/ja/"}, {"@type": "ListItem", "position": 2, "name": "ちぢめて", "item": "https://hibil202.github.io/ja/photo/"}, {"@type": "ListItem", "position": 3, "name": "写真の位置情報を確認・削除"}]}</script>
 </head>
 <body>
-<header class="top"><div class="in"><a class="logo" href="../">ちぢめて<span>.</span></a>
+<header class="top"><div class="in"><a class="logo" href="../"><img class="lgm" src="https://hibil202.github.io/ja/photo/favicon.svg" alt="" width="26" height="26">ちぢめて<span>.</span></a>
 <nav class="top"><a href="../#all">画像ツール一覧</a></nav></div></header>
-<main>
+<main><nav class="bc" aria-label="パンくずリスト"><a href="https://hibil202.github.io/ja/">ツールばこ</a><i>›</i><a href="https://hibil202.github.io/ja/photo/">ちぢめて</a><i>›</i><span>写真の位置情報を確認・削除</span></nav>
 <nav class="tabs" aria-label="画像ツール"><a href="../">画像圧縮</a><a href="../heic-to-jpg/">HEIC→JPG</a><a href="../resize/">サイズ変更</a><a href="../id-photo/">証明写真</a><a href="../to-pdf/">PDF作成</a><a href="../convert/">形式変換</a><a href="../crop/">切り抜き</a><a href="../gif-maker/">GIF作成</a><a href="../remove-location/" class="on" aria-current="page">位置情報削除</a></nav>
 <h1 data-recent="remove-location">写真の位置情報を確認・削除</h1>
 <p class="lead">スマホの写真には、撮影した場所の緯度・経度が記録されていることがあります。投稿する前に確認して、まとめて消しておきましょう。</p>
