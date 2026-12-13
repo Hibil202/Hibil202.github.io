@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<!-- Google tag (gtag.js) · GA4 G-KHGJPR4GH3 -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KHGJPR4GH3"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-KHGJPR4GH3');
+window.__GA4_STATIC = true;
+</script>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; upgrade-insecure-requests">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>휴대폰 스캔 PDF 제출 — 5MB·10MB 제한 맞추기 | PDF공방</title>
+<meta name="description" content="휴대폰으로 서류를 찍어 PDF로 만들고 5MB·10MB 제한에 맞추는 방법. A4 해상도 기준, 회색조로 줄이기, 쪽당 목표 용량 계산을 정리했습니다.">
+<link rel="canonical" href="https://hibil202.github.io/pdf/scan-to-pdf/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="PDF공방">
+<meta property="og:title" content="휴대폰 스캔 PDF 제출 — 5MB·10MB 제한 맞추기 | PDF공방">
+<meta property="og:description" content="휴대폰으로 서류를 찍어 PDF로 만들고 5MB·10MB 제한에 맞추는 방법. A4 해상도 기준, 회색조로 줄이기, 쪽당 목표 용량 계산을 정리했습니다.">
+<meta property="og:url" content="https://hibil202.github.io/pdf/scan-to-pdf/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://hibil202.github.io/pdf/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f5f6f8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f0f12" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PDF공방">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css?v=2cdcc20a">
+<meta name="google-adsense-account" content="ca-pub-6357760379773666">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6357760379773666" crossorigin="anonymous"></script>
+
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "휴대폰 스캔 PDF, 용량 제한 맞추기", "description": "휴대폰으로 서류를 찍어 PDF로 만들고 5MB·10MB 제한에 맞추는 방법. A4 해상도 기준, 회색조로 줄이기, 쪽당 목표 용량 계산을 정리했습니다.", "url": "https://hibil202.github.io/pdf/scan-to-pdf/", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "inLanguage": "ko", "author": {"@type": "Organization", "name": "PDF공방"}, "publisher": {"@type": "Organization", "name": "PDF공방"}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://hibil202.github.io/pdf/scan-to-pdf/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "PDF공방", "item": "https://hibil202.github.io/pdf/"},{"@type": "ListItem", "position": 2, "name": "휴대폰 스캔 PDF 제출 — 5MB·10MB 제한 맞추기 | PDF공방", "item": "https://hibil202.github.io/pdf/scan-to-pdf/"}]}</script>
+</head>
+<body>
+<header class="top"><div class="in"><a class="logo" href="../"><svg class="lg" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#f04452"/><path d="M10 7h8.5L23 11.5V25H10z" fill="#fff"/><path d="M18.5 7v4.5H23" fill="#ffd4d8"/><path d="M13 16h7M13 19.5h7M13 12.5h3" stroke="#f04452" stroke-width="1.8" stroke-linecap="round"/></svg><span>PDF공방</span></a>
+<nav class="dnav" aria-label="PDF 도구"><a href="../merge/">합치기</a><a href="../split/">나누기</a><a href="../organize/">페이지 정리</a><a href="../jpg-to-pdf/">사진→PDF</a><a href="../pdf-to-jpg/">PDF→사진</a><a href="../hwp/">한글 변환</a><a href="../pdf-to-text/">PDF→글자</a><a href="../compress/">용량 줄이기</a><a href="../page-numbers/">쪽 번호</a></nav>
+<a class="all" href="../">모든 도구</a></div></header>
+
+<main>
+<nav class="tabs" aria-label="PDF 도구"><a href="../merge/">합치기</a><a href="../split/">나누기</a><a href="../organize/">페이지 정리</a><a href="../jpg-to-pdf/">사진→PDF</a><a href="../pdf-to-jpg/">PDF→사진</a><a href="../hwp/">한글 변환</a><a href="../pdf-to-text/">PDF→글자</a><a href="../compress/">용량 줄이기</a><a href="../page-numbers/">쪽 번호</a></nav><h1 class="ph">휴대폰 스캔 PDF, 용량 제한 맞추기</h1><article class="content narrow">
+<p class="lead">관공서·학교·회사에 서류를 낼 때 "5MB 이하" 같은 제한에 걸려 본 적이 있을 겁니다. 휴대폰으로 찍은 사진을 PDF로 만들면 한 장에 3~5MB가 되기 때문에, 열 장짜리 서류는 금방 30MB가 넘습니다. 해상도와 색상만 조정해도 제한 안에 들어옵니다.</p>
+<h2>1. 사진으로 찍어 PDF로 만드는 순서</h2>
+<ol>
+<li>서류를 평평한 곳에 놓고, 그림자가 지지 않게 위에서 찍습니다. 조명은 옆에서 비추면 글자가 또렷합니다.</li>
+<li>삐뚤어진 사진은 잘라서 반듯하게 맞춥니다.</li>
+<li>여러 장을 <a href="../jpg-to-pdf/">사진→PDF</a>로 한 파일로 묶습니다. 순서는 파일을 고른 순서대로 들어갑니다.</li>
+<li>용량이 넘으면 <a href="../compress/">용량 줄이기</a>로 한 번 더 압축합니다.</li>
+</ol>
+<h2>2. 해상도는 어디까지 필요할까</h2>
+<p>A4 한 장을 300dpi로 스캔하면 2,480 × 3,508px입니다. 인쇄 품질 기준이고, 화면으로 보거나 제출만 하는 서류에는 과합니다. 200dpi(1,654 × 2,339px)면 글자를 읽는 데 충분하고 용량은 절반 가까이 줄어듭니다.</p>
+<table>
+<thead><tr><th>용도</th><th>긴 쪽 픽셀</th><th>한 장당 대략</th></tr></thead>
+<tbody>
+<tr><td>제출·보관용(글자 위주)</td><td>1,600~2,000px</td><td>200~600KB</td></tr>
+<tr><td>인쇄용</td><td>3,500px(300dpi)</td><td>2~5MB</td></tr>
+<tr><td>미리보기·메일</td><td>1,000px</td><td>100~200KB</td></tr>
+</tbody>
+</table>
+<h2>3. 색상을 회색조로 바꾸면 절반이 줄어듭니다</h2>
+<p>도장이나 서명 색이 중요하지 않은 문서라면 회색조(그레이스케일)가 가장 효과적입니다. 컬러 사진 한 장이 1MB라면 회색조로 바꿨을 때 400~500KB 수준이 됩니다. 반대로 신분증·도장이 찍힌 서류는 컬러를 유지해야 하니, 그때는 해상도를 먼저 낮추세요.</p>
+<h2>4. 제한 용량에 맞추는 계산</h2>
+<p>10쪽을 10MB로 내야 한다면 한 쪽당 1MB가 기준입니다. 5쪽에 5MB라면 같습니다. <strong>전체 제한 ÷ 쪽 수</strong>로 한 장 목표를 먼저 정하고, 그 목표에 맞춰 해상도와 품질을 조정하면 몇 번씩 다시 시도하지 않아도 됩니다.</p>
+<div class="note">기관마다 제한이 다릅니다. 같은 정부 서비스라도 5MB인 곳과 10MB인 곳이 있으니, 제출 화면의 안내 문구를 먼저 확인하세요.</div>
+<h2>5. 제출 전에 확인할 것</h2>
+<ul>
+<li>쪽 순서와 빠진 장이 없는지 — <a href="../organize/">페이지 정리</a>로 순서를 바꾸고 빠진 쪽을 확인할 수 있습니다.</li>
+<li>쪽 번호가 필요하면 <a href="../page-numbers/">쪽 번호</a>로 한 번에 넣습니다.</li>
+<li>스캔본은 원본 대조를 요구할 수 있습니다. 중요한 서류는 원본을 함께 보관하세요.</li>
+<li>한글 파일을 제출해야 한다면 <a href="../hwp/">한글 변환</a>으로 PDF·워드로 바꿀 수 있습니다.</li>
+</ul>
+<p>파일은 서버로 올라가지 않고 브라우저 안에서만 처리됩니다.</p>
+</article>
+</main>
+<footer class="bot"><div class="in">
+<p class="fl"><a href="../about/">사이트 소개</a><a href="../privacy/">개인정보처리방침</a><a href="../terms/">이용약관</a><a href="../contact/">문의</a></p>
+<p class="sisl">다른 무료 도구: <a href="https://hibil202.github.io/photo/">줄여줘</a><a href="https://hibil202.github.io/video/">영상공방</a><a href="https://hibil202.github.io/Semteo/">셈터 생활 계산기</a><a href="https://hibil202.github.io/car/">차셈</a><a href="https://hibil202.github.io/random-picker/">골라줘</a><a href="https://hibil202.github.io/welfare-calculator/">복지계산기</a><a href="https://hibil202.github.io/creator-toolkit/">HookCraft</a></p>
+<p>PDF공방 · PDF 합치기·나누기·용량 줄이기·사진 변환을 내 기기에서 바로. 파일은 서버로 전송되지 않고 이용자의 기기 안에서만 처리됩니다.</p>
+</div></footer>
+
+<script src="../js/site.js?v=2cdcc20a" defer></script>
+<script src="https://hibil202.github.io/pwa-hint.js" data-name="PDF공방" defer></script>
+</body>
+</html>
