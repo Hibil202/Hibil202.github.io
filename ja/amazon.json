@@ -1,20 +1,112 @@
 {
-  "_説明": "tag にアソシエイトID（例: xxxxx-22）を入れ、items に商品を足すと各ページの枠に表示されます。url は https://www.amazon.co.jp/dp/ASIN の形。空のあいだは何も表示しません。",
-  "tag": "",
+  "_説明": "tag にアソシエイトID（例: xxxxx-22）を入れ、items に商品を足すと各ページの枠に表示されます。url は https://www.amazon.co.jp/ の商品ページか検索ページ。空のあいだは何も表示しません。",
+  "tag": "toolbako-22",
   "titles": {
     "photo": "スマホ写真の整理・印刷に",
     "pdf": "書類のデジタル化に",
     "video": "動画の保存・編集に",
     "picker": "パーティー・イベントに",
     "hub": "あると便利なもの",
-    "chintai": "引越し・新生活に"
+    "chintai": "引越し・新生活に",
+    "rireki": "就活・転職の準備に",
+    "furusato": "ふるさと納税・家計管理に"
   },
   "items": {
-    "photo": [],
-    "pdf": [],
-    "video": [],
-    "picker": [],
-    "hub": [],
-    "chintai": []
+    "photo": [
+      {
+        "title": "L判の写真用紙",
+        "desc": "スマホ写真や証明写真の印刷に",
+        "url": "https://www.amazon.co.jp/s?k=%E5%86%99%E7%9C%9F%E7%94%A8%E7%B4%99%20L%E5%88%A4%20%E5%85%89%E6%B2%A2"
+      },
+      {
+        "title": "スマホ対応フォトプリンター",
+        "desc": "スマホから直接プリント",
+        "url": "https://www.amazon.co.jp/s?k=%E3%83%95%E3%82%A9%E3%83%88%E3%83%97%E3%83%AA%E3%83%B3%E3%82%BF%E3%83%BC%20%E3%82%B9%E3%83%9E%E3%83%9B"
+      }
+    ],
+    "pdf": [
+      {
+        "title": "ドキュメントスキャナー",
+        "desc": "紙の書類をまとめてPDFに",
+        "url": "https://www.amazon.co.jp/s?k=%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88%E3%82%B9%E3%82%AD%E3%83%A3%E3%83%8A%E3%83%BC"
+      },
+      {
+        "title": "A4クリアファイル・書類ケース",
+        "desc": "原本の保管に",
+        "url": "https://www.amazon.co.jp/s?k=%E6%9B%B8%E9%A1%9E%E3%82%B1%E3%83%BC%E3%82%B9%20A4"
+      }
+    ],
+    "video": [
+      {
+        "title": "microSDカード",
+        "desc": "スマホ・カメラの容量不足に",
+        "url": "https://www.amazon.co.jp/s?k=microSDXC%20256GB"
+      },
+      {
+        "title": "ポータブルSSD",
+        "desc": "動画のバックアップに",
+        "url": "https://www.amazon.co.jp/s?k=%E3%83%9D%E3%83%BC%E3%82%BF%E3%83%96%E3%83%ABSSD%201TB"
+      }
+    ],
+    "picker": [
+      {
+        "title": "ビンゴゲームセット",
+        "desc": "パーティー・忘年会に",
+        "url": "https://www.amazon.co.jp/s?k=%E3%83%93%E3%83%B3%E3%82%B4%20%E3%82%B2%E3%83%BC%E3%83%A0%20%E3%82%BB%E3%83%83%E3%83%88"
+      },
+      {
+        "title": "パーティーグッズ",
+        "desc": "景品・盛り上げグッズ",
+        "url": "https://www.amazon.co.jp/s?k=%E3%83%91%E3%83%BC%E3%83%86%E3%82%A3%E3%83%BC%E3%82%B0%E3%83%83%E3%82%BA%20%E6%99%AF%E5%93%81"
+      }
+    ],
+    "hub": [
+      {
+        "title": "USB-Cハブ",
+        "desc": "スマホ・PCの作業に",
+        "url": "https://www.amazon.co.jp/s?k=USB-C%20%E3%83%8F%E3%83%96"
+      },
+      {
+        "title": "モバイルバッテリー",
+        "desc": "外出先の充電に",
+        "url": "https://www.amazon.co.jp/s?k=%E3%83%A2%E3%83%90%E3%82%A4%E3%83%AB%E3%83%90%E3%83%83%E3%83%86%E3%83%AA%E3%83%BC"
+      }
+    ],
+    "chintai": [
+      {
+        "title": "引越し用ダンボール",
+        "desc": "荷造りに",
+        "url": "https://www.amazon.co.jp/s?k=%E5%BC%95%E8%B6%8A%E3%81%97%20%E3%83%80%E3%83%B3%E3%83%9C%E3%83%BC%E3%83%AB%20%E3%82%BB%E3%83%83%E3%83%88"
+      },
+      {
+        "title": "突っ張り棒・収納グッズ",
+        "desc": "賃貸でも穴を開けずに収納",
+        "url": "https://www.amazon.co.jp/s?k=%E7%AA%81%E3%81%A3%E5%BC%B5%E3%82%8A%E6%A3%92%20%E8%B3%83%E8%B2%B8"
+      }
+    ],
+    "rireki": [
+      {
+        "title": "JIS規格の履歴書",
+        "desc": "手書き派の方に",
+        "url": "https://www.amazon.co.jp/s?k=%E5%B1%A5%E6%AD%B4%E6%9B%B8%20JIS%E8%A6%8F%E6%A0%BC"
+      },
+      {
+        "title": "履歴書用の証明写真グッズ・封筒",
+        "desc": "応募書類の準備に",
+        "url": "https://www.amazon.co.jp/s?k=%E5%B1%A5%E6%AD%B4%E6%9B%B8%20%E5%B0%81%E7%AD%92%20%E8%A7%92%E5%BD%A22%E5%8F%B7"
+      }
+    ],
+    "furusato": [
+      {
+        "title": "ふるさと納税・確定申告の本",
+        "desc": "控除のしくみを知りたい方に",
+        "url": "https://www.amazon.co.jp/s?k=%E3%81%B5%E3%82%8B%E3%81%95%E3%81%A8%E7%B4%8D%E7%A8%8E%20%E6%9C%AC"
+      },
+      {
+        "title": "家計簿ノート",
+        "desc": "寄付額や控除を記録しておくと便利",
+        "url": "https://www.amazon.co.jp/s?k=%E5%AE%B6%E8%A8%88%E7%B0%BF%20%E3%83%8E%E3%83%BC%E3%83%88"
+      }
+    ]
   }
 }

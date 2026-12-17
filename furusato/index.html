@@ -40,6 +40,7 @@ window.__GA4_STATIC = true;
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"シミュレーターの金額は、そのまま使えますか？","acceptedAnswer":{"@type":"Answer","text":"目安としてお使いください。社会保険料を年収の15%で概算し、調整控除・均等割・森林環境税は含めていないため、実際の上限額とは数千円〜数万円ずれることがあります。正確な額は、お住まいの自治体が発行する住民税決定通知書の「所得割額」で確認するのがいちばん確実です。"}},{"@type":"Question","name":"上限を超えて寄附すると、どうなりますか？","acceptedAnswer":{"@type":"Answer","text":"超えた分は控除の対象にならず、全額が自己負担になります。控除されるのは上限額までです。返礼品は届きますが、その分は自分のお金で買ったのと同じになります。"}},{"@type":"Question","name":"ワンストップ特例と確定申告は、どちらを選べばいいですか？","acceptedAnswer":{"@type":"Answer","text":"寄附先が5か所以内で、ほかに確定申告が必要な事情がなければ、ワンストップ特例が簡単です。6か所以上になった場合や、医療費控除・住宅ローン控除（1年目）などで確定申告をする場合は、確定申告でまとめて申告します。"}},{"@type":"Question","name":"住宅ローン控除があると、上限は下がりますか？","acceptedAnswer":{"@type":"Answer","text":"下がります。住宅ローン控除は所得税から引ききれない分が住民税からも引かれ、その分だけ住民税の所得割が減るためです。このツールでは「住宅ローン控除（年間）」に入力すると、その分を反映します。"}},{"@type":"Question","name":"iDeCo や医療費控除は、上限を上げますか？","acceptedAnswer":{"@type":"Answer","text":"iDeCo（小規模企業共済等掛金）や医療費控除は所得控除なので、課税所得が下がり、住民税の所得割も下がります。つまり上限額は下がります。「控除が増えると得をする」と誤解されやすいところなので、注意してください。"}},{"@type":"Question","name":"ふるさと納税は、いつまでに寄附すればいいですか？","acceptedAnswer":{"@type":"Answer","text":"控除の対象になるのは、その年の1月1日から12月31日までに寄附した分です。駆け込みの寄附は、決済が年をまたぐと翌年の扱いになることがあるため、12月中に余裕をもって済ませてください。"}},{"@type":"Question","name":"返礼品の価値は、どのくらいが目安ですか？","acceptedAnswer":{"@type":"Answer","text":"一般的には寄附額の3割程度が返礼品の調達額の上限とされています。このツールでは返礼品の目安を寄附額の30%で表示していますが、実際の内容は自治体や品目によって異なります。"}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ふるさと納税ナビ"}]}</script>
 
+<style>.amz{margin:28px 0;padding:16px 18px;border-radius:18px;background:var(--card,#fff);box-shadow:0 0 0 1px rgba(0,0,0,.06)}.amz-h{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-weight:700;font-size:15px}.amz-h .pr{font-size:11px;font-weight:800;padding:1px 6px;border-radius:5px;border:1px solid currentColor;opacity:.65}.amz ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.amz li a{display:block;padding:10px 12px;border-radius:12px;background:rgba(127,127,127,.08);color:inherit;text-decoration:none}.amz li a b{display:block;font-size:14.5px}.amz li a small{display:block;opacity:.7;font-size:12.5px;margin-top:2px}.amz-d{margin:10px 0 0;font-size:11.5px;opacity:.65}</style>
 </head><body>
 <header class="top"><div class="in">
 <a class="logo" href=""><svg class="lg" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#0f766e"/><path d="M6 20h20v3H6z" fill="#fff"/><path d="M9 20l7-9 7 9z" fill="#fff"/><circle cx="16" cy="17" r="2.2" fill="#0f766e"/></svg><span>ふるさと納税ナビ</span></a>
@@ -92,6 +93,7 @@ window.__GA4_STATIC = true;
 
 <div class="res big" id="sim-result"></div>
 
+<div class="amz" data-amz="furusato" hidden></div>
 <div class="ad"></div>
 
 <div class="cols">
@@ -149,5 +151,6 @@ window.__GA4_STATIC = true;
 <script src="js/theme.js?v=7" defer></script>
 <script src="js/calc.js?v=7" defer></script>
 <script src="js/app.js?v=7" defer></script>
+<script src="/ja/amazon.js" defer></script>
 </body>
 </html>
