@@ -1,0 +1,1603 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101012" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="수익화">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<title>수익화</title>
+<style>
+:root {
+  --bg: #f4f5f7;
+  --card: #ffffff;
+  --subtle: #f2f4f6;
+  --text: #191f28;
+  --text-2: #4e5968;
+  --text-3: #6b7684;
+  --line: rgba(25, 31, 40, 0.08);
+  --blue: #3182f6;
+  --blue-bg: #e8f3ff;
+  --green: #008a56;
+  --green-bg: #e8f7f0;
+  --amber: #a34d06;
+  --amber-bg: #fff4e5;
+  --red: #d32f2f;
+  --red-bg: #ffebee;
+  --radius-xl: 24px;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --font: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard Variable", "Noto Sans KR", "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.03);
+  --bar-muted: #c3c9d1;
+  --nav-h: 66px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #101012;
+    --card: #1c1c1e;
+    --subtle: #2c2c2e;
+    --text: #f2f4f6;
+    --text-2: #aeaeb2;
+    --text-3: #9a9aa0;
+    --line: rgba(255, 255, 255, 0.09);
+    --blue: #4d9bff;
+    --blue-bg: rgba(49, 130, 246, 0.18);
+    --green: #32d583;
+    --green-bg: rgba(50, 213, 131, 0.16);
+    --amber: #fdb022;
+    --amber-bg: rgba(253, 176, 34, 0.16);
+    --red: #ff6b6b;
+    --red-bg: rgba(255, 107, 107, 0.16);
+    --bar-muted: #5a5a5e;
+    --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.34);
+  }
+  .topbar {
+    background: rgba(16, 16, 18, 0.88);
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+  }
+  .bottom-nav {
+    background: rgba(28, 28, 30, 0.9);
+    border-top-color: rgba(255, 255, 255, 0.09);
+  }
+  .kpi-tile:active {
+    background: #252528;
+  }
+  .icon-btn:active {
+    background: #3a3a3c;
+  }
+  .chip.active {
+    background: #f2f4f6;
+    color: #101012;
+  }
+  .seg-btn.active {
+    background: #3a3a3c;
+    color: #f2f4f6;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+  }
+  .callout-amber {
+    background: rgba(253, 176, 34, 0.14);
+    color: #ffd479;
+  }
+  .callout-blue {
+    background: rgba(77, 155, 255, 0.14);
+    color: #a8d1ff;
+  }
+  .callout-red {
+    background: rgba(255, 107, 107, 0.14);
+    color: #ffa3a3;
+  }
+  .callout-green {
+    background: rgba(50, 213, 131, 0.14);
+    color: #8beac0;
+  }
+  .check-circle {
+    border-color: #48484a;
+  }
+  .check-item.done .check-circle {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #101012;
+  }
+  .toast {
+    background: rgba(242, 244, 246, 0.95);
+    color: #101012;
+  }
+  .search-box::placeholder {
+    color: var(--text-3);
+  }
+  .step-num {
+    background: #2c2c2e;
+    color: #f2f4f6;
+  }
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+  word-break: keep-all;
+}
+
+button, input {
+  font-family: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.app-shell {
+  width: 100%;
+  max-width: 520px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 24px);
+}
+
+/* Sticky Header (Pure White blending with theme-color #FFFFFF) */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(25, 31, 40, 0.06);
+  padding: calc(env(safe-area-inset-top) + 12px) max(16px, env(safe-area-inset-right)) 12px max(16px, env(safe-area-inset-left));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.topbar-title-wrap {
+  min-width: 0;
+}
+
+.topbar-title {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+.topbar-sub {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--text-3);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pill-date {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-2);
+  background: var(--subtle);
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Content Views */
+.view {
+  display: none;
+  padding: 14px max(16px, env(safe-area-inset-right)) 8px max(16px, env(safe-area-inset-left));
+  flex-direction: column;
+  gap: 14px;
+  animation: fadeUp 0.2s ease;
+}
+
+.view.active {
+  display: flex;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Cards */
+.card {
+  background: var(--card);
+  border-radius: var(--radius-xl);
+  padding: 18px 18px;
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.card-title {
+  margin: 0;
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.card-sub {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: var(--text-3);
+}
+
+/* Badges */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.badge-blue { background: var(--blue-bg); color: var(--blue); }
+.badge-green { background: var(--green-bg); color: var(--green); }
+.badge-amber { background: var(--amber-bg); color: var(--amber); }
+.badge-red { background: var(--red-bg); color: var(--red); }
+.badge-gray { background: var(--subtle); color: var(--text-2); }
+
+/* Hero KPI Grid */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.kpi-tile {
+  background: var(--card);
+  border: 0;
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  min-height: 112px;
+  text-align: left;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+
+.kpi-tile:active {
+  transform: scale(0.975);
+  background: #fafbfc;
+}
+
+.kpi-label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.kpi-value {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.kpi-meta {
+  font-size: 12px;
+  color: var(--text-3);
+  line-height: 1.38;
+}
+
+/* Rows inside cards */
+.row-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 0;
+}
+
+.row-wrap {
+  flex-wrap: wrap;
+}
+
+.row + .row {
+  border-top: 1px solid var(--line);
+}
+
+.row:first-child { padding-top: 0; }
+.row:last-child { padding-bottom: 0; }
+
+.row-main {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.row-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.row-sub {
+  font-size: 12.5px;
+  color: var(--text-3);
+  line-height: 1.42;
+}
+
+.row-right {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.mono-chip {
+  font-family: var(--mono);
+  font-size: 12px;
+  background: var(--subtle);
+  color: var(--text-2);
+  padding: 2px 6px;
+  border-radius: 6px;
+  word-break: break-all;
+}
+
+/* Touch-safe >= 44px Buttons */
+.icon-btn {
+  border: 0;
+  background: var(--subtle);
+  color: var(--text-2);
+  border-radius: 12px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 8px 13px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.14s ease, transform 0.12s ease;
+}
+
+.icon-btn:active {
+  transform: scale(0.96);
+  background: #e5e8eb;
+}
+
+.link-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 44px;
+  min-width: 44px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--blue);
+  background: var(--blue-bg);
+  padding: 8px 13px;
+  border-radius: 12px;
+  white-space: nowrap;
+}
+
+.link-btn:active {
+  opacity: 0.85;
+}
+
+/* Notices / Callouts */
+.callout {
+  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.callout strong {
+  font-size: 13.5px;
+}
+
+.callout-amber { background: var(--amber-bg); color: #7c3a04; }
+.callout-blue { background: var(--blue-bg); color: #1a54a8; }
+.callout-red { background: var(--red-bg); color: #a1201d; }
+.callout-green { background: var(--green-bg); color: #05613e; }
+
+/* Filter Chips & Search */
+.filter-scroll {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.filter-scroll::-webkit-scrollbar { display: none; }
+
+.chip {
+  border: 0;
+  background: var(--card);
+  color: var(--text-2);
+  font-size: 13.5px;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 10px 15px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: var(--shadow-card);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.chip.active {
+  background: var(--text);
+  color: #ffffff;
+}
+
+.search-box {
+  width: 100%;
+  min-height: 46px;
+  border: 0;
+  background: var(--card);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  font-size: 15px; /* >= 15px reduces iOS auto-zoom annoyance */
+  color: var(--text);
+  box-shadow: var(--shadow-card);
+  outline: none;
+}
+
+.search-box::placeholder { color: var(--text-3); }
+.search-box:focus { box-shadow: 0 0 0 2px var(--blue); }
+
+/* App Items */
+.app-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.app-card {
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  padding: 15px 16px;
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.app-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.app-card-main {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.app-name-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.app-name {
+  font-size: 15.5px;
+  font-weight: 700;
+}
+
+.app-desc {
+  font-size: 13px;
+  color: var(--text-2);
+  line-height: 1.4;
+}
+
+.app-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.app-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+/* Segmented Toggle */
+.segmented {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: var(--subtle);
+  padding: 4px;
+  border-radius: 12px;
+  gap: 4px;
+  margin-bottom: 14px;
+}
+
+.seg-btn {
+  border: 0;
+  background: transparent;
+  min-height: 44px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-2);
+  padding: 8px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.seg-btn.active {
+  background: var(--card);
+  color: var(--text);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+/* Horizontal Progress / Bar Visualization */
+.bar-group {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bar-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 13.5px;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.bar-label-row strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.bar-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--subtle);
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Metric Mini Grid */
+.mini-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.mini-box {
+  background: var(--subtle);
+  border-radius: 14px;
+  padding: 13px 14px;
+  min-width: 0;
+}
+
+.mini-box-label {
+  font-size: 12px;
+  color: var(--text-2);
+  margin-bottom: 4px;
+}
+
+.mini-box-val {
+  font-size: 19px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  word-break: break-word;
+}
+
+/* Checklist */
+.check-item {
+  width: 100%;
+  min-height: 52px;
+  border: 0;
+  background: transparent;
+  padding: 13px 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.check-item + .check-item {
+  border-top: 1px solid var(--line);
+}
+
+.check-item:first-child { padding-top: 0; }
+.check-item:last-child { padding-bottom: 0; }
+
+.check-circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid #cbd2d9;
+  flex-shrink: 0;
+  margin-top: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.check-item.done .check-circle {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #ffffff;
+}
+
+.check-item.done .check-title {
+  color: var(--text-3);
+  text-decoration: line-through;
+}
+
+.check-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.check-title {
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.check-sub {
+  font-size: 12.5px;
+  color: var(--text-3);
+  line-height: 1.4;
+}
+
+/* Bottom Tab Bar */
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 520px;
+  height: calc(var(--nav-h) + env(safe-area-inset-bottom));
+  padding: 6px max(6px, env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 6px) max(6px, env(safe-area-inset-left));
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-top: 1px solid rgba(25, 31, 40, 0.08);
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  z-index: 30;
+}
+
+.nav-btn {
+  border: 0;
+  background: transparent;
+  min-height: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: var(--text-3);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 12px;
+  padding: 4px 2px;
+  transition: color 0.14s ease;
+}
+
+.nav-btn svg {
+  width: 22px;
+  height: 22px;
+}
+
+.nav-btn.active {
+  color: var(--blue);
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--nav-h) + env(safe-area-inset-bottom) + 16px);
+  transform: translateX(-50%) translateY(16px);
+  max-width: calc(100vw - 32px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: rgba(25, 31, 40, 0.94);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  z-index: 50;
+  white-space: nowrap;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+.step-num {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--subtle);
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 28px 16px;
+  color: var(--text-3);
+  font-size: 14px;
+  background: var(--card);
+  border-radius: var(--radius-lg);
+}
+
+.text-muted { color: var(--text-3); }
+.text-sm { font-size: 12.5px; }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="topbar-title-wrap">
+      <h1 class="topbar-title" id="headerTitle">수익화</h1>
+      <p class="topbar-sub" id="headerSub">hibil202.github.io · @Hibil202</p>
+    </div>
+    <span class="pill-date">2026.12.21</span>
+  </header>
+
+  <!-- 1. 홈 -->
+  <main class="view active" id="view-home">
+    <div class="kpi-grid">
+      <button type="button" class="kpi-tile" data-jump="apps">
+        <span class="kpi-label">운영 웹앱</span>
+        <span class="kpi-value">21개</span>
+        <span class="kpi-meta">한국 10·일본 8·개인 3<br>서버비 0원</span>
+      </button>
+      <button type="button" class="kpi-tile" data-jump="traffic">
+        <span class="kpi-label">GA4 실제 방문자</span>
+        <span class="kpi-value">10여 명</span>
+        <span class="kpi-meta">첫 유기 검색 1세션<br>크롤러 247명 제외</span>
+      </button>
+      <button type="button" class="kpi-tile" data-jump="revenue">
+        <span class="kpi-label">쿠팡 예상 수익</span>
+        <span class="kpi-value">₩9,011</span>
+        <span class="kpi-meta">39클릭 · 13구매<br>전환율 33.33%</span>
+      </button>
+      <button type="button" class="kpi-tile" data-jump="revenue">
+        <span class="kpi-label">블로그 · 인스타</span>
+        <span class="kpi-value">207명</span>
+        <span class="kpi-meta">블로그 6편 누적<br>인스타 게시물 2건</span>
+      </button>
+    </div>
+
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Search Console 요약</h2>
+          <p class="card-sub">12/11 ~ 12/18 · 사이트맵 212 URL</p>
+        </div>
+        <button type="button" class="icon-btn" data-jump="traffic">자세히</button>
+      </div>
+      <div class="mini-grid">
+        <div class="mini-box">
+          <div class="mini-box-label">색인 페이지</div>
+          <div class="mini-box-val">11곳</div>
+        </div>
+        <div class="mini-box">
+          <div class="mini-box-label">노출 수</div>
+          <div class="mini-box-val">101회</div>
+        </div>
+        <div class="mini-box">
+          <div class="mini-box-label">첫 클릭</div>
+          <div class="mini-box-val">7회</div>
+        </div>
+        <div class="mini-box">
+          <div class="mini-box-label">주요 유입</div>
+          <div class="mini-box-val" style="font-size:15px; line-height:24px;">/ja/picker/ 등</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">수익화 승인 현황</h2>
+      </div>
+      <div class="row-list">
+        <div class="row">
+          <div class="row-main">
+            <span class="row-title">Google 애드센스</span>
+            <span class="row-sub">12/14 검토 제출 · <span class="mono-chip">ads.txt</span> 승인됨 · $0.00</span>
+          </div>
+          <div class="row-right"><span class="badge badge-amber">준비 중</span></div>
+        </div>
+        <div class="row">
+          <div class="row-main">
+            <span class="row-title">쿠팡 파트너스</span>
+            <span class="row-sub">12/21 재검토 요청 제출 · 매출 ₩300,170</span>
+          </div>
+          <div class="row-right"><span class="badge badge-blue">검토 중</span></div>
+        </div>
+        <div class="row">
+          <div class="row-main">
+            <span class="row-title">호스팅 · 도메인</span>
+            <span class="row-sub">hibil202.github.io 단일 도메인</span>
+          </div>
+          <div class="row-right"><span class="badge badge-green">서버비 0원</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="callout callout-amber">
+      <strong>핵심 운영 원칙</strong>
+      <span>애드센스 승인 전까지 얇은 페이지·새 앱 대량 양산·도메인 분산을 금지하고, 핵심 앱 2~3개 완성도에 집중합니다.</span>
+    </div>
+  </main>
+
+  <!-- 2. 웹앱 -->
+  <section class="view" id="view-apps">
+    <div class="filter-scroll" id="appFilters">
+      <button type="button" class="chip active" data-filter="all">전체 21</button>
+      <button type="button" class="chip" data-filter="kr">한국 10</button>
+      <button type="button" class="chip" data-filter="jp">일본 8</button>
+      <button type="button" class="chip" data-filter="personal">개인용 3</button>
+    </div>
+
+    <input type="search" id="appSearch" class="search-box" placeholder="앱 이름 또는 경로 검색 (예: 복지, /ja/, 셈터)" autocomplete="off" aria-label="앱 검색">
+
+    <div class="callout callout-amber">
+      <strong>운영 규칙</strong>
+      <span>애드센스 승인 전까지 얇은 페이지·새 앱 대량 양산·도메인 분산 금지</span>
+    </div>
+
+    <div class="app-grid" id="appList"></div>
+  </section>
+
+  <!-- 3. 트래픽 -->
+  <section class="view" id="view-traffic">
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">GA4 방문자 분석</h2>
+          <p class="card-sub">12/13 ~ 12/19 · G-KHGJPR4GH3 (569424761)</p>
+        </div>
+      </div>
+
+      <div class="segmented" id="trafficToggle">
+        <button type="button" class="seg-btn active" data-mode="human">실제 사람 기준</button>
+        <button type="button" class="seg-btn" data-mode="all">크롤러 포함 전체</button>
+      </div>
+
+      <div id="trafficDisplay"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Search Console</h2>
+          <p class="card-sub">12/11 ~ 12/18 · hibil202.github.io</p>
+        </div>
+        <span class="badge badge-green">수집 중</span>
+      </div>
+      <div class="mini-grid">
+        <div class="mini-box">
+          <div class="mini-box-label">색인 완료</div>
+          <div class="mini-box-val">11곳</div>
+        </div>
+        <div class="mini-box">
+          <div class="mini-box-label">검색 노출</div>
+          <div class="mini-box-val">101회</div>
+        </div>
+        <div class="mini-box">
+          <div class="mini-box-label">첫 클릭</div>
+          <div class="mini-box-val">7회</div>
+        </div>
+        <div class="mini-box">
+          <div class="mini-box-label">사이트맵</div>
+          <div class="mini-box-val">212 URL</div>
+        </div>
+      </div>
+      <div class="callout callout-blue" style="margin-top: 14px;">
+        <strong>첫 유입 확인</strong>
+        <span><span class="mono-chip">/ja/picker/</span> 등에서 첫 클릭 7회가 발생했으며, GA4에서도 첫 유기 검색 1세션이 확인되었습니다.</span>
+      </div>
+    </section>
+  </section>
+
+  <!-- 4. 수익·채널 -->
+  <section class="view" id="view-revenue">
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">쿠팡 파트너스</h2>
+          <p class="card-sub">ID AF5140895 · 12/1 ~ 12/20 누적</p>
+        </div>
+        <span class="badge badge-blue">재검토 중</span>
+      </div>
+
+      <div class="mini-grid">
+        <div class="mini-box">
+          <div class="mini-box-label">예상 수익</div>
+          <div class="mini-box-val" style="color: var(--blue);">₩9,011</div>
+        </div>
+        <div class="mini-box">
+          <div class="mini-box-label">누적 매출</div>
+          <div class="mini-box-val">₩300,170</div>
+        </div>
+        <div class="mini-box">
+          <div class="mini-box-label">클릭 / 구매</div>
+          <div class="mini-box-val">39 / 13</div>
+        </div>
+        <div class="mini-box">
+          <div class="mini-box-label">전환율</div>
+          <div class="mini-box-val">33.33%</div>
+        </div>
+      </div>
+
+      <div style="margin-top: 16px;">
+        <div class="bar-label-row" style="margin-bottom: 6px;">
+          <span>최소 지급 기준(1만 원) 달성률</span>
+          <strong>90.1% (₩989 남음)</strong>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width: 90.1%; background: var(--blue);"></div>
+        </div>
+      </div>
+
+      <div class="callout callout-blue" style="margin-top: 14px;">
+        <strong>보고 기준 안내</strong>
+        <span>인수인계 데이터에는 일자별·품목별 상세 내역이 아직 없어 현재 누적 합계 기준으로 표기합니다. 전부 기본값 채널에서 발생했으며, 추후 리포트부터 일자·품목·금액별 상세 및 SubID별 분리 추적을 적용합니다.</span>
+      </div>
+
+      <div class="row-list" style="margin-top: 14px;">
+        <div class="row">
+          <div class="row-main">
+            <span class="row-title">등록 웹사이트</span>
+            <span class="row-sub">블로그·인스타 2곳 + 웹앱 3종</span>
+          </div>
+          <div class="row-right">5곳</div>
+        </div>
+        <div class="row row-wrap">
+          <div class="row-main" style="min-width: 170px;">
+            <span class="row-title">채널 ID (SubID)</span>
+            <span class="row-sub">기존 <span class="mono-chip">youtube01</span> 12/21 삭제 완료</span>
+          </div>
+          <div class="row-right">
+            <button type="button" class="icon-btn" data-copy="webapp01">webapp01 복사</button>
+            <button type="button" class="icon-btn" data-copy="blog0001">blog0001 복사</button>
+          </div>
+        </div>
+        <div class="row">
+          <div class="row-main">
+            <span class="row-title">승인 진행 상태</span>
+            <span class="row-sub">12/21 재검토 요청 제출 · 네이버 메일 통보 예정</span>
+          </div>
+          <div class="row-right"><span class="badge badge-blue">검토 중</span></div>
+        </div>
+        <div class="row">
+          <div class="row-main">
+            <span class="row-title">정산 규정</span>
+            <span class="row-sub">익월 25일 확정 · 다다음 달 15일 입금 · 최소 1만 원</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout callout-red" style="margin-top: 14px;">
+        <strong>주의사항</strong>
+        <span>직계가족 구매는 절대 금지됩니다.</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Google 애드센스</h2>
+          <p class="card-sub">ca-pub-6357760379773666</p>
+        </div>
+        <span class="badge badge-amber">준비 중</span>
+      </div>
+      <div class="row-list">
+        <div class="row">
+          <div class="row-main">
+            <span class="row-title">검토 제출일</span>
+            <span class="row-sub">현재 수익 $0.00</span>
+          </div>
+          <div class="row-right">2026.12.14</div>
+        </div>
+        <div class="row">
+          <div class="row-main">
+            <span class="row-title">ads.txt 상태</span>
+            <span class="row-sub">단일 도메인 인증 완료</span>
+          </div>
+          <div class="row-right"><span class="badge badge-green">승인됨</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">블로그 · 인스타그램</h2>
+      </div>
+      <div class="row-list">
+        <div class="row">
+          <div class="row-main">
+            <span class="row-title">네이버 블로그 · 휠체어 아빠네</span>
+            <span class="row-sub">총 6편 · 누적 방문 207명 (12/20 기준)</span>
+          </div>
+          <div class="row-right">
+            <a class="link-btn" href="https://blog.naver.com/wheelchair_dad" target="_blank" rel="noopener noreferrer">열기</a>
+          </div>
+        </div>
+        <div class="row">
+          <div class="row-main">
+            <span class="row-title">인스타그램 · 이지웨이</span>
+            <span class="row-sub">@easyway_note · 12/20 개설 · 게시물 2건<br>프로필 링크 연결 · 지인 추천 차단 유지 중</span>
+          </div>
+          <div class="row-right">
+            <button type="button" class="icon-btn" data-copy="@easyway_note">핸들 복사</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- 5. 일정·체크 -->
+  <section class="view" id="view-schedule">
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">등록된 자동 알림</h2>
+          <p class="card-sub">시간대 Asia/Seoul</p>
+        </div>
+        <span class="badge badge-green">2건 활성</span>
+      </div>
+      <div class="row-list">
+        <div class="row">
+          <div class="row-main">
+            <span class="row-title">애드센스·쿠팡 승인 메일 확인</span>
+            <span class="row-sub">매일 낮 자동 체크</span>
+          </div>
+          <div class="row-right"><span class="badge badge-blue">매일 낮</span></div>
+        </div>
+        <div class="row">
+          <div class="row-main">
+            <span class="row-title">주간 수익화·트래픽 리포트</span>
+            <span class="row-sub">매주 월요일 낮 자동 요약</span>
+          </div>
+          <div class="row-right"><span class="badge badge-gray">매주 월</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">승인 전 액션 · 확인 체크리스트</h2>
+          <p class="card-sub" id="checkProgressText">0 / 4 완료 (0%)</p>
+        </div>
+        <button type="button" class="icon-btn" id="resetChecks">초기화</button>
+      </div>
+
+      <div class="bar-track" style="margin-bottom: 14px; height: 8px;">
+        <div class="bar-fill" id="checkProgressBar" style="width: 0%; background: var(--green);"></div>
+      </div>
+
+      <div id="checkList"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">아이폰 홈 화면 추가 방법</h2>
+      </div>
+      <ol class="steps-list">
+        <li>
+          <span class="step-num">1</span>
+          <span>배포 패키지를 GitHub Pages의 별도 비공개/비색인 경로에 올립니다 (<code>sitemap.xml</code> 제외).</span>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <span>아이폰 <strong>Safari</strong>에서 해당 주소를 엽니다.</span>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <span>하단 <strong>공유 → 홈 화면에 추가</strong>를 누르면 <strong>수익화</strong> 아이콘이 생성됩니다.</span>
+        </li>
+      </ol>
+    </section>
+
+    <p class="text-muted text-sm" style="text-align:center; padding: 4px 8px;">
+      2026-12-21 인수인계 데이터 기준 · 민감한 개인정보 미포함 · 검색 비색인(noindex) 적용
+    </p>
+  </main>
+
+  <!-- Bottom Tab Navigation -->
+  <nav class="bottom-nav" aria-label="하단 탭 메뉴">
+    <button type="button" class="nav-btn active" data-tab="home" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 10v10a1 1 0 001 1h12a1 1 0 001-1V10"/></svg>
+      <span>홈</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="apps">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>
+      <span>웹앱</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="traffic">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M7 16v-5"/><path d="M12 16V7"/><path d="M17 16v-8"/></svg>
+      <span>트래픽</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="revenue">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.7-.9-1.7-1.5-3-1.5-1.7 0-3 .9-3 2s1.3 1.7 3 2 3 .9 3 2-1.3 2-3 2c-1.3 0-2.3-.6-3-1.5"/><path d="M12 6.5v11"/></svg>
+      <span>수익·채널</span>
+    </button>
+    <button type="button" class="nav-btn" data-tab="schedule">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4"/><path d="M8 3v4"/><path d="M3 10h18"/><path d="M9 15l2 2 4-4"/></svg>
+      <span>일정·체크</span>
+    </button>
+  </nav>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const BASE_URL = 'https://hibil202.github.io';
+
+const APPS = [
+  // 한국 10
+  { id: 'kr-welfare', group: 'kr', name: '복지계산기', path: '/welfare-calculator/', desc: '12/20 EV 옵션 추가 배포', badge: '최근 배포', badgeType: 'green' },
+  { id: 'kr-semteo', group: 'kr', name: '셈터 (Semteo)', path: 'Semteo', desc: '12/20 실업급여 근무시간 빠른 선택 칩 UI 개편 배포', badge: '최근 배포', badgeType: 'green' },
+  { id: 'kr-hook', group: 'kr', name: 'HookCraft', path: '/creator-toolkit/', desc: '크리에이터 툴킷', badge: '운영 중', badgeType: 'gray' },
+  { id: 'kr-car', group: 'kr', name: '차셈', path: '/car/', desc: '자동차 비용·계산 도구', badge: '운영 중', badgeType: 'gray' },
+  { id: 'kr-photo', group: 'kr', name: '줄여줘', path: '/photo/', desc: '이미지 압축·변환 도구', badge: '운영 중', badgeType: 'gray' },
+  { id: 'kr-pdf', group: 'kr', name: 'PDF공방', path: '/pdf/', desc: 'PDF 편집·병합·변환 도구', badge: '운영 중', badgeType: 'gray' },
+  { id: 'kr-video', group: 'kr', name: '영상공방', path: '/video/', desc: '영상 처리 도구', badge: '운영 중', badgeType: 'gray' },
+  { id: 'kr-copy', group: 'kr', name: '복붙', path: '/copy/', desc: '텍스트 복사·서식 도구', badge: '운영 중', badgeType: 'gray' },
+  { id: 'kr-picker', group: 'kr', name: '골라줘 (random-picker)', path: 'random-picker', desc: '랜덤 추첨 도구 (/drone-race/ 포함)', badge: '운영 중', badgeType: 'gray' },
+  { id: 'kr-drone', group: 'kr', name: '드론 레이스', path: '/drone-race/', desc: '골라줘 포함 미니 게임·추첨 경로', badge: '포함 앱', badgeType: 'blue' },
+  // 일본 8
+  { id: 'jp-rireki', group: 'jp', name: '이력서 랩', path: '/rireki/', desc: '일본 이력서 작성 도구', badge: '운영 중', badgeType: 'gray' },
+  { id: 'jp-furusato', group: 'jp', name: '고향세 내비', path: '/furusato/', desc: '후루사토 납세 안내 도구', badge: '운영 중', badgeType: 'gray' },
+  { id: 'jp-home', group: 'jp', name: '일본어 메인', path: '/ja/', desc: '일본어 웹앱 허브', badge: '운영 중', badgeType: 'gray' },
+  { id: 'jp-photo', group: 'jp', name: '일본어 줄여줘', path: '/ja/photo/', desc: '이미지 압축·변환 (JP)', badge: '운영 중', badgeType: 'gray' },
+  { id: 'jp-pdf', group: 'jp', name: '일본어 PDF공방', path: '/ja/pdf/', desc: 'PDF 도구 (JP)', badge: '운영 중', badgeType: 'gray' },
+  { id: 'jp-video', group: 'jp', name: '일본어 영상공방', path: '/ja/video/', desc: '영상 도구 (JP)', badge: '운영 중', badgeType: 'gray' },
+  { id: 'jp-picker', group: 'jp', name: '일본어 골라줘', path: '/ja/picker/', desc: '서치콘솔 첫 클릭 발생 주요 페이지', badge: '유입 확인', badgeType: 'blue' },
+  { id: 'jp-chintai', group: 'jp', name: '임대료·주거 도구', path: '/chintai/', desc: '일본 임대·주거 계산 도구', badge: '운영 중', badgeType: 'gray' },
+  // 개인용 3
+  { id: 'me-ttalkkak', group: 'personal', name: '딸깍 (ttalkkak)', path: 'ttalkkak', desc: '개인용 자동화·유틸리티', badge: '개인용', badgeType: 'amber' },
+  { id: 'me-board', group: 'personal', name: '현황판 (live-board)', path: 'live-board', desc: '개인용 상태 대시보드', badge: '개인용', badgeType: 'amber' },
+  { id: 'me-donggong', group: 'personal', name: '돈공책 (donggong-app)', path: 'donggong-app', desc: '개인용 가계·정산 노트', badge: '개인용', badgeType: 'amber' }
+];
+
+const CHECKLIST_ITEMS = [
+  { id: 'c1', tag: '추천 액션', tagType: 'green', title: '핵심 페이지 2~3개 콘텐츠 보강', sub: '/ja/picker/, 복지계산기, 셈터 사용법·FAQ·내부 링크 보강' },
+  { id: 'c2', tag: '추천 액션', tagType: 'green', title: '쿠팡 링크 SubID 분리 적용', sub: '앞으로의 링크에 webapp01 · blog0001 구분 적용' },
+  { id: 'c3', tag: '확인 필요', tagType: 'amber', title: '네이버 메일 직접 확인 또는 Gmail 자동 전달', sub: '수동 확인 필요 · 쿠팡 재검토 결과 수신 채널' },
+  { id: 'c4', tag: '연동 한계', tagType: 'amber', title: 'GA4·서치콘솔·쿠팡 일자/품목별 상세 조회', sub: '현재 인수인계 데이터는 누적 합계 기준만 포함' }
+];
+
+const TAB_TITLES = {
+  home: ['수익화', 'hibil202.github.io · @Hibil202'],
+  apps: ['웹앱 포트폴리오', '한국 10 · 일본 8 · 개인용 3 (총 21개)'],
+  traffic: ['트래픽 · SEO', 'GA4 실제 사람 기준 및 Search Console'],
+  revenue: ['수익 · 채널', '쿠팡 파트너스 · 애드센스 · 블로그 · 인스타'],
+  schedule: ['일정 · 체크', '자동 알림 2건 및 승인 전 할 일']
+};
+
+let currentFilter = 'all';
+let currentSearch = '';
+let currentTrafficMode = 'human';
+let checkedState = loadCheckedState();
+let toastTimer = null;
+
+function escHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function loadCheckedState() {
+  try {
+    const raw = localStorage.getItem('suik_checks_v1');
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function saveCheckedState() {
+  try {
+    localStorage.setItem('suik_checks_v1', JSON.stringify(checkedState));
+  } catch (e) {}
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 1900);
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.top = '0';
+  ta.style.left = '-9999px';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  try {
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand('copy');
+    showToast(ok ? '복사됨: ' + text : '복사할 수 없습니다');
+  } catch (e) {
+    showToast('복사할 수 없습니다');
+  } finally {
+    document.body.removeChild(ta);
+  }
+}
+
+function copyText(text) {
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function' && window.isSecureContext) {
+    navigator.clipboard.writeText(text)
+      .then(() => showToast('복사됨: ' + text))
+      .catch(() => fallbackCopy(text));
+  } else {
+    fallbackCopy(text);
+  }
+}
+
+function switchTab(tab) {
+  if (!TAB_TITLES[tab]) return;
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  const target = document.getElementById('view-' + tab);
+  if (target) target.classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    const isActive = b.dataset.tab === tab;
+    b.classList.toggle('active', isActive);
+    if (isActive) {
+      b.setAttribute('aria-current', 'page');
+    } else {
+      b.removeAttribute('aria-current');
+    }
+  });
+  const [title, sub] = TAB_TITLES[tab];
+  document.getElementById('headerTitle').textContent = title;
+  document.getElementById('headerSub').textContent = sub;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function groupLabel(g) {
+  if (g === 'kr') return '한국';
+  if (g === 'jp') return '일본';
+  return '개인용';
+}
+
+function renderApps() {
+  const container = document.getElementById('appList');
+  const q = currentSearch.trim().toLowerCase();
+  const filtered = APPS.filter(app => {
+    if (currentFilter !== 'all' && app.group !== currentFilter) return false;
+    if (!q) return true;
+    return (
+      app.name.toLowerCase().includes(q) ||
+      app.path.toLowerCase().includes(q) ||
+      app.desc.toLowerCase().includes(q)
+    );
+  });
+
+  if (!filtered.length) {
+    container.innerHTML = '<div class="empty-state">검색 조건에 맞는 웹앱이 없습니다.</div>';
+    return;
+  }
+
+  container.innerHTML = filtered.map(app => {
+    const isUrlPath = app.path.startsWith('/');
+    const fullUrl = isUrlPath ? BASE_URL + app.path : '';
+    const copyVal = isUrlPath ? fullUrl : app.path;
+    return `
+      <div class="app-card">
+        <div class="app-card-top">
+          <div class="app-card-main">
+            <div class="app-name-row">
+              <span class="app-name">${escHtml(app.name)}</span>
+              <span class="badge badge-${escHtml(app.badgeType)}">${escHtml(app.badge)}</span>
+            </div>
+            <div class="app-desc">${escHtml(app.desc)}</div>
+          </div>
+          <span class="badge badge-gray">${escHtml(groupLabel(app.group))}</span>
+        </div>
+        <div class="app-card-bottom">
+          <span class="mono-chip">${escHtml(app.path)}</span>
+          <div class="app-actions">
+            ${isUrlPath ? `<a class="link-btn" href="${escHtml(fullUrl)}" target="_blank" rel="noopener noreferrer">열기</a>` : ''}
+            <button type="button" class="icon-btn" data-copy="${escHtml(copyVal)}">${isUrlPath ? 'URL 복사' : '이름 복사'}</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function renderTraffic() {
+  const container = document.getElementById('trafficDisplay');
+  if (currentTrafficMode === 'human') {
+    container.innerHTML = `
+      <div class="mini-grid" style="margin-bottom: 16px;">
+        <div class="mini-box">
+          <div class="mini-box-label">실제 사람 방문자</div>
+          <div class="mini-box-val" style="color: var(--green);">10여 명</div>
+        </div>
+        <div class="mini-box">
+          <div class="mini-box-label">첫 유기 검색</div>
+          <div class="mini-box-val">1세션</div>
+        </div>
+      </div>
+      <div class="bar-group">
+        <div class="bar-row">
+          <div class="bar-label-row">
+            <span>서울·대전·수원 등 실제 방문</span>
+            <strong style="color: var(--green);">10여 명</strong>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width: 100%; background: var(--green);"></div>
+          </div>
+        </div>
+      </div>
+      <div class="callout callout-green" style="margin-top: 14px;">
+        <strong>크롤러 필터링 적용</strong>
+        <span>전체 활성 269명 중 인천 크롤러 247명을 제외하고, 실제 사람 방문자 기준으로 집계했습니다.</span>
+      </div>
+    `;
+  } else {
+    container.innerHTML = `
+      <div class="mini-grid" style="margin-bottom: 16px;">
+        <div class="mini-box">
+          <div class="mini-box-label">전체 활성 사용자</div>
+          <div class="mini-box-val">269명</div>
+        </div>
+        <div class="mini-box">
+          <div class="mini-box-label">인천 크롤러 (제외)</div>
+          <div class="mini-box-val" style="color: var(--text-3);">247명</div>
+        </div>
+      </div>
+      <div class="bar-group">
+        <div class="bar-row">
+          <div class="bar-label-row">
+            <span>인천 크롤러 (제외 대상)</span>
+            <strong>247명 (91.8%)</strong>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width: 91.8%; background: var(--bar-muted);"></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label-row">
+            <span>실제 사람 방문자 (서울·대전·수원 등)</span>
+            <strong style="color: var(--green);">10여 명</strong>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width: 4.5%; min-width: 14px; background: var(--green);"></div>
+          </div>
+        </div>
+      </div>
+      <div class="callout callout-amber" style="margin-top: 14px;">
+        <strong>주의</strong>
+        <span>전체 활성 269명의 대부분(91.8%)이 인천 크롤러이므로, 의사결정은 실제 사람 기준(10여 명 + 첫 유기 검색 1세션)으로 판단해야 합니다.</span>
+      </div>
+    `;
+  }
+}
+
+function renderChecklist() {
+  const container = document.getElementById('checkList');
+  const total = CHECKLIST_ITEMS.length;
+  const doneCount = CHECKLIST_ITEMS.filter(item => !!checkedState[item.id]).length;
+  const pct = total ? Math.round((doneCount / total) * 100) : 0;
+
+  document.getElementById('checkProgressText').textContent = `${doneCount} / ${total} 완료 (${pct}%)`;
+  document.getElementById('checkProgressBar').style.width = `${pct}%`;
+
+  container.innerHTML = CHECKLIST_ITEMS.map(item => {
+    const done = !!checkedState[item.id];
+    return `
+      <button type="button" class="check-item ${done ? 'done' : ''}" data-check="${escHtml(item.id)}" aria-pressed="${done}">
+        <span class="check-circle">${done ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>' : ''}</span>
+        <div class="check-main">
+          <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
+            <span class="check-title">${escHtml(item.title)}</span>
+            <span class="badge badge-${escHtml(item.tagType)}">${escHtml(item.tag)}</span>
+          </div>
+          <span class="check-sub">${escHtml(item.sub)}</span>
+        </div>
+      </button>
+    `;
+  }).join('');
+}
+
+// Event delegation
+document.addEventListener('click', (e) => {
+  const navBtn = e.target.closest('.nav-btn');
+  if (navBtn && navBtn.dataset.tab) {
+    switchTab(navBtn.dataset.tab);
+    return;
+  }
+
+  const jumpBtn = e.target.closest('[data-jump]');
+  if (jumpBtn && jumpBtn.dataset.jump) {
+    switchTab(jumpBtn.dataset.jump);
+    return;
+  }
+
+  const filterBtn = e.target.closest('#appFilters .chip');
+  if (filterBtn && filterBtn.dataset.filter) {
+    currentFilter = filterBtn.dataset.filter;
+    document.querySelectorAll('#appFilters .chip').forEach(c => c.classList.remove('active'));
+    filterBtn.classList.add('active');
+    renderApps();
+    return;
+  }
+
+  const segBtn = e.target.closest('#trafficToggle .seg-btn');
+  if (segBtn && segBtn.dataset.mode) {
+    currentTrafficMode = segBtn.dataset.mode;
+    document.querySelectorAll('#trafficToggle .seg-btn').forEach(b => b.classList.remove('active'));
+    segBtn.classList.add('active');
+    renderTraffic();
+    return;
+  }
+
+  const copyBtn = e.target.closest('[data-copy]');
+  if (copyBtn && copyBtn.dataset.copy) {
+    copyText(copyBtn.dataset.copy);
+    return;
+  }
+
+  const checkBtn = e.target.closest('[data-check]');
+  if (checkBtn && checkBtn.dataset.check) {
+    const id = checkBtn.dataset.check;
+    checkedState[id] = !checkedState[id];
+    saveCheckedState();
+    renderChecklist();
+    return;
+  }
+});
+
+document.getElementById('appSearch').addEventListener('input', (e) => {
+  currentSearch = e.target.value;
+  renderApps();
+});
+
+document.getElementById('resetChecks').addEventListener('click', () => {
+  checkedState = {};
+  saveCheckedState();
+  renderChecklist();
+  showToast('체크리스트를 초기화했습니다');
+});
+
+// Initial render
+renderApps();
+renderTraffic();
+renderChecklist();
+</script>
+</body>
+</html>

@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="책나래" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#101012" media="(prefers-color-scheme: dark)" />
+  <title>책나래</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <style>
+    :root {
+      --bg: #F2F4F6;
+      --surface: #FFFFFF;
+      --surface-soft: #F9FAFB;
+      --border: #E5E8EB;
+      --border-light: #F2F4F6;
+      --text: #191F28;
+      --text-secondary: #4E5968;
+      --text-muted: #8B95A1;
+      --blue: #3182F6;
+      --blue-soft: #E8F3FF;
+      --blue-dark: #1B64DA;
+      --amber: #E5850B;
+      --amber-soft: #FFF4E6;
+      --green: #03B26C;
+      --green-soft: #E6F9F0;
+      --red: #F04452;
+      --red-soft: #FFEBEE;
+      --purple: #7048E8;
+      --purple-soft: #F3F0FF;
+      --gray-pill: #F2F4F6;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --shadow-sm: 0 2px 10px rgba(25, 31, 40, 0.04);
+      --shadow-md: 0 6px 24px rgba(25, 31, 40, 0.08);
+      --tab-height: 64px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", "Noto Sans KR", "Inter", system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.45;
+      overflow-x: clip;
+    }
+
+    .app-shell {
+      overflow-x: clip;
+      max-width: 480px;
+      min-height: 100vh;
+      margin: 0 auto;
+      background-color: var(--bg);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: calc(var(--tab-height) + env(safe-area-inset-bottom) + 20px);
+    }
+
+    @media (min-width: 520px) {
+      body {
+        background-color: #E8ECEF;
+      }
+      .app-shell {
+        box-shadow: 0 0 40px rgba(25, 31, 40, 0.08);
+      }
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: saturate(180%) blur(14px);
+      -webkit-backdrop-filter: saturate(180%) blur(14px);
+      border-bottom: 1px solid rgba(229, 232, 235, 0.7);
+      padding: calc(12px + env(safe-area-inset-top)) 20px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .app-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #3182F6 0%, #5B9DF9 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(49, 130, 246, 0.25);
+    }
+
+    .app-title-wrap {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .app-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .app-subtitle {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .header-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 44px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background: var(--gray-pill);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .header-link-btn:active {
+      background: #E5E8EB;
+      transform: scale(0.97);
+    }
+
+    /* Main Content */
+    .main-content {
+      padding: 16px 16px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Notice Banner */
+    .helper-banner {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--blue-soft);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      font-size: 12.5px;
+      color: #1B64DA;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .helper-banner svg {
+      flex-shrink: 0;
+      color: var(--blue);
+    }
+
+    /* KPI Summary Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(229, 232, 235, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      font-family: inherit;
+      transition: transform 0.12s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+
+    .kpi-card:active {
+      transform: scale(0.975);
+      background: var(--surface-soft);
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    .kpi-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .kpi-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .kpi-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: 3px;
+    }
+
+    .kpi-value {
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .kpi-unit {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .kpi-meta {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .kpi-card.dday-card .kpi-value {
+      color: var(--blue);
+    }
+
+    /* Section Headers */
+    .section-block {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 4px 0;
+    }
+
+    .section-title-group {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .section-count {
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .count-blue { background: var(--blue-soft); color: var(--blue); }
+    .count-amber { background: var(--amber-soft); color: var(--amber); }
+    .count-green { background: var(--green-soft); color: var(--green); }
+    .count-purple { background: var(--purple-soft); color: var(--purple); }
+
+    .section-more-btn {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      min-height: 44px;
+      padding: 0 8px;
+    }
+
+    .section-more-btn:active {
+      color: var(--text);
+    }
+
+    /* Library Card */
+    .lib-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(229, 232, 235, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .lib-name-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .lib-name-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .lib-name {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-blue { background: var(--blue-soft); color: var(--blue); }
+    .badge-amber { background: var(--amber-soft); color: var(--amber); }
+    .badge-green { background: var(--green-soft); color: var(--green); }
+    .badge-red { background: var(--red-soft); color: var(--red); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); }
+    .badge-gray { background: var(--gray-pill); color: var(--text-secondary); }
+
+    .book-info-box {
+      background: var(--surface-soft);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .book-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .book-vols {
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-weight: 500;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 12px;
+      font-size: 12.5px;
+      color: var(--text-secondary);
+    }
+
+    .meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .meta-item strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Limit Progress Bar */
+    .limit-box {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .limit-labels {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+
+    .limit-title {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .limit-numbers {
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
+    .limit-numbers .remain-highlight {
+      color: var(--blue);
+    }
+
+    .limit-numbers .remain-full {
+      color: var(--red);
+    }
+
+    .limit-numbers .remain-empty {
+      color: var(--green);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #EDF0F3;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .fill-blue { background: var(--blue); }
+    .fill-amber { background: #F59F00; }
+    .fill-red { background: var(--red); }
+    .fill-green { background: var(--green); }
+
+    /* One-click Action Button */
+    .action-row {
+      display: flex;
+      gap: 8px;
+      padding-top: 2px;
+    }
+
+    .copy-btn {
+      flex: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 46px;
+      padding: 12px 14px;
+      border: none;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, background 0.15s ease, color 0.15s ease;
+    }
+
+    .copy-btn:active {
+      transform: scale(0.98);
+    }
+
+    .copy-btn-primary {
+      background: var(--blue);
+      color: #FFFFFF;
+    }
+
+    .copy-btn-primary:active {
+      background: var(--blue-dark);
+    }
+
+    .copy-btn-soft {
+      background: var(--blue-soft);
+      color: var(--blue);
+    }
+
+    .copy-btn-amber {
+      background: var(--amber-soft);
+      color: #C76F00;
+    }
+
+    .copy-btn-green {
+      background: var(--green-soft);
+      color: #028A54;
+    }
+
+    .copy-btn-purple {
+      background: var(--purple-soft);
+      color: var(--purple);
+    }
+
+    .copy-btn.copied {
+      background: var(--green) !important;
+      color: #FFFFFF !important;
+    }
+
+    /* Quick Return D-day Strip */
+    .dday-strip {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 15px 18px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(229, 232, 235, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .dday-strip-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .dday-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      background: var(--surface-soft);
+      border-radius: var(--radius-sm);
+    }
+
+    .dday-row-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .dday-lib {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .dday-date {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .dday-pill {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    /* Wishlist & Principles */
+    .principle-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(229, 232, 235, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .chip-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .series-chip {
+      padding: 6px 11px;
+      background: var(--gray-pill);
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .rule-note {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      background: var(--surface-soft);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      line-height: 1.45;
+    }
+
+    /* External Links Card */
+    .links-card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(229, 232, 235, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .links-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .link-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .ext-link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      min-height: 46px;
+      padding: 11px 10px;
+      border-radius: var(--radius-sm);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .ext-link-btn:active {
+      background: #E5E8EB;
+      transform: scale(0.98);
+    }
+
+    /* Empty / Privacy Footer */
+    .footer-note {
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      padding: 6px 12px 10px;
+      line-height: 1.5;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: saturate(180%) blur(16px);
+      -webkit-backdrop-filter: saturate(180%) blur(16px);
+      border-top: 1px solid rgba(229, 232, 235, 0.85);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      z-index: 50;
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 50px;
+      padding: 6px 2px;
+      border-radius: 12px;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 0.15s ease, transform 0.1s ease;
+      position: relative;
+    }
+
+    .nav-item:active {
+      transform: scale(0.94);
+    }
+
+    .nav-item.active {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .nav-item.active svg {
+      color: var(--blue);
+    }
+
+    .nav-badge {
+      position: absolute;
+      top: 2px;
+      right: calc(50% - 20px);
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--blue);
+      color: #FFFFFF;
+      font-size: 9.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .nav-badge.amber { background: #F59F00; }
+    .nav-badge.green { background: var(--green); }
+    .nav-badge.purple { background: var(--purple); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(var(--tab-height) + env(safe-area-inset-bottom) + 16px);
+      transform: translateX(-50%) translateY(20px);
+      max-width: min(92vw, 440px);
+      width: calc(100% - 32px);
+      background: rgba(25, 31, 40, 0.94);
+      backdrop-filter: blur(8px);
+      color: #FFFFFF;
+      padding: 13px 16px;
+      border-radius: 16px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--green);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .toast-body {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .toast-title {
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .toast-desc {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.78);
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    /* Recent Copy Pill */
+    .recent-copy-card {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      border: 1px dashed #CBD2D9;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .recent-copy-card.visible {
+      display: flex;
+    }
+
+    .recent-copy-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    .recent-copy-text {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+
+    .re-copy-link {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      min-height: 44px;
+      padding: 0 8px;
+      display: inline-flex;
+      align-items: center;
+    }
+    .re-copy-link:active { color: var(--text); }
+
+    /* Automatic Dark Mode (Toss / Apple style) */
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #101012;
+        --surface: #1C1C1E;
+        --surface-soft: #2C2C2E;
+        --border: #38383A;
+        --border-light: #2C2C2E;
+        --text: #F2F4F6;
+        --text-secondary: #AEAEB2;
+        --text-muted: #8E8E93;
+        --blue: #4C9AFF;
+        --blue-soft: rgba(49, 130, 246, 0.20);
+        --blue-dark: #2B7CE9;
+        --amber: #FFB340;
+        --amber-soft: rgba(255, 179, 64, 0.18);
+        --green: #2AD39A;
+        --green-soft: rgba(42, 211, 154, 0.18);
+        --red: #FF6961;
+        --red-soft: rgba(255, 105, 97, 0.18);
+        --purple: #A78BFA;
+        --purple-soft: rgba(167, 139, 250, 0.18);
+        --gray-pill: #2C2C2E;
+        --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.35);
+        --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.52);
+      }
+
+      body {
+        background-color: #101012;
+      }
+
+      @media (min-width: 520px) {
+        body {
+          background-color: #09090B;
+        }
+        .app-shell {
+          box-shadow: 0 0 40px rgba(0, 0, 0, 0.65);
+        }
+      }
+
+      .app-header {
+        background: rgba(28, 28, 30, 0.88);
+        border-bottom-color: rgba(255, 255, 255, 0.08);
+      }
+
+      .header-link-btn:active,
+      .ext-link-btn:active {
+        background: #3A3A3C;
+      }
+
+      .helper-banner {
+        color: #82BAFF;
+      }
+
+      .kpi-card,
+      .lib-card,
+      .dday-strip,
+      .principle-card,
+      .links-card {
+        border-color: rgba(255, 255, 255, 0.07);
+      }
+
+      .kpi-card:active {
+        background: #252528;
+      }
+
+      .progress-track {
+        background: #333336;
+      }
+
+      .copy-btn-primary {
+        background: #3182F6;
+        color: #FFFFFF;
+      }
+
+      .copy-btn-amber {
+        color: #FFC062;
+      }
+
+      .copy-btn-green {
+        color: #3BE0A8;
+      }
+
+      .copy-btn-purple {
+        color: #BBA5FD;
+      }
+
+      .copy-btn.copied {
+        background: #03B26C !important;
+        color: #FFFFFF !important;
+      }
+
+      .ext-link-btn {
+        border-color: #3A3A3C;
+      }
+
+      .bottom-nav {
+        background: rgba(28, 28, 30, 0.90);
+        border-top-color: rgba(255, 255, 255, 0.09);
+      }
+
+      .toast {
+        background: rgba(44, 44, 46, 0.96);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+      }
+
+      .toast-desc {
+        color: rgba(242, 244, 246, 0.80);
+      }
+
+      .recent-copy-card {
+        border-color: #48484A;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <div class="app-logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+        </div>
+        <div class="app-title-wrap">
+          <span class="app-title">책나래</span>
+          <span class="app-subtitle" id="headerDateText">2026.12.18 기준 · 오늘 계산</span>
+        </div>
+      </div>
+      <a class="header-link-btn" href="https://cn.nld.go.kr" target="_blank" rel="noopener noreferrer">
+        공식 사이트
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <line x1="10" y1="14" x2="21" y2="3"></line>
+        </svg>
+      </a>
+    </header>
+
+    <!-- Dynamic Main Area -->
+    <main class="main-content" id="mainContent"></main>
+
+    <!-- Sticky Bottom Tab Bar -->
+    <nav class="bottom-nav" aria-label="상태별 이동">
+      <button class="nav-item active" data-tab="all" type="button">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+        </svg>
+        <span>전체</span>
+      </button>
+      <button class="nav-item" data-tab="borrowed" type="button">
+        <span class="nav-badge" id="badgeBorrowed">18</span>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+          <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+        </svg>
+        <span>대출 중</span>
+      </button>
+      <button class="nav-item" data-tab="pending" type="button">
+        <span class="nav-badge amber" id="badgePending">11</span>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <polyline points="12 7 12 12 15.5 14"></polyline>
+        </svg>
+        <span>승인 대기</span>
+      </button>
+      <button class="nav-item" data-tab="completed" type="button">
+        <span class="nav-badge green" id="badgeCompleted">3</span>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+        <span>빈 한도</span>
+      </button>
+      <button class="nav-item" data-tab="wishlist" type="button">
+        <span class="nav-badge purple" id="badgeWishlist">2</span>
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <span>다음 책</span>
+      </button>
+    </nav>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <span class="toast-icon" aria-hidden="true">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+      </span>
+      <div class="toast-body">
+        <div class="toast-title" id="toastTitle">명령문 복사됨</div>
+        <div class="toast-desc" id="toastDesc">채팅창에 붙여 넣어 바로 실행하세요.</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 기준 데이터 (2026-12-18 확인 기준, 개인정보 제외)
+    const LAST_CHECKED = '2026-12-18';
+
+    const BORROWED_ITEMS = [
+      {
+        id: 'hanbat',
+        library: '한밭도서관',
+        series: '마법천자문',
+        count: 8,
+        volumes: '50·51·52·54~57·59권',
+        dueDate: '2027-01-09',
+        limit: 10,
+        used: 8,
+        days: 30,
+        note: '월요일 휴관',
+        command: '책나래 한밭도서관 마법천자문 8권 반납신청 진행해 줘'
+      },
+      {
+        id: 'guam',
+        library: '구암도서관',
+        series: '마법천자문',
+        count: 10,
+        volumes: '60~69권',
+        dueDate: '2027-01-14',
+        limit: 10,
+        used: 10,
+        days: 30,
+        note: '',
+        command: '책나래 구암도서관 마법천자문 10권 반납신청 진행해 줘'
+      }
+    ];
+
+    const PENDING_ITEMS = [
+      {
+        id: 'jayang',
+        library: '자양도서관',
+        series: '슈뻘맨의 숨은 과학 찾기',
+        count: 5,
+        volumes: '1~5권',
+        appliedDate: '12/18 신청',
+        limit: 5,
+        used: 5,
+        days: 28,
+        command: '책나래 자양도서관 슈뻘맨의 숨은 과학 찾기 1~5권 승인·배송 상태 확인해 줘'
+      },
+      {
+        id: 'gao',
+        library: '가오도서관',
+        series: '타키 포오 얼렁뚱땅 상식스쿨',
+        count: 6,
+        volumes: '3·4·5·6·7·10권',
+        appliedDate: '12/18 신청',
+        limit: 10,
+        used: 6,
+        days: 30,
+        command: '책나래 가오도서관 타키 포오 얼렁뚱땅 상식스쿨 6권(3·4·5·6·7·10권) 승인·배송 상태 확인해 줘'
+      }
+    ];
+
+    const COMPLETED_ITEMS = [
+      {
+        id: 'gujeuk',
+        library: '구즉도서관',
+        series: '마법천자문',
+        count: 9,
+        statusLabel: '12/17 반납완료',
+        badgeType: 'green',
+        command: '책나래 구즉도서관 빈 한도로 몰아신청할 수 있는 마법천자문·슈뻘맨·타키 포오·흔한 남매 권수 찾아줘'
+      },
+      {
+        id: 'ansan',
+        library: '안산도서관',
+        series: '멍냥연구소',
+        count: 10,
+        statusLabel: '12/10 반납완료',
+        badgeType: 'green',
+        command: '책나래 안산도서관 빈 한도로 몰아신청할 수 있는 마법천자문·슈뻘맨·타키 포오·흔한 남매 권수 찾아줘'
+      },
+      {
+        id: 'songchon',
+        library: '송촌도서관',
+        series: '쿠키런 어드벤처',
+        count: 10,
+        statusLabel: '12/18 발송 전 전량 취소 완료',
+        badgeType: 'gray',
+        command: '책나래 송촌도서관 빈 한도로 몰아신청할 수 있는 마법천자문·슈뻘맨·타키 포오·흔한 남매 권수 찾아줘'
+      }
+    ];
+
+    const WISHLIST_ITEMS = [
+      {
+        id: 'wish-shu',
+        series: '슈뻘맨의 숨은 과학 찾기',
+        missing: '6~8권',
+        countLabel: '남은 3권',
+        reason: '자양도서관 1~5권 신청 후 남은 권수',
+        command: '책나래에서 슈뻘맨의 숨은 과학 찾기 6~8권을 한 도서관에 몰아서 신청할 수 있는 곳 찾아줘'
+      },
+      {
+        id: 'wish-taki',
+        series: '타키 포오 얼렁뚱땅 상식스쿨',
+        missing: '1·2·8·9권',
+        countLabel: '남은 4권',
+        reason: '가오도서관 3~7·10권 신청 후 남은 권수',
+        command: '책나래에서 타키 포오 얼렁뚱땅 상식스쿨 1·2·8·9권을 한 도서관에 몰아서 신청할 수 있는 곳 찾아줘'
+      }
+    ];
+
+    const PREFERRED_SERIES = ['마법천자문', '슈뻘맨의 숨은 과학 찾기', '타키 포오', '흔한 남매'];
+
+    const COMBINED_WISH_COMMAND = '책나래 빈 한도 도서관(구즉·안산·송촌) 기준으로 슈뻘맨의 숨은 과학 찾기 6~8권, 타키 포오 얼렁뚱땅 상식스쿨 1·2·8·9권 한 곳에 몰아신청 가능한 곳 확인해 줘';
+
+    const state = {
+      activeTab: 'all',
+      lastCopied: '',
+      toastTimer: null,
+      copiedBtnId: null,
+      copiedBtnTimer: null
+    };
+
+    // 한국 표준시(Asia/Seoul) 기준 오늘 연·월·일 추출 (iOS Safari 호환 formatToParts)
+    function getTodayKSTParts() {
+      const parts = new Intl.DateTimeFormat('en-US', {
+        timeZone: 'Asia/Seoul',
+        year: 'numeric',
+        month: 'numeric',
+        day: 'numeric'
+      }).formatToParts(new Date());
+      const map = {};
+      parts.forEach((p) => { map[p.type] = Number(p.value); });
+      return { y: map.year, m: map.month, d: map.day };
+    }
+
+    function getTodayKSTMidnight() {
+      const { y, m, d } = getTodayKSTParts();
+      return new Date(y, m - 1, d);
+    }
+
+    function calcDday(isoStr) {
+      const today = getTodayKSTParts();
+      const [ty, tm, td] = isoStr.split('-').map(Number);
+      const todayUtc = Date.UTC(today.y, today.m - 1, today.d);
+      const targetUtc = Date.UTC(ty, tm - 1, td);
+      return Math.round((targetUtc - todayUtc) / 86400000);
+    }
+
+    function formatDday(days) {
+      if (days > 0) return `D-${days}`;
+      if (days === 0) return 'D-Day';
+      return `D+${Math.abs(days)}`;
+    }
+
+    function formatTodayLabel() {
+      const t = getTodayKSTMidnight();
+      const mm = String(t.getMonth() + 1).padStart(2, '0');
+      const dd = String(t.getDate()).padStart(2, '0');
+      return `${t.getFullYear()}.${mm}.${dd}`;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Clipboard copy with iOS Safari safe textarea + setSelectionRange + execCommand('copy') fallback
+    function copyText(text, btnId) {
+      const done = (ok) => {
+        state.lastCopied = text;
+        if (btnId) {
+          state.copiedBtnId = ok ? btnId : null;
+          clearTimeout(state.copiedBtnTimer);
+          render();
+          if (ok) {
+            state.copiedBtnTimer = setTimeout(() => {
+              state.copiedBtnId = null;
+              render();
+            }, 1800);
+          }
+        } else {
+          renderRecentCopy();
+        }
+        if (ok) {
+          showToast('채팅 명령문 복사 완료', text);
+        } else {
+          showToast('자동 복사가 제한됨', '상단 [방금 복사한 명령문]을 길게 눌러 복사하세요.');
+        }
+      };
+
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+        navigator.clipboard.writeText(text).then(() => done(true)).catch(() => {
+          done(fallbackCopy(text));
+        });
+      } else {
+        done(fallbackCopy(text));
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.contentEditable = 'true';
+      ta.readOnly = false;
+      ta.setAttribute('aria-hidden', 'true');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '-9999px';
+      ta.style.width = '2em';
+      ta.style.height = '2em';
+      ta.style.padding = '0';
+      ta.style.border = 'none';
+      ta.style.outline = 'none';
+      ta.style.boxShadow = 'none';
+      ta.style.background = 'transparent';
+      ta.style.fontSize = '16px';
+      document.body.appendChild(ta);
+
+      let copied = false;
+      try {
+        const range = document.createRange();
+        range.selectNodeContents(ta);
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        ta.focus({ preventScroll: true });
+        ta.setSelectionRange(0, text.length);
+        copied = document.execCommand('copy');
+        selection.removeAllRanges();
+      } catch (e) {
+        copied = false;
+      } finally {
+        document.body.removeChild(ta);
+      }
+      return copied;
+    }
+
+    function showToast(title, desc) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastTitle').textContent = title;
+      document.getElementById('toastDesc').textContent = desc;
+      toast.classList.add('show');
+      clearTimeout(state.toastTimer);
+      state.toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2800);
+    }
+
+    function copyIconSvg(isCopied) {
+      if (isCopied) {
+        return `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+      }
+      return `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`;
+    }
+
+    function renderLimitBar(used, limit, days, statusType) {
+      const remain = Math.max(0, limit - used);
+      const pct = limit > 0 ? Math.min(100, Math.round((used / limit) * 100)) : 0;
+      let fillClass = 'fill-blue';
+      let remainClass = 'remain-highlight';
+      let remainText = `남은 한도 ${remain}권`;
+
+      if (statusType === 'empty') {
+        fillClass = 'fill-green';
+        remainClass = 'remain-empty';
+        remainText = '한도 비어 있음';
+      } else if (remain === 0) {
+        fillClass = 'fill-red';
+        remainClass = 'remain-full';
+        remainText = '한도 꽉 참 (0권)';
+      } else if (statusType === 'pending') {
+        fillClass = 'fill-amber';
+      }
+
+      const periodLabel = days ? ` · ${days}일` : '';
+      const countLabel = statusType === 'empty'
+        ? '재신청 가능'
+        : `${used} / ${limit}권${periodLabel}`;
+
+      return `
+        <div class="limit-box">
+          <div class="limit-labels">
+            <span class="limit-title">대출 한도 (${escapeHtml(countLabel)})</span>
+            <span class="limit-numbers"><span class="${remainClass}">${remainText}</span></span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuenow="${statusType === 'empty' ? 0 : pct}" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-fill ${fillClass}" style="width: ${statusType === 'empty' ? 0 : pct}%;"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBorrowedCard(item) {
+      const days = calcDday(item.dueDate);
+      const ddayStr = formatDday(days);
+      const badgeClass = days <= 7 ? 'badge-red' : 'badge-blue';
+      const btnId = `btn-${item.id}`;
+      const isCopied = state.copiedBtnId === btnId;
+
+      return `
+        <article class="lib-card">
+          <div class="card-head">
+            <div class="lib-name-wrap">
+              <div class="lib-name-row">
+                <h3 class="lib-name">${escapeHtml(item.library)}</h3>
+                ${item.note ? `<span class="badge badge-gray">${escapeHtml(item.note)}</span>` : ''}
+              </div>
+              <div class="meta-row">
+                <span class="meta-item">반납예정 <strong>${escapeHtml(item.dueDate)}</strong></span>
+              </div>
+            </div>
+            <span class="badge ${badgeClass}">${ddayStr}</span>
+          </div>
+
+          <div class="book-info-box">
+            <div class="book-title">『${escapeHtml(item.series)}』 ${item.count}권</div>
+            <div class="book-vols">${escapeHtml(item.volumes)}</div>
+          </div>
+
+          ${renderLimitBar(item.used, item.limit, item.days, 'borrowed')}
+
+          <div class="action-row">
+            <button type="button" class="copy-btn copy-btn-soft ${isCopied ? 'copied' : ''}" data-copy="${escapeHtml(item.command)}" data-btn-id="${btnId}">
+              ${copyIconSvg(isCopied)}
+              <span>${isCopied ? '복사됨! 채팅에 붙여 넣으세요' : '반납 요청 문구 복사'}</span>
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderPendingCard(item) {
+      const btnId = `btn-${item.id}`;
+      const isCopied = state.copiedBtnId === btnId;
+
+      return `
+        <article class="lib-card">
+          <div class="card-head">
+            <div class="lib-name-wrap">
+              <div class="lib-name-row">
+                <h3 class="lib-name">${escapeHtml(item.library)}</h3>
+              </div>
+              <div class="meta-row">
+                <span class="meta-item">${escapeHtml(item.appliedDate)}</span>
+              </div>
+            </div>
+            <span class="badge badge-amber">승인 대기</span>
+          </div>
+
+          <div class="book-info-box">
+            <div class="book-title">『${escapeHtml(item.series)}』 ${item.count}권</div>
+            <div class="book-vols">${escapeHtml(item.volumes)}</div>
+          </div>
+
+          ${renderLimitBar(item.used, item.limit, item.days, 'pending')}
+
+          <div class="action-row">
+            <button type="button" class="copy-btn copy-btn-amber ${isCopied ? 'copied' : ''}" data-copy="${escapeHtml(item.command)}" data-btn-id="${btnId}">
+              ${copyIconSvg(isCopied)}
+              <span>${isCopied ? '복사됨! 채팅에 붙여 넣으세요' : '승인·배송 확인 문구 복사'}</span>
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderCompletedCard(item) {
+      const btnId = `btn-${item.id}`;
+      const isCopied = state.copiedBtnId === btnId;
+      const badgeClass = item.badgeType === 'green' ? 'badge-green' : 'badge-gray';
+
+      return `
+        <article class="lib-card">
+          <div class="card-head">
+            <div class="lib-name-wrap">
+              <div class="lib-name-row">
+                <h3 class="lib-name">${escapeHtml(item.library)}</h3>
+                <span class="badge badge-green">빈 한도</span>
+              </div>
+              <div class="meta-row">
+                <span class="meta-item">${escapeHtml(item.statusLabel)}</span>
+              </div>
+            </div>
+            <span class="badge ${badgeClass}">완료</span>
+          </div>
+
+          <div class="book-info-box">
+            <div class="book-title">『${escapeHtml(item.series)}』 ${item.count}권</div>
+            <div class="book-vols">이전 이용 기록 정리 완료 · 새 도서 신청 가능</div>
+          </div>
+
+          ${renderLimitBar(0, 10, null, 'empty')}
+
+          <div class="action-row">
+            <button type="button" class="copy-btn copy-btn-green ${isCopied ? 'copied' : ''}" data-copy="${escapeHtml(item.command)}" data-btn-id="${btnId}">
+              ${copyIconSvg(isCopied)}
+              <span>${isCopied ? '복사됨! 채팅에 붙여 넣으세요' : '새 책 찾기 문구 복사'}</span>
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderWishlistCard(item) {
+      const btnId = `btn-${item.id}`;
+      const isCopied = state.copiedBtnId === btnId;
+
+      return `
+        <article class="lib-card">
+          <div class="card-head">
+            <div class="lib-name-wrap">
+              <h3 class="lib-name" style="font-size:15.5px;">『${escapeHtml(item.series)}』</h3>
+              <div class="meta-row">
+                <span class="meta-item">${escapeHtml(item.reason)}</span>
+              </div>
+            </div>
+            <span class="badge badge-purple">${escapeHtml(item.countLabel)}</span>
+          </div>
+
+          <div class="book-info-box">
+            <div class="book-title">찾을 권수: ${escapeHtml(item.missing)}</div>
+            <div class="book-vols">빈 한도 도서관(구즉·안산·송촌) 우선 확인 대상</div>
+          </div>
+
+          <div class="action-row">
+            <button type="button" class="copy-btn copy-btn-purple ${isCopied ? 'copied' : ''}" data-copy="${escapeHtml(item.command)}" data-btn-id="${btnId}">
+              ${copyIconSvg(isCopied)}
+              <span>${isCopied ? '복사됨! 채팅에 붙여 넣으세요' : '남은 권수 찾기 문구 복사'}</span>
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderRecentCopy() {
+      const el = document.getElementById('recentCopyCard');
+      if (!el) return;
+      if (!state.lastCopied) {
+        el.classList.remove('visible');
+        return;
+      }
+      el.classList.add('visible');
+      const txtEl = document.getElementById('recentCopyText');
+      if (txtEl) txtEl.textContent = state.lastCopied;
+    }
+
+    function render() {
+      const main = document.getElementById('mainContent');
+      const totalBorrowed = BORROWED_ITEMS.reduce((s, i) => s + i.count, 0);
+      const totalPending = PENDING_ITEMS.reduce((s, i) => s + i.count, 0);
+      const totalEmptyLibs = COMPLETED_ITEMS.length;
+
+      // Nearest return D-day
+      const sortedBorrowed = [...BORROWED_ITEMS].sort((a, b) => calcDday(a.dueDate) - calcDday(b.dueDate));
+      const nearest = sortedBorrowed[0];
+      const nearestDays = calcDday(nearest.dueDate);
+      const nearestDdayStr = formatDday(nearestDays);
+
+      // Update header date
+      document.getElementById('headerDateText').textContent = `${LAST_CHECKED.replace(/-/g, '.')} 확인 · 오늘 ${formatTodayLabel()}`;
+
+      // Update nav active states
+      document.querySelectorAll('.nav-item').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tab === state.activeTab);
+      });
+
+      const helperBanner = `
+        <div class="helper-banner">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span>각 카드의 버튼을 누르면 명령문이 복사돼요. 채팅창에 그대로 붙여 넣어 실행하세요.</span>
+        </div>
+        <div class="recent-copy-card ${state.lastCopied ? 'visible' : ''}" id="recentCopyCard">
+          <div class="recent-copy-head">
+            <span>방금 복사한 명령문</span>
+            <button type="button" class="re-copy-link" id="reCopyBtn">다시 복사</button>
+          </div>
+          <div class="recent-copy-text" id="recentCopyText">${escapeHtml(state.lastCopied)}</div>
+        </div>
+      `;
+
+      const kpiHtml = `
+        <section class="kpi-grid" aria-label="이용 현황 요약">
+          <button type="button" class="kpi-card" data-jump="borrowed">
+            <div class="kpi-top">
+              <span class="kpi-label">대출 중</span>
+              <span class="kpi-dot" style="background:var(--blue);"></span>
+            </div>
+            <div class="kpi-value-row">
+              <span class="kpi-value">${totalBorrowed}</span>
+              <span class="kpi-unit">권</span>
+            </div>
+            <span class="kpi-meta">${BORROWED_ITEMS.length}개 도서관 이용 중</span>
+          </button>
+
+          <button type="button" class="kpi-card" data-jump="pending">
+            <div class="kpi-top">
+              <span class="kpi-label">승인 대기</span>
+              <span class="kpi-dot" style="background:#F59F00;"></span>
+            </div>
+            <div class="kpi-value-row">
+              <span class="kpi-value">${totalPending}</span>
+              <span class="kpi-unit">권</span>
+            </div>
+            <span class="kpi-meta">${PENDING_ITEMS.length}개 도서관 신청</span>
+          </button>
+
+          <button type="button" class="kpi-card" data-jump="completed">
+            <div class="kpi-top">
+              <span class="kpi-label">빈 한도 도서관</span>
+              <span class="kpi-dot" style="background:var(--green);"></span>
+            </div>
+            <div class="kpi-value-row">
+              <span class="kpi-value">${totalEmptyLibs}</span>
+              <span class="kpi-unit">곳</span>
+            </div>
+            <span class="kpi-meta">구즉 · 안산 · 송촌</span>
+          </button>
+
+          <button type="button" class="kpi-card dday-card" data-jump="borrowed">
+            <div class="kpi-top">
+              <span class="kpi-label">다음 반납</span>
+              <span class="kpi-dot" style="background:var(--blue);"></span>
+            </div>
+            <div class="kpi-value-row">
+              <span class="kpi-value">${nearestDdayStr}</span>
+            </div>
+            <span class="kpi-meta">${escapeHtml(nearest.library)} · ${escapeHtml(nearest.dueDate.slice(5).replace('-', '/'))}</span>
+          </button>
+        </section>
+      `;
+
+      const ddayStripHtml = `
+        <section class="dday-strip" aria-label="반납 일정">
+          <div class="dday-strip-title">
+            <span>반납 D-day 자동 계산</span>
+            <span style="font-size:11.5px; color:var(--text-muted); font-weight:500;">오늘 ${formatTodayLabel()} 기준</span>
+          </div>
+          ${sortedBorrowed.map((item) => {
+            const d = calcDday(item.dueDate);
+            const cls = d <= 7 ? 'badge-red' : 'badge-blue';
+            return `
+              <div class="dday-row">
+                <div class="dday-row-left">
+                  <span class="dday-lib">${escapeHtml(item.library)} (${item.count}권)</span>
+                  <span class="dday-date">${escapeHtml(item.dueDate)} 반납예정${item.note ? ` · ${escapeHtml(item.note)}` : ''}</span>
+                </div>
+                <span class="dday-pill ${cls}">${formatDday(d)}</span>
+              </div>
+            `;
+          }).join('')}
+        </section>
+      `;
+
+      const linksCardHtml = `
+        <section class="links-card" aria-label="책나래 바로가기">
+          <div class="links-title">책나래 바로가기</div>
+          <div class="link-grid">
+            <a class="ext-link-btn" href="https://cn.nld.go.kr" target="_blank" rel="noopener noreferrer">
+              <span>공식 홈페이지</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+            </a>
+            <a class="ext-link-btn" href="https://cn.nld.go.kr/booknarae/booknaraeLend/searchBooknaraeCatalogList.do?tabFlag=D&searchKeyword=" target="_blank" rel="noopener noreferrer">
+              <span>자료검색 열기</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </a>
+          </div>
+        </section>
+      `;
+
+      const combinedBtnId = 'btn-wish-all';
+      const isCombinedCopied = state.copiedBtnId === combinedBtnId;
+
+      const principlesCardHtml = `
+        <section class="principle-card" aria-label="선호 시리즈 및 신청 원칙">
+          <div class="links-title">선호 시리즈 & 신청 원칙</div>
+          <div class="chip-wrap">
+            ${PREFERRED_SERIES.map((s) => `<span class="series-chip">『${escapeHtml(s)}』</span>`).join('')}
+          </div>
+          <div class="rule-note">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0; margin-top:2px;">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="16" x2="12" y2="12"></line>
+              <line x1="12" y1="8" x2="12.01" y2="8"></line>
+            </svg>
+            <span>한 도서관에 최대한 몰아서 신청하고, 1권 때문에 도서관을 쪼개지 않기</span>
+          </div>
+          <button type="button" class="copy-btn copy-btn-primary ${isCombinedCopied ? 'copied' : ''}" data-copy="${escapeHtml(COMBINED_WISH_COMMAND)}" data-btn-id="${combinedBtnId}">
+            ${copyIconSvg(isCombinedCopied)}
+            <span>${isCombinedCopied ? '복사됨! 채팅에 붙여 넣으세요' : '남은 시리즈 전체 한 번에 찾기 문구 복사'}</span>
+          </button>
+        </section>
+      `;
+
+      const footerNote = `
+        <footer class="footer-note">
+          2026-12-18 확인 데이터 기준 · 민감한 개인정보 미포함<br />
+          웹앱에서 직접 반납·조회가 실행되지 않으며, 복사한 명령문을 채팅창에 붙여 넣어 사용합니다.
+        </footer>
+      `;
+
+      let html = helperBanner;
+
+      if (state.activeTab === 'all') {
+        html += kpiHtml + ddayStripHtml;
+
+        html += `
+          <section class="section-block">
+            <div class="section-header">
+              <div class="section-title-group">
+                <h2 class="section-title">대출 중</h2>
+                <span class="section-count count-blue">${totalBorrowed}권</span>
+              </div>
+              <button type="button" class="section-more-btn" data-jump="borrowed">자세히 &rsaquo;</button>
+            </div>
+            ${BORROWED_ITEMS.map(renderBorrowedCard).join('')}
+          </section>
+
+          <section class="section-block">
+            <div class="section-header">
+              <div class="section-title-group">
+                <h2 class="section-title">신청·승인 대기</h2>
+                <span class="section-count count-amber">${totalPending}권</span>
+              </div>
+              <button type="button" class="section-more-btn" data-jump="pending">자세히 &rsaquo;</button>
+            </div>
+            ${PENDING_ITEMS.map(renderPendingCard).join('')}
+          </section>
+
+          <section class="section-block">
+            <div class="section-header">
+              <div class="section-title-group">
+                <h2 class="section-title">완료·빈 한도</h2>
+                <span class="section-count count-green">${totalEmptyLibs}곳</span>
+              </div>
+              <button type="button" class="section-more-btn" data-jump="completed">자세히 &rsaquo;</button>
+            </div>
+            ${COMPLETED_ITEMS.map(renderCompletedCard).join('')}
+          </section>
+
+          <section class="section-block">
+            <div class="section-header">
+              <div class="section-title-group">
+                <h2 class="section-title">다음 빌릴 책</h2>
+                <span class="section-count count-purple">${WISHLIST_ITEMS.length}시리즈</span>
+              </div>
+              <button type="button" class="section-more-btn" data-jump="wishlist">자세히 &rsaquo;</button>
+            </div>
+            ${WISHLIST_ITEMS.map(renderWishlistCard).join('')}
+            ${principlesCardHtml}
+          </section>
+        `;
+
+        html += linksCardHtml + footerNote;
+      } else if (state.activeTab === 'borrowed') {
+        html += ddayStripHtml;
+        html += `
+          <section class="section-block">
+            <div class="section-header">
+              <div class="section-title-group">
+                <h2 class="section-title">대출 중 도서</h2>
+                <span class="section-count count-blue">${totalBorrowed}권</span>
+              </div>
+            </div>
+            ${BORROWED_ITEMS.map(renderBorrowedCard).join('')}
+          </section>
+        `;
+        html += linksCardHtml + footerNote;
+      } else if (state.activeTab === 'pending') {
+        html += `
+          <section class="section-block">
+            <div class="section-header">
+              <div class="section-title-group">
+                <h2 class="section-title">신청·승인 대기</h2>
+                <span class="section-count count-amber">${totalPending}권</span>
+              </div>
+            </div>
+            ${PENDING_ITEMS.map(renderPendingCard).join('')}
+          </section>
+        `;
+        html += linksCardHtml + footerNote;
+      } else if (state.activeTab === 'completed') {
+        html += `
+          <section class="section-block">
+            <div class="section-header">
+              <div class="section-title-group">
+                <h2 class="section-title">반납·취소 완료 (빈 한도)</h2>
+                <span class="section-count count-green">${totalEmptyLibs}곳</span>
+              </div>
+            </div>
+            ${COMPLETED_ITEMS.map(renderCompletedCard).join('')}
+          </section>
+        `;
+        html += linksCardHtml + footerNote;
+      } else if (state.activeTab === 'wishlist') {
+        html += `
+          <section class="section-block">
+            <div class="section-header">
+              <div class="section-title-group">
+                <h2 class="section-title">남은 시리즈 권수 위시리스트</h2>
+                <span class="section-count count-purple">${WISHLIST_ITEMS.length}시리즈</span>
+              </div>
+            </div>
+            ${WISHLIST_ITEMS.map(renderWishlistCard).join('')}
+            ${principlesCardHtml}
+          </section>
+        `;
+        html += linksCardHtml + footerNote;
+      }
+
+      main.innerHTML = html;
+
+      // Bind copy buttons
+      main.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          copyText(btn.getAttribute('data-copy'), btn.getAttribute('data-btn-id'));
+        });
+      });
+
+      // Bind jump buttons
+      main.querySelectorAll('[data-jump]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activeTab = btn.getAttribute('data-jump');
+          render();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      // Bind re-copy button
+      const reCopyBtn = document.getElementById('reCopyBtn');
+      if (reCopyBtn) {
+        reCopyBtn.addEventListener('click', () => {
+          if (state.lastCopied) copyText(state.lastCopied, null);
+        });
+      }
+    }
+
+    // Bottom navigation listeners
+    document.querySelectorAll('.nav-item').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.activeTab = btn.dataset.tab;
+        render();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    // Initial render
+    render();
+  </script>
+</body>
+</html>
