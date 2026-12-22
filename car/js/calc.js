@@ -10,7 +10,8 @@
     var y = o.taxYear || 2027, base;
     if (o.fuel === "ev") base = 100000; else base = Math.max(0, +o.cc || 0) * ccRate(+o.cc || 0);
     var age = o.regYear ? Math.max(1, y - o.regYear + 1) : 1;
-    var cut = age >= 3 ? Math.min(0.05 * (age - 2), 0.5) : 0;
+    // 차령 경감은 지방세법 제127조 1항 2호: 배기량 과세 승용차만. 전기·수소차(3호)는 정액
+    var cut = o.fuel !== "ev" && age >= 3 ? Math.min(0.05 * (age - 2), 0.5) : 0;
     var tax = f10(base * (1 - cut));
     var edu = f10(tax * 0.3);
     var total = tax + edu;

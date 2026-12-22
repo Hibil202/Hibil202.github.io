@@ -14,7 +14,5 @@ Sitemap: https://hibil202.github.io/copy/sitemap.xml
 Sitemap: https://hibil202.github.io/rireki/sitemap.xml
 Sitemap: https://hibil202.github.io/furusato/sitemap.xml
 Sitemap: https://hibil202.github.io/ja/photo/sitemap.xml
-Sitemap: https://hibil202.github.io/ja/pdf/sitemap.xml
-Sitemap: https://hibil202.github.io/ja/video/sitemap.xml
 Sitemap: https://hibil202.github.io/ja/picker/sitemap.xml
 Sitemap: https://hibil202.github.io/chintai/sitemap.xml

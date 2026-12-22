@@ -77,7 +77,7 @@ a{color:inherit}
 .facts li{display:inline-flex;align-items:center;gap:5px;background:#fff;border:1px solid #e2ebf7;border-radius:999px;padding:6px 12px;box-shadow:0 1px 2px rgba(16,24,40,.03)}
 .facts li::before{content:"✓";color:var(--brand-2);font-weight:800}
 /* sections */
-section{padding:22px 0}
+section{padding:22px 0;scroll-margin-top:56px}
 .sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 14px}
 .sec-h h2{font-size:1.25rem;letter-spacing:-.02em;margin:0}
 .sec-h span{color:var(--ink-3);font-size:14px}
@@ -136,6 +136,8 @@ kbd{font:inherit;font-weight:700;font-size:.88em;background:var(--card);border:1
 .panel li a{color:var(--ink-2);font-size:.92rem;text-decoration:none}
 .panel li a:hover{color:var(--brand-ink);text-decoration:underline;text-underline-offset:3px}
 .panel .mail{color:var(--brand-ink);font-weight:700;text-underline-offset:3px}
+.gds{display:grid;gap:12px}@media(min-width:640px){.gds{grid-template-columns:1fr 1fr}}@media(min-width:960px){.gds{grid-template-columns:repeat(3,1fr)}}
+.gd{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;text-decoration:none}.gd:hover{border-color:var(--brand)}.gd b{display:block;line-height:1.45;letter-spacing:-.01em}.gd span{display:block;color:var(--ink-3);font-size:.92rem;margin-top:4px}
 footer{padding:28px 0 calc(40px + env(safe-area-inset-bottom));color:var(--ink-3);font-size:13.5px;text-align:center}
 footer p{margin:4px 0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
@@ -147,7 +149,7 @@ footer p{margin:4px 0}
 <header class="top" id="top">
   <div class="wrap">
     <a class="brand" href="/"><img src="/favicon.svg" alt="" width="32" height="32">쓸모 <small>매일 쓰는 무료 도구</small></a>
-    <nav aria-label="바로가기"><a href="#apps">도구</a><a href="#about">소개</a><a href="#contact">문의</a></nav>
+    <nav aria-label="바로가기"><a href="#apps">도구</a><a href="/guide/">가이드</a><a href="/about/">소개</a></nav>
   </div>
 </header>
 
@@ -184,6 +186,11 @@ footer p{margin:4px 0}
       <a href="/random-picker/lunch/"><i>🍱</i><span>점심 메뉴 추천<small>오늘 뭐 먹지?</small></span></a>
       <a href="/welfare-calculator/"><i>🤝</i><span>장애인 복지 감면<small>한 번에 계산</small></span></a>
     </div>
+  </section>
+
+  <section id="guide" aria-labelledby="h-guide">
+    <div class="sec-h"><h2 id="h-guide">생활 가이드</h2><span><a href="/guide/">전체 보기</a></span></div>
+    <div class="gds"><a class="gd" href="/guide/january-money-calendar/"><b>2027년 1월, 날짜별로 챙길 돈 일정</b><span>최저임금·연말정산·자동차세 연납을 한 장에</span></a><a class="gd" href="/guide/car-tax-2027/"><b>2027년 자동차세, 배기량·연식별로 얼마일까</b><span>표 3개와 연납이 유리한지 판단하는 법</span></a><a class="gd" href="/guide/minimum-wage-2027/"><b>2027년 최저임금, 내 근무시간이면 월급은</b><span>주 14시간과 15시간의 18만 원 차이</span></a><a class="gd" href="/guide/loan-repayment/"><b>1억 원을 빌리면 이자는 얼마나 낼까</b><span>상환방식·금리·기간별 비교표</span></a><a class="gd" href="/welfare-calculator/guides/electricity.html"><b>장애인 전기요금 복지할인</b><span>대상과 월 한도, 신청하는 곳</span></a><a class="gd" href="/creator-toolkit/guides/youtube-monetization-requirements.html"><b>유튜브 수익 창출 조건</b><span>구독자와 시청 시간 계산</span></a></div>
   </section>
 
   <section id="apps" aria-labelledby="h-apps">
@@ -267,37 +274,18 @@ footer p{margin:4px 0}
   </section>
 
   <section id="about" aria-labelledby="h-about">
-    <div class="sec-h"><h2 id="h-about">이 사이트에 대해</h2></div>
+    <div class="sec-h"><h2 id="h-about">쓸모는 이런 곳입니다</h2></div>
     <div class="about">
       <div class="panel">
-        <h3>개인이 만들어 운영하는 무료 도구 모음</h3>
-        <p>필요해서 직접 만든 정보·도구 사이트입니다. 정부나 공공기관, YouTube·Google과 제휴하지 않았습니다. 입력한 값은 서버로 보내지 않고 내 기기 안에서만 계산합니다.</p>
-        <p>각 도구의 계산 기준과 한계는 해당 사이트의 소개·개인정보처리방침 페이지에 적어 두었습니다. 도구는 무료이며, 운영비는 화면의 광고로 충당합니다.</p>
+        <h3>개인이 직접 만들고 고치는 도구</h3>
+        <p>세금과 요금 계산은 법령과 정부 자료를 확인해 만들고, 확인한 날짜를 적습니다. 아직 정해지지 않은 금액은 '예정'이라고 표시합니다. 정부나 공공기관의 공식 사이트는 아닙니다.</p>
+        <p>사진·PDF·영상은 서버로 보내지 않고 내 기기 안에서 처리합니다. 운영비는 광고와 제휴 링크로 마련합니다. <a href="/about/">운영 원칙 자세히 보기</a></p>
       </div>
       <div class="panel" id="contact">
-        <h3>소개·정책</h3>
-        <ul>
-          <li><a href="/Semteo/about/">셈터 소개</a></li>
-          <li><a href="/Semteo/privacy/">셈터 개인정보처리방침</a></li>
-          <li><a href="/car/about/">차셈 소개와 계산 기준</a></li>
-          <li><a href="/car/privacy/">차셈 개인정보처리방침</a></li>
-          <li><a href="/pdf/about/">PDF공방 소개</a></li>
-          <li><a href="/pdf/privacy/">PDF공방 개인정보처리방침</a></li>
-          <li><a href="/random-picker/about/">골라줘 소개</a></li>
-          <li><a href="/random-picker/privacy/">골라줘 개인정보처리방침</a></li>
-          <li><a href="/welfare-calculator/about.html">복지계산기 소개</a></li>
-          <li><a href="/welfare-calculator/privacy.html">복지계산기 개인정보처리방침</a></li>
-          <li><a href="/creator-toolkit/about.html">HookCraft 소개</a></li>
-          <li><a href="/creator-toolkit/privacy.html">HookCraft 개인정보처리방침</a></li>
-          <li><a href="/photo/about/">줄여줘 소개</a></li>
-          <li><a href="/photo/privacy/">줄여줘 개인정보처리방침</a></li>
-          <li><a href="/video/about/">영상공방 소개</a></li>
-          <li><a href="/video/privacy/">영상공방 개인정보처리방침</a></li>
-          <li><a href="/copy/about/">복붙 소개</a></li>
-          <li><a href="/copy/privacy/">복붙 개인정보처리방침</a></li>
-        </ul>
-        <h3 style="margin-top:16px">문의</h3>
-        <p style="margin:0">내용 오류, 제도 변경 제보, 광고·제휴 문의는 <a class="mail" href="mailto:skyapps.help@gmail.com">skyapps.help@gmail.com</a>으로 보내 주세요. 보통 2~5일 안에 답변드립니다.</p>
+        <h3>최근 고친 내용</h3>
+        <p><b>12월 22일</b> 전기차 자동차세 계산을 바로잡았습니다. 연식과 관계없이 13만 원입니다.</p>
+        <p><b>12월 22일</b> 생활 가이드 4편을 올렸습니다.</p>
+        <p style="margin:0">틀린 곳은 <a class="mail" href="mailto:skyapps.help@gmail.com">skyapps.help@gmail.com</a>으로 알려 주세요.</p>
       </div>
     </div>
   </section>
@@ -305,6 +293,7 @@ footer p{margin:4px 0}
 
 <footer>
   <div class="wrap">
+    <p><a href="/about/">소개</a> · <a href="/guide/">생활 가이드</a> · <a href="/privacy/">개인정보처리방침</a> · <a href="/terms/">이용약관</a> · <a href="/contact/">문의</a></p>
     <p>© 쓸모 · hibil202.github.io</p>
     <p>계산 결과는 참고용입니다. 정확한 금액은 해당 기관에서 확인해 주세요.</p>
     <p style="margin-top:10px;font-size:12px;opacity:.7">日本語: <a href="/ja/" hreflang="ja" lang="ja">ツールばこ（日本語版トップ）</a> · <a href="/chintai/" lang="ja">すまい計算ラボ</a> · <a href="/rireki/">履歴書ラボ（履歴書・和暦）</a> · <a href="/furusato/">ふるさと納税ナビ</a></p>
@@ -325,7 +314,7 @@ footer p{margin:4px 0}
   else t.innerHTML='<kbd>Ctrl</kbd> + <kbd>D</kbd>를 눌러 북마크에 추가해 두면 필요할 때 바로 열 수 있습니다.';
   // search across quick links and cards
   var q=document.getElementById('q'), empty=document.getElementById('empty');
-  var items=[].slice.call(document.querySelectorAll('#quick a, #grid a.card'));
+  var items=[].slice.call(document.querySelectorAll('#quick a, #grid a.card, .gds a'));
   var norm=function(s){return (s||'').toLowerCase().replace(/\s+/g,'')};
   items.forEach(function(el){el._t=norm(el.textContent)});
   q.addEventListener('input',function(){

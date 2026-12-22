@@ -1,7 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://hibil202.github.io/</loc><lastmod>2026-12-12</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://hibil202.github.io/pick/</loc><lastmod>2026-12-21</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://hibil202.github.io/</loc><lastmod>2026-12-22</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://hibil202.github.io/guide/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://hibil202.github.io/guide/january-money-calendar/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://hibil202.github.io/guide/car-tax-2027/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://hibil202.github.io/guide/minimum-wage-2027/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://hibil202.github.io/guide/loan-repayment/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://hibil202.github.io/about/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://hibil202.github.io/privacy/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://hibil202.github.io/terms/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://hibil202.github.io/contact/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://hibil202.github.io/Semteo/</loc><lastmod>2026-12-12</lastmod><priority>0.9</priority></url>
   <url><loc>https://hibil202.github.io/Semteo/loan-interest/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://hibil202.github.io/Semteo/deposit-interest/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
@@ -19,10 +27,6 @@
   <url><loc>https://hibil202.github.io/Semteo/annual-leave/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://hibil202.github.io/Semteo/weekly-holiday-pay/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://hibil202.github.io/Semteo/internet-speed/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
-  <url><loc>https://hibil202.github.io/Semteo/about/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
-  <url><loc>https://hibil202.github.io/Semteo/privacy/</loc><lastmod>2026-12-12</lastmod><priority>0.2</priority></url>
-  <url><loc>https://hibil202.github.io/Semteo/terms/</loc><lastmod>2026-12-12</lastmod><priority>0.2</priority></url>
-  <url><loc>https://hibil202.github.io/Semteo/contact/</loc><lastmod>2026-12-12</lastmod><priority>0.2</priority></url>
   <url><loc>https://hibil202.github.io/car/</loc><lastmod>2026-12-12</lastmod><priority>0.9</priority></url>
   <url><loc>https://hibil202.github.io/car/car-tax/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://hibil202.github.io/car/car-tax-prepay/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
@@ -32,10 +36,6 @@
   <url><loc>https://hibil202.github.io/car/ev-vs-gas/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://hibil202.github.io/car/car-upkeep/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://hibil202.github.io/car/speeding-fine/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
-  <url><loc>https://hibil202.github.io/car/about/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
-  <url><loc>https://hibil202.github.io/car/privacy/</loc><lastmod>2026-12-12</lastmod><priority>0.2</priority></url>
-  <url><loc>https://hibil202.github.io/car/terms/</loc><lastmod>2026-12-12</lastmod><priority>0.2</priority></url>
-  <url><loc>https://hibil202.github.io/car/contact/</loc><lastmod>2026-12-12</lastmod><priority>0.2</priority></url>
   <url><loc>https://hibil202.github.io/random-picker/</loc><lastmod>2026-12-12</lastmod><priority>0.9</priority></url>
   <url><loc>https://hibil202.github.io/random-picker/roulette/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://hibil202.github.io/random-picker/ladder/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
@@ -43,10 +43,6 @@
   <url><loc>https://hibil202.github.io/random-picker/team/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://hibil202.github.io/random-picker/number/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://hibil202.github.io/random-picker/lunch/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
-  <url><loc>https://hibil202.github.io/random-picker/about/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
-  <url><loc>https://hibil202.github.io/random-picker/privacy/</loc><lastmod>2026-12-12</lastmod><priority>0.2</priority></url>
-  <url><loc>https://hibil202.github.io/random-picker/terms/</loc><lastmod>2026-12-12</lastmod><priority>0.2</priority></url>
-  <url><loc>https://hibil202.github.io/random-picker/contact/</loc><lastmod>2026-12-12</lastmod><priority>0.2</priority></url>
   <url><loc>https://hibil202.github.io/welfare-calculator/</loc><lastmod>2026-12-12</lastmod><priority>0.9</priority></url>
   <url><loc>https://hibil202.github.io/welfare-calculator/guides/index.html</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://hibil202.github.io/welfare-calculator/guides/electricity.html</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
@@ -62,9 +58,6 @@
   <url><loc>https://hibil202.github.io/welfare-calculator/guides/checklist.html</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://hibil202.github.io/welfare-calculator/guides/faq.html</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://hibil202.github.io/welfare-calculator/about.html</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
-  <url><loc>https://hibil202.github.io/welfare-calculator/contact.html</loc><lastmod>2026-12-12</lastmod><priority>0.2</priority></url>
-  <url><loc>https://hibil202.github.io/welfare-calculator/privacy.html</loc><lastmod>2026-12-12</lastmod><priority>0.2</priority></url>
-  <url><loc>https://hibil202.github.io/welfare-calculator/terms.html</loc><lastmod>2026-12-12</lastmod><priority>0.2</priority></url>
   <url><loc>https://hibil202.github.io/creator-toolkit/</loc><lastmod>2026-12-12</lastmod><priority>0.9</priority></url>
   <url><loc>https://hibil202.github.io/creator-toolkit/guides/index.html</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://hibil202.github.io/creator-toolkit/guides/thumbnail-safe-zones.html</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
@@ -78,8 +71,6 @@
   <url><loc>https://hibil202.github.io/creator-toolkit/guides/video-formats-length.html</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://hibil202.github.io/creator-toolkit/guides/creator-gear-budget.html</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://hibil202.github.io/creator-toolkit/about.html</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
-  <url><loc>https://hibil202.github.io/creator-toolkit/privacy.html</loc><lastmod>2026-12-12</lastmod><priority>0.2</priority></url>
-  <url><loc>https://hibil202.github.io/creator-toolkit/contact.html</loc><lastmod>2026-12-12</lastmod><priority>0.2</priority></url>
   <url><loc>https://hibil202.github.io/photo/</loc><lastmod>2026-12-12</lastmod><priority>0.9</priority></url>
   <url><loc>https://hibil202.github.io/photo/heic-to-jpg/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://hibil202.github.io/photo/resize/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
@@ -89,10 +80,6 @@
   <url><loc>https://hibil202.github.io/photo/remove-location/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://hibil202.github.io/photo/to-pdf/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://hibil202.github.io/photo/gif-maker/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
-  <url><loc>https://hibil202.github.io/photo/about/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
-  <url><loc>https://hibil202.github.io/photo/privacy/</loc><lastmod>2026-12-12</lastmod><priority>0.2</priority></url>
-  <url><loc>https://hibil202.github.io/photo/terms/</loc><lastmod>2026-12-12</lastmod><priority>0.2</priority></url>
-  <url><loc>https://hibil202.github.io/photo/contact/</loc><lastmod>2026-12-12</lastmod><priority>0.2</priority></url>
   <url><loc>https://hibil202.github.io/pdf/</loc><lastmod>2026-12-12</lastmod><priority>0.9</priority></url>
   <url><loc>https://hibil202.github.io/pdf/merge/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://hibil202.github.io/pdf/split/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
@@ -103,10 +90,6 @@
   <url><loc>https://hibil202.github.io/pdf/compress/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://hibil202.github.io/pdf/page-numbers/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://hibil202.github.io/pdf/hwp/</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
-  <url><loc>https://hibil202.github.io/pdf/about/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
-  <url><loc>https://hibil202.github.io/pdf/privacy/</loc><lastmod>2026-12-12</lastmod><priority>0.2</priority></url>
-  <url><loc>https://hibil202.github.io/pdf/terms/</loc><lastmod>2026-12-12</lastmod><priority>0.2</priority></url>
-  <url><loc>https://hibil202.github.io/pdf/contact/</loc><lastmod>2026-12-12</lastmod><priority>0.2</priority></url>
   <url><loc>https://hibil202.github.io/video/</loc><lastmod>2026-12-12</lastmod><priority>0.9</priority></url>
   <url><loc>https://hibil202.github.io/video/compress/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://hibil202.github.io/video/mp4/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
@@ -114,10 +97,6 @@
   <url><loc>https://hibil202.github.io/video/extract-audio/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://hibil202.github.io/video/audio/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://hibil202.github.io/video/ringtone/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
-  <url><loc>https://hibil202.github.io/video/about/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
-  <url><loc>https://hibil202.github.io/video/privacy/</loc><lastmod>2026-12-12</lastmod><priority>0.2</priority></url>
-  <url><loc>https://hibil202.github.io/video/terms/</loc><lastmod>2026-12-12</lastmod><priority>0.2</priority></url>
-  <url><loc>https://hibil202.github.io/video/contact/</loc><lastmod>2026-12-12</lastmod><priority>0.2</priority></url>
   <url><loc>https://hibil202.github.io/copy/</loc><lastmod>2026-12-12</lastmod><priority>0.9</priority></url>
   <url><loc>https://hibil202.github.io/copy/heart/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://hibil202.github.io/copy/star/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
@@ -134,10 +113,6 @@
   <url><loc>https://hibil202.github.io/copy/thanks/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://hibil202.github.io/copy/cheer/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
   <url><loc>https://hibil202.github.io/copy/condolence/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
-  <url><loc>https://hibil202.github.io/copy/about/</loc><lastmod>2026-12-12</lastmod><priority>0.7</priority></url>
-  <url><loc>https://hibil202.github.io/copy/privacy/</loc><lastmod>2026-12-12</lastmod><priority>0.2</priority></url>
-  <url><loc>https://hibil202.github.io/copy/terms/</loc><lastmod>2026-12-12</lastmod><priority>0.2</priority></url>
-  <url><loc>https://hibil202.github.io/copy/contact/</loc><lastmod>2026-12-12</lastmod><priority>0.2</priority></url>
   <url><loc>https://hibil202.github.io/photo/kakao-photo-size/</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
   <url><loc>https://hibil202.github.io/pdf/scan-to-pdf/</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
   <url><loc>https://hibil202.github.io/video/youtube-upload-compress/</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
@@ -145,17 +120,9 @@
   <url><loc>https://hibil202.github.io/rireki/guide/</loc><lastmod>2026-12-13</lastmod><priority>0.9</priority></url>
   <url><loc>https://hibil202.github.io/rireki/wareki/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://hibil202.github.io/rireki/text-check/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
-  <url><loc>https://hibil202.github.io/rireki/about/</loc><lastmod>2026-12-13</lastmod><priority>0.4</priority></url>
-  <url><loc>https://hibil202.github.io/rireki/privacy/</loc><lastmod>2026-12-13</lastmod><priority>0.2</priority></url>
-  <url><loc>https://hibil202.github.io/rireki/terms/</loc><lastmod>2026-12-13</lastmod><priority>0.2</priority></url>
-  <url><loc>https://hibil202.github.io/rireki/contact/</loc><lastmod>2026-12-13</lastmod><priority>0.2</priority></url>
   <url><loc>https://hibil202.github.io/furusato/</loc><lastmod>2026-12-13</lastmod><priority>1.0</priority></url>
   <url><loc>https://hibil202.github.io/furusato/hayamihyou/</loc><lastmod>2026-12-13</lastmod><priority>0.9</priority></url>
   <url><loc>https://hibil202.github.io/furusato/onestop/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
-  <url><loc>https://hibil202.github.io/furusato/about/</loc><lastmod>2026-12-13</lastmod><priority>0.4</priority></url>
-  <url><loc>https://hibil202.github.io/furusato/privacy/</loc><lastmod>2026-12-13</lastmod><priority>0.2</priority></url>
-  <url><loc>https://hibil202.github.io/furusato/terms/</loc><lastmod>2026-12-13</lastmod><priority>0.2</priority></url>
-  <url><loc>https://hibil202.github.io/furusato/contact/</loc><lastmod>2026-12-13</lastmod><priority>0.2</priority></url>
   <url><loc>https://hibil202.github.io/ja/</loc><lastmod>2026-12-13</lastmod><priority>1.0</priority></url>
   <url><loc>https://hibil202.github.io/ja/photo/</loc><lastmod>2026-12-13</lastmod><priority>0.9</priority></url>
   <url><loc>https://hibil202.github.io/ja/photo/heic-to-jpg/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
@@ -166,34 +133,6 @@
   <url><loc>https://hibil202.github.io/ja/photo/remove-location/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://hibil202.github.io/ja/photo/to-pdf/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://hibil202.github.io/ja/photo/gif-maker/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
-  <url><loc>https://hibil202.github.io/ja/photo/about/</loc><lastmod>2026-12-13</lastmod><priority>0.4</priority></url>
-  <url><loc>https://hibil202.github.io/ja/photo/privacy/</loc><lastmod>2026-12-13</lastmod><priority>0.2</priority></url>
-  <url><loc>https://hibil202.github.io/ja/photo/terms/</loc><lastmod>2026-12-13</lastmod><priority>0.2</priority></url>
-  <url><loc>https://hibil202.github.io/ja/photo/contact/</loc><lastmod>2026-12-13</lastmod><priority>0.2</priority></url>
-  <url><loc>https://hibil202.github.io/ja/pdf/</loc><lastmod>2026-12-13</lastmod><priority>0.9</priority></url>
-  <url><loc>https://hibil202.github.io/ja/pdf/merge/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
-  <url><loc>https://hibil202.github.io/ja/pdf/split/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
-  <url><loc>https://hibil202.github.io/ja/pdf/organize/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
-  <url><loc>https://hibil202.github.io/ja/pdf/jpg-to-pdf/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
-  <url><loc>https://hibil202.github.io/ja/pdf/pdf-to-jpg/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
-  <url><loc>https://hibil202.github.io/ja/pdf/pdf-to-text/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
-  <url><loc>https://hibil202.github.io/ja/pdf/compress/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
-  <url><loc>https://hibil202.github.io/ja/pdf/page-numbers/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
-  <url><loc>https://hibil202.github.io/ja/pdf/about/</loc><lastmod>2026-12-13</lastmod><priority>0.4</priority></url>
-  <url><loc>https://hibil202.github.io/ja/pdf/privacy/</loc><lastmod>2026-12-13</lastmod><priority>0.2</priority></url>
-  <url><loc>https://hibil202.github.io/ja/pdf/terms/</loc><lastmod>2026-12-13</lastmod><priority>0.2</priority></url>
-  <url><loc>https://hibil202.github.io/ja/pdf/contact/</loc><lastmod>2026-12-13</lastmod><priority>0.2</priority></url>
-  <url><loc>https://hibil202.github.io/ja/video/</loc><lastmod>2026-12-13</lastmod><priority>0.9</priority></url>
-  <url><loc>https://hibil202.github.io/ja/video/compress/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
-  <url><loc>https://hibil202.github.io/ja/video/mp4/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
-  <url><loc>https://hibil202.github.io/ja/video/gif/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
-  <url><loc>https://hibil202.github.io/ja/video/extract-audio/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
-  <url><loc>https://hibil202.github.io/ja/video/audio/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
-  <url><loc>https://hibil202.github.io/ja/video/ringtone/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
-  <url><loc>https://hibil202.github.io/ja/video/about/</loc><lastmod>2026-12-13</lastmod><priority>0.4</priority></url>
-  <url><loc>https://hibil202.github.io/ja/video/privacy/</loc><lastmod>2026-12-13</lastmod><priority>0.2</priority></url>
-  <url><loc>https://hibil202.github.io/ja/video/terms/</loc><lastmod>2026-12-13</lastmod><priority>0.2</priority></url>
-  <url><loc>https://hibil202.github.io/ja/video/contact/</loc><lastmod>2026-12-13</lastmod><priority>0.2</priority></url>
   <url><loc>https://hibil202.github.io/ja/picker/</loc><lastmod>2026-12-13</lastmod><priority>0.9</priority></url>
   <url><loc>https://hibil202.github.io/ja/picker/roulette/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://hibil202.github.io/ja/picker/ladder/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
@@ -201,16 +140,8 @@
   <url><loc>https://hibil202.github.io/ja/picker/team/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://hibil202.github.io/ja/picker/number/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://hibil202.github.io/ja/picker/lunch/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
-  <url><loc>https://hibil202.github.io/ja/picker/about/</loc><lastmod>2026-12-13</lastmod><priority>0.4</priority></url>
-  <url><loc>https://hibil202.github.io/ja/picker/privacy/</loc><lastmod>2026-12-13</lastmod><priority>0.2</priority></url>
-  <url><loc>https://hibil202.github.io/ja/picker/terms/</loc><lastmod>2026-12-13</lastmod><priority>0.2</priority></url>
-  <url><loc>https://hibil202.github.io/ja/picker/contact/</loc><lastmod>2026-12-13</lastmod><priority>0.2</priority></url>
   <url><loc>https://hibil202.github.io/chintai/</loc><lastmod>2026-12-13</lastmod><priority>1.0</priority></url>
   <url><loc>https://hibil202.github.io/chintai/mitsumori/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://hibil202.github.io/chintai/tedori/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://hibil202.github.io/chintai/naiken/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
-  <url><loc>https://hibil202.github.io/chintai/about/</loc><lastmod>2026-12-13</lastmod><priority>0.4</priority></url>
-  <url><loc>https://hibil202.github.io/chintai/privacy/</loc><lastmod>2026-12-13</lastmod><priority>0.2</priority></url>
-  <url><loc>https://hibil202.github.io/chintai/terms/</loc><lastmod>2026-12-13</lastmod><priority>0.2</priority></url>
-  <url><loc>https://hibil202.github.io/chintai/contact/</loc><lastmod>2026-12-13</lastmod><priority>0.2</priority></url>
 </urlset>
