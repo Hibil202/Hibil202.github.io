@@ -174,6 +174,7 @@
     if (e.length && e[0] && e[0].type === "radio") Array.prototype.forEach.call(e, function (r) { r.checked = r.value === String(v); });
     else if (e.type === "checkbox") e.checked = !!v; else e.value = v;
   }
+  if (el("evCap")) { var yr = new Date().getFullYear(); setv("evCap", yr <= 2026 ? "140" : yr === 2027 ? "90" : "70"); }  // 취득 연도에 맞는 한도
   try { var saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved) Object.keys(saved).forEach(function (k) { setv(k, saved[k]); }); } catch (x) {}
   var qs = new URLSearchParams(location.search);
   if (qs.get("cc")) setv("cc", qs.get("cc"));

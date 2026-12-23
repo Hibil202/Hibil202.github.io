@@ -443,7 +443,7 @@
     BAR.hidden = false; document.body.classList.add("barred");
     var a = 0, b = 0;
     done.forEach(function (x) { a += x.size; b += x.out.blob.size; });
-    var allBtn = $("#all"), zip = $("#zip");
+    var allBtn = $("#saveall"), zip = $("#zip");
     if (LISTMODE) {
       $("#bar-n").textContent = "画像 " + items.length + "枚";
       $("#bar-s").textContent = TOOL === "gif" ? (items.length < 2 ? "画像を2枚以上追加してください" : "順番を並べて「GIFを作成」を押してください") : "順番を並べて「PDFを作成」を押してください";
@@ -493,7 +493,7 @@
     if (done.length === 1) { download(done[0].out.blob, done[0].out.name); return; }
     zipAll(done);
   }
-  $("#all").addEventListener("click", function () { saveAll(false); });
+  $("#saveall").addEventListener("click", function () { saveAll(false); });
   $("#zip").addEventListener("click", function () { saveAll(true); });
   $("#more").addEventListener("click", function () { INPUT.click(); });
 

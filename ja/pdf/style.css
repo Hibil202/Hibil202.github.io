@@ -345,3 +345,4 @@ p.lead{color:var(--sub)!important}
 .sis h2,.grp h2,main>h2{font-weight:700!important;padding-left:10px;border-left:4px solid var(--brand)}
 .amz{background:#fff!important;border:1px solid var(--jp-line);box-shadow:none!important;border-radius:12px!important}
 footer.bot,body>footer{background:#eef1f5!important;border-top:1px solid var(--jp-line)}
+[id]{scroll-margin-top:72px}

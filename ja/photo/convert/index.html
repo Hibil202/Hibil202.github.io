@@ -35,7 +35,7 @@ window.__GA4_STATIC = true;
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="../manifest.webmanifest">
-<link rel="stylesheet" href="../style.css?v=c8f3e8dc">
+<link rel="stylesheet" href="../style.css?v=59a7ee75">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "画像形式変換", "url": "https://hibil202.github.io/ja/photo/convert/", "applicationCategory": "MultimediaApplication", "operatingSystem": "All", "inLanguage": "ja", "browserRequirements": "JavaScript", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "JPY"}, "description": "PNGをJPGに、JPGをPNGに、WEBPをJPGになど、画像の形式をまとめて変換できる無料ツール。複数枚の一括変換、画質の調整に対応し、サーバーへのアップロードは一切ありません。"}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "WEBPで保存できません。", "acceptedAnswer": {"@type": "Answer", "text": "一部のiPhone・iPadのSafariにはWEBPで保存する機能がありません。その場合は自動的にJPGで保存し、結果欄でお知らせします。Chrome・EdgeではWEBPで保存できます。"}}, {"@type": "Question", "name": "JPGをPNGにすると画質は良くなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "いいえ。一度圧縮されたJPGの画質は戻りません。PNGにするとその状態を劣化なく保存するだけなので、容量だけが大きくなります。"}}, {"@type": "Question", "name": "GIFにも変換できますか？", "acceptedAnswer": {"@type": "Answer", "text": "はい、変換先でGIFを選んでください。GIFは256色までなので、写真は色の境目が少し粗くなることがあります。複数枚から動くGIFを作るならGIFアニメ作成をどうぞ。"}}, {"@type": "Question", "name": "透過PNGをJPGにするとどうなりますか？", "acceptedAnswer": {"@type": "Answer", "text": "JPGは透過を扱えないため、透明部分を白で塗りつぶします。透過を残したい場合はPNGかWEBPを選んでください。"}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ツールばこ", "item": "https://hibil202.github.io/ja/"}, {"@type": "ListItem", "position": 2, "name": "ちぢめて", "item": "https://hibil202.github.io/ja/photo/"}, {"@type": "ListItem", "position": 3, "name": "JPG・PNG・WEBP・GIF 変換"}]}</script>
@@ -59,7 +59,7 @@ window.__GA4_STATIC = true;
 </label>
 <p class="demo"><button type="button" id="demo">手元に画像がなければ、サンプルで試す</button></p>
 <form class="opts card" id="opts" autocomplete="off" onsubmit="return false">
-<fieldset class="f"><legend>変換先</legend><div class="seg"><label><input type="radio" name="fmt" value="jpeg" checked><span>JPG</span></label><label><input type="radio" name="fmt" value="png"><span>PNG</span></label><label><input type="radio" name="fmt" value="webp"><span>WEBP</span></label><label><input type="radio" name="fmt" value="gif"><span>GIF</span></label></div></fieldset><div class="f" data-show="fmt=jpeg,webp"><span class="t">画質 <b data-out="q">90</b>%</span><input type="range" name="q" min="50" max="100" step="1" value="90"></div>
+<fieldset class="f"><legend>変換先</legend><div class="seg"><label><input type="radio" name="fmt" value="jpeg" checked><span>JPG</span></label><label><input type="radio" name="fmt" value="png"><span>PNG</span></label><label><input type="radio" name="fmt" value="webp"><span>WEBP</span></label><label><input type="radio" name="fmt" value="gif"><span>GIF</span></label></div></fieldset><div class="f" data-show="fmt=jpeg,webp"><span class="t">画質 <b data-out="q">90</b>%</span><input type="range" name="q" aria-label="画質" min="50" max="100" step="1" value="90"></div>
 <p class="hint" data-hint hidden></p>
 </form>
 <div id="work"></div>
@@ -67,7 +67,7 @@ window.__GA4_STATIC = true;
 <div id="out"></div>
 </section>
 <div class="bar" id="bar" hidden><div class="bar-in"><div class="bar-t"><b id="bar-n"></b><span id="bar-s"></span></div>
-<div class="bar-b"><button type="button" class="btn-sub" id="more">画像を追加</button><button type="button" class="btn-sub" id="zip" hidden>ZIP</button><button type="button" class="btn sm" id="all">まとめて保存</button></div></div></div>
+<div class="bar-b"><button type="button" class="btn-sub" id="more">画像を追加</button><button type="button" class="btn-sub" id="zip" hidden>ZIP</button><button type="button" class="btn sm" id="saveall">まとめて保存</button></div></div></div>
 <dialog id="cmp" class="cmp"><div class="cmp-h"><b>元画像と比較</b><button type="button" class="x" data-close aria-label="閉じる">✕</button></div>
 <div class="cmp-v"><img id="cmp-b" alt="元画像"><div class="cmp-a"><img id="cmp-a" alt="結果"></div><input type="range" id="cmp-r" min="0" max="100" value="50" aria-label="比較バー"><span class="cmp-l l">元画像</span><span class="cmp-l r">結果</span></div>
 <p class="cmp-s" id="cmp-s"></p></dialog>
@@ -105,7 +105,7 @@ window.__GA4_STATIC = true;
 <p class="sisl">ほかの無料ツール：<a href="https://hibil202.github.io/ja/">ツールばこ</a><a href="https://hibil202.github.io/ja/pdf/">PDF工房</a><a href="https://hibil202.github.io/ja/video/">動画ラボ</a><a href="https://hibil202.github.io/ja/picker/">きめて</a><a href="https://hibil202.github.io/chintai/">すまい計算ラボ</a><a href="https://hibil202.github.io/furusato/">ふるさと納税ナビ</a><a href="https://hibil202.github.io/rireki/">履歴書ラボ</a></p><p class="sisl lang">言語：<b>日本語</b><a href="https://hibil202.github.io/photo/convert/" hreflang="ko" lang="ko">한국어</a></p>
 <p>ちぢめて · 画像圧縮・HEIC変換・サイズ変更・証明写真の無料画像ツール。画像はサーバーに送信されず、利用者の端末の中だけで処理されます。</p>
 </div></footer>
-<script src="../js/lib.js?v=d2b95388" defer></script><script src="../js/app.js?v=dde66370" defer></script>
+<script src="../js/lib.js?v=d2b95388" defer></script><script src="../js/app.js?v=6b8d8f67" defer></script>
 <script src="../js/site.js?v=95d94a25" defer></script>
 <script src="https://hibil202.github.io/ja/amazon.js" defer></script>
 <script src="https://hibil202.github.io/ja/pwa-hint.js" data-name="ちぢめて" data-lang="ja" defer></script>

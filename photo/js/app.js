@@ -443,7 +443,7 @@
     BAR.hidden = false; document.body.classList.add("barred");
     var a = 0, b = 0;
     done.forEach(function (x) { a += x.size; b += x.out.blob.size; });
-    var allBtn = $("#all"), zip = $("#zip");
+    var allBtn = $("#saveall"), zip = $("#zip");
     if (LISTMODE) {
       $("#bar-n").textContent = "사진 " + items.length + "장";
       $("#bar-s").textContent = TOOL === "gif" ? (items.length < 2 ? "사진을 2장 이상 넣어 주세요" : "순서를 맞추고 움짤 만들기를 누르세요") : "순서를 맞추고 PDF 만들기를 누르세요";
@@ -493,7 +493,7 @@
     if (done.length === 1) { download(done[0].out.blob, done[0].out.name); return; }
     zipAll(done);
   }
-  $("#all").addEventListener("click", function () { saveAll(false); });
+  $("#saveall").addEventListener("click", function () { saveAll(false); });
   $("#zip").addEventListener("click", function () { saveAll(true); });
   $("#more").addEventListener("click", function () { INPUT.click(); });
 

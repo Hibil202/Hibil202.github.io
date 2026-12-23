@@ -280,3 +280,4 @@ footer.bot p{margin:0 0 6px}
 .btn{background:var(--brand);box-shadow:0 8px 20px rgba(240,68,82,.22)}
 .card{border:1px solid #f1f1f4}
 .safe{display:inline-flex;align-items:center;gap:6px;margin:14px 0 0;padding:7px 12px;border-radius:999px;background:#e6f6f1;color:#067a4f;font-size:13px;font-weight:700}
+[id]{scroll-margin-top:72px}

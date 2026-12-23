@@ -31,7 +31,7 @@ window.__GA4_STATIC = true;
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="manifest" href="../site.webmanifest">
 <meta name="apple-mobile-web-app-title" content="차셈">
-<link rel="stylesheet" href="../style.css?v=49609cf7">
+<link rel="stylesheet" href="../style.css?v=85ec9e48">
 <meta name="google-adsense-account" content="ca-pub-6357760379773666">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6357760379773666" crossorigin="anonymous"></script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "자동차 취등록세 계산기", "url": "https://hibil202.github.io/car/acquisition-tax/", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "inLanguage": "ko", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "description": "자동차 취등록세(취득세) 계산기. 신차는 부가세를 뺀 금액에 7%(경차 4%, 승합 5%), 중고차는 거래 금액 기준. 경차 75만 원, 전기차, 다자녀 감면까지 반영합니다."}</script>
@@ -48,7 +48,7 @@ window.__GA4_STATIC = true;
 <p class="lead">차 값만 넣으면 신차·중고차 취득세와 경차·전기차·다자녀 감면을 반영한 금액이 나와요.</p>
 <div class="card tool">
 <form class="calc" data-tool="acq" novalidate>
-<fieldset><legend>새 차 / 중고차</legend><div class="opts"><label><input type="radio" name="kind" value="new" checked>신차</label><label><input type="radio" name="kind" value="used">중고차</label></div></fieldset><label class="f"><span class="t">차 값 (원)</span><input type="text" class="money" name="price" value="33,000,000" inputmode="numeric" autocomplete="off"></label><label class="f"><span class="t">차 종류</span><select name="cat"><option value="car" selected>일반 승용차 (7%)</option><option value="light">경차 (4%)</option><option value="ev">전기 승용차 (7%)</option><option value="hydrogen">수소 승용차 (7%)</option><option value="van">승합·화물차 (5%)</option></select></label><label class="f" data-show="ev" hidden><span class="t">전기차 감면 한도</span><select name="evCap"><option value="140" selected>140만 원 (2026년까지)</option><option value="70">70만 원 (연장안)</option><option value="0">감면 없음</option></select></label><label class="f"><span class="t">미성년 자녀 수 (다자녀 감면)</span><select name="kids"><option value="0" selected>해당 없음</option><option value="2">2명</option><option value="3">3명 이상</option></select></label>
+<fieldset><legend>새 차 / 중고차</legend><div class="opts"><label><input type="radio" name="kind" value="new" checked>신차</label><label><input type="radio" name="kind" value="used">중고차</label></div></fieldset><label class="f"><span class="t">차 값 (원)</span><input type="text" class="money" name="price" value="33,000,000" inputmode="numeric" autocomplete="off"></label><label class="f"><span class="t">차 종류</span><select name="cat"><option value="car" selected>일반 승용차 (7%)</option><option value="light">경차 (4%)</option><option value="ev">전기 승용차 (7%)</option><option value="hydrogen">수소 승용차 (7%)</option><option value="van">승합·화물차 (5%)</option></select></label><label class="f" data-show="ev" hidden><span class="t">전기차 감면 한도</span><select name="evCap"><option value="140" selected>140만 원 (2026년 취득)</option><option value="90">90만 원 (2027년 개정안)</option><option value="70">70만 원 (2028~29년 개정안)</option><option value="0">감면 없음</option></select></label><label class="f"><span class="t">미성년 자녀 수 (다자녀 감면)</span><select name="kids"><option value="0" selected>해당 없음</option><option value="2">2명</option><option value="3">3명 이상</option></select></label>
 <button class="btn" type="submit">결과 보기</button>
 </form>
 </div>
@@ -66,7 +66,7 @@ window.__GA4_STATIC = true;
 <tr><td>승합차·화물차</td><td>5%</td></tr></tbody></table>
 <h2>감면 받을 수 있는 경우</h2>
 <ul><li><b>경차</b>: 취득세에서 최대 75만 원까지 빼 줘요(2027년 말까지). 차 값이 약 2,060만 원 이하인 신차 경차라면 취득세가 0원이에요.</li>
-<li><b>전기차</b>: 신차는 최대 140만 원을 감면해 왔는데, 이 감면은 2026년 12월 31일까지예요. 2027년 이후는 국회 논의에 따라 달라지니 출고 시점에 꼭 확인하세요.</li>
+<li><b>전기차</b>: 신차는 최대 140만 원을 감면해 왔는데, 140만 원은 2026년 12월 31일까지 취득한 차까지예요. 2027년에는 최대 90만 원, 2028~2029년에는 70만 원으로 줄이는 개정안이 2026년 12월 21일 국회 상임위를 통과했어요. 아직 최종 확정 전이니 등록하기 전에 꼭 확인하세요.</li>
 <li><b>수소차</b>: 신차는 최대 140만 원 감면(2027년 말까지).</li>
 <li><b>다자녀 가구</b>: 미성년 자녀 3명 이상이면 최대 140만 원, 2명이면 50%(최대 70만 원)를 감면해요(2027년 말까지, 1대).</li></ul>
 <p>감면은 여러 개가 겹쳐도 보통 가장 큰 하나만 받아요. 장애인 차량 감면은 조건이 많아서 지자체에 따로 물어보세요.</p>
@@ -80,7 +80,7 @@ window.__GA4_STATIC = true;
 <ul class="tools"><li data-k="자동차 할부 계산기 매달 낼 돈과 총 이자 자동차 할부 할부금 캐피탈 대출 이자 금리 선수금 월 납입금 36개월 60개월"><a href="../car-installment/"><i class="ic" aria-hidden="true">💳</i><b>자동차 할부 계산기</b><small>매달 낼 돈과 총 이자</small></a></li><li data-k="자동차세 계산기 배기량과 연식으로 1년 자동차세 자동차세 배기량 cc 연식 차령 경감 지방교육세 6월 12월"><a href="../car-tax/"><i class="ic" aria-hidden="true">🚗</i><b>자동차세 계산기</b><small>배기량과 연식으로 1년 자동차세</small></a></li><li data-k="자동차 유지비 계산기 한 달·1년 진짜 유지비 자동차 유지비 월 유지비 보험료 기름값 자동차세 주차비 정비 할부 첫차 사회초년생"><a href="../car-upkeep/"><i class="ic" aria-hidden="true">🧮</i><b>자동차 유지비 계산기</b><small>한 달·1년 진짜 유지비</small></a></li></ul>
 <p class="more"><a href="../">자동차 계산기 8개 전체 보기 →</a></p>
 <section class="sis"><h2>함께 쓰면 좋은 무료 도구</h2><ul class="tools"><li><a href="https://hibil202.github.io/Semteo/"><i class="ic" aria-hidden="true">🧮</i><b>셈터 생활 계산기</b><small>연말정산·실업급여·퇴직금·대출 이자 계산과 인터넷 속도 측정</small></a></li><li><a href="https://hibil202.github.io/welfare-calculator/"><i class="ic" aria-hidden="true">♿</i><b>복지계산기</b><small>장애인 가구 자동차세·전기·가스·통신비 감면 계산</small></a></li><li><a href="https://hibil202.github.io/random-picker/"><i class="ic" aria-hidden="true">🎯</i><b>골라줘</b><small>구슬 레이스·룰렛·사다리타기로 공정하게 뽑기</small></a></li><li><a href="https://hibil202.github.io/creator-toolkit/"><i class="ic" aria-hidden="true">🎬</i><b>HookCraft 크리에이터 툴킷</b><small>유튜브 썸네일 미리보기, 제목 점검, 쇼츠 대본 시간</small></a></li></ul></section>
-<p class="small">최종 확인일: 2026-12-12</p>
+<p class="small">최종 확인일: 2026-12-23</p>
 
 </main>
 <footer class="bot"><div class="in">
@@ -88,7 +88,7 @@ window.__GA4_STATIC = true;
 <p class="sisl">다른 무료 도구: <a href="https://hibil202.github.io/">쓸모 전체 도구</a><a href="https://hibil202.github.io/Semteo/">셈터 생활 계산기</a><a href="https://hibil202.github.io/welfare-calculator/">복지계산기</a><a href="https://hibil202.github.io/random-picker/">골라줘</a><a href="https://hibil202.github.io/creator-toolkit/">HookCraft</a></p>
 <p>차셈 · 자동차세·취득세·할부·유류비 자동차 계산기 모음. 계산 결과는 참고용이며 실제 금액은 위택스·지자체·금융사 안내를 따릅니다.</p>
 </div></footer>
-<script src="../js/calc.js?v=20261222" defer></script><script src="../js/ui.js?v=49609cf7" defer></script>
+<script src="../js/calc.js?v=20261222" defer></script><script src="../js/ui.js?v=d448d1c9" defer></script>
 <script src="../js/site.js?v=49609cf7" defer></script>
 <script src="https://hibil202.github.io/pwa-hint.js" data-name="차셈" defer></script>
 </body>

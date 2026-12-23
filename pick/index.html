@@ -92,8 +92,7 @@ a{color:inherit;text-decoration:none}
 .pick h3{margin:0 0 6px;font-size:17.5px;line-height:1.4;font-weight:700;letter-spacing:-.025em}
 .pick-why{margin:0 0 14px;color:var(--sub);font-size:14.8px;line-height:1.6}
 .pick-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
-.pick-price{font-size:16.5px;font-weight:800;letter-spacing:-.02em;white-space:nowrap;line-height:1.4}
-.pick-price s{font-size:12.5px;font-weight:500;color:var(--mute);margin-left:4px}
+.pick-price{font-size:13.5px;font-weight:600;color:var(--mute);line-height:1.4}
 .pick-btn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:44px;padding:0 16px;border-radius:14px;background:var(--brand);color:#fff;font-size:15px;font-weight:700;letter-spacing:-.01em;box-shadow:0 4px 12px rgba(49,130,246,.24);transition:transform .15s ease,background .15s ease}
 .pick-btn:active{transform:scale(.96);background:var(--brand-d)}
 .price-note{margin:11px 2px 0;color:var(--mute);font-size:12.6px;line-height:1.5}
@@ -128,7 +127,7 @@ a{color:inherit;text-decoration:none}
 
   <div class="notice" role="note" aria-label="제휴 링크 고지">
     <span class="notice-tag">대가성 고지</span>
-    <p>이 페이지에는 쿠팡 파트너스 등 제휴 링크가 포함되어 있으며, 구매 시 일정액의 수수료를 제공받을 수 있습니다.</p>
+    <p>이 페이지에는 쿠팡 파트너스 등 제휴 링크가 포함되어 있으며, 구매 시 일정액의 수수료를 제공받습니다.</p>
   </div>
 
   <section class="sec" id="calculators" aria-labelledby="cal-h">
@@ -165,7 +164,7 @@ a{color:inherit;text-decoration:none}
          · .pick-tag  : 분류 (예: 🚗 차량 용품 / ♿️ 휠체어 용품 / 🧸 육아·생활)
          · <h3>      : 상품 이름
          · .pick-why : 왜 추천하는지 1~2문장
-         · .pick-price : 지금 가격, 할인 전 가격은 <s> 태그 안에
+         · .pick-price : 가격은 수시로 바뀌므로 숫자를 적지 않고 "가격은 쿠팡에서 확인" 그대로 둡니다
          · a.pick-btn : href 에 복사한 link.coupang.com 단축 URL, data-id 에 상품 ID
                         (target="_blank" rel="sponsored nofollow noopener" 유지)
       3. 블로그·인스타 글 본문에서는 이 페이지 https://hibil202.github.io/pick/ 로 안내합니다.
@@ -178,7 +177,7 @@ a{color:inherit;text-decoration:none}
         <h3>상품 이름</h3>
         <p class="pick-why">왜 추천하는지 1~2문장.</p>
         <div class="pick-foot">
-          <span class="pick-price">가격 <s>할인 전 가격</s></span>
+          <span class="pick-price">가격은 쿠팡에서 확인</span>
           <a class="pick-btn" href="https://link.coupang.com/a/단축주소" target="_blank" rel="sponsored nofollow noopener" data-track="pick" data-id="상품ID">쿠팡에서 보기</a>
         </div>
       </article>
@@ -193,7 +192,7 @@ a{color:inherit;text-decoration:none}
         <h3>케이옵티마 자동차 헤드레스트 후크걸이 4세트</h3>
         <p class="pick-why">뒷좌석 머리받침에 끼워 가방이나 장바구니를 걸어 둘 수 있어요. 시트 바닥이 어질러지지 않아요.</p>
         <div class="pick-foot">
-          <span class="pick-price">7,600원 <s>11,300원</s></span>
+          <span class="pick-price">가격은 쿠팡에서 확인</span>
           <a class="pick-btn" href="https://link.coupang.com/a/jFmsbtpoJ2" target="_blank" rel="sponsored nofollow noopener" data-track="pick" data-id="9585126695" aria-label="케이옵티마 자동차 헤드레스트 후크걸이 4세트 쿠팡에서 보기">쿠팡에서 보기</a>
         </div>
       </article>
@@ -206,7 +205,7 @@ a{color:inherit;text-decoration:none}
         <h3>휠체어·유모차 둥근 손잡이용 스마트폰 거치대</h3>
         <p class="pick-why">둥근 손잡이에 감아 고정하는 패딩 그립형 거치대예요. 전동휠체어 손잡이나 팔걸이 봉에 달아 지도를 보거나 영상을 볼 때 쓰기 좋아요.</p>
         <div class="pick-foot">
-          <span class="pick-price">11,410원</span>
+          <span class="pick-price">가격은 쿠팡에서 확인</span>
           <a class="pick-btn" href="https://link.coupang.com/a/jFmzBQQYXQ" target="_blank" rel="sponsored nofollow noopener" data-track="pick" data-id="9784785383" aria-label="휠체어·유모차 둥근 손잡이용 스마트폰 거치대 쿠팡에서 보기">쿠팡에서 보기</a>
         </div>
       </article>
@@ -219,12 +218,12 @@ a{color:inherit;text-decoration:none}
         <h3>2in1 휠체어·유모차 컵홀더 + 스마트폰 거치대</h3>
         <p class="pick-why">컵홀더와 스마트폰 거치대가 하나로 합쳐진 탈부착형이에요. 음료 잔을 둘 곳이 없는 휠체어·유모차 손잡이에 달아 쓰기 좋아요.</p>
         <div class="pick-foot">
-          <span class="pick-price">6,500원 <s>9,000원</s></span>
+          <span class="pick-price">가격은 쿠팡에서 확인</span>
           <a class="pick-btn" href="https://link.coupang.com/a/jFmEi9DzMa" target="_blank" rel="sponsored nofollow noopener" data-track="pick" data-id="9192932976" aria-label="2in1 휠체어·유모차 컵홀더 스마트폰 거치대 쿠팡에서 보기">쿠팡에서 보기</a>
         </div>
       </article>
     </div>
-    <p class="price-note">가격과 할인율은 쿠팡 사정에 따라 바뀔 수 있어요. 쿠팡에서 보기를 누르면 최신 가격을 확인할 수 있습니다.</p>
+    <p class="price-note">가격은 수시로 바뀌어서 적어 두지 않았어요. 쿠팡에서 보기를 누르면 지금 가격을 확인할 수 있습니다.</p>
   </section>
 
   <section class="sec" aria-labelledby="more-h">

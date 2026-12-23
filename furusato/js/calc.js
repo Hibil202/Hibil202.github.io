@@ -1,5 +1,5 @@
 /* ふるさと納税ナビ — 控除上限額の計算エンジン
-   令和7年分・令和8年分の所得税／令和8年度の個人住民税の制度に対応（概算）
+   令和8年分の所得税／令和9年度の個人住民税の制度に対応（概算）
    ブラウザ / Node 共用 */
 (function (root, factory) {
   var api = factory();
@@ -30,9 +30,12 @@
     return 0;
   }
 
-  /* ---------- 給与所得控除（令和7年分以降） ---------- */
+  /* ---------- 給与所得控除（令和8年分・9年分。最低保障74万円） ---------- */
   function salaryDeduction(income) {
-    if (income <= 1900000) return 650000;
+    if (income < 2191000) return 740000;
+    if (income < 2193000) return income - 1451000;
+    if (income < 2196000) return income - 1453000;
+    if (income < 2200000) return income - 1456000;
     if (income <= 3600000) return Math.floor(income * 0.30 + 80000);
     if (income <= 6600000) return Math.floor(income * 0.20 + 440000);
     if (income <= 8500000) return Math.floor(income * 0.10 + 1100000);
@@ -45,12 +48,10 @@
   }
 
   /* ---------- 基礎控除 ---------- */
-  function baseDeductionIT(totalIncome) { // 所得税（令和7年分・8年分）
-    if (totalIncome <= 1320000) return 950000;
-    if (totalIncome <= 3360000) return 880000;
-    if (totalIncome <= 4890000) return 680000;
-    if (totalIncome <= 6550000) return 630000;
-    if (totalIncome <= 23500000) return 580000;
+  function baseDeductionIT(totalIncome) { // 所得税（令和8年分・9年分。本則62万円＋特例加算42万円／5万円）
+    if (totalIncome <= 4890000) return 1040000;
+    if (totalIncome <= 6550000) return 670000;
+    if (totalIncome <= 23500000) return 620000;
     if (totalIncome <= 24000000) return 480000;
     if (totalIncome <= 24500000) return 320000;
     if (totalIncome <= 25000000) return 160000;
